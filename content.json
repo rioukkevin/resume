@@ -3,12 +3,12 @@
     "name": "Kevin RIOU",
     "highlight": "Frontend",
     "role": "Architect",
-    "subtitle": "27 y/o · Building since 2018",
+    "subtitle": "27 y/o · Building since 2017",
     "stamp": "Riou Kevin",
     "contact": {
       "email": "riou.kkevin@gmail.com",
       "github": "@rioukkevin",
-      "linkedin": "#kevinatooof",
+      "linkedin": "in → kevinatooof",
       "location": "Paris, France"
     }
   },
@@ -134,9 +134,9 @@
   },
 
   "interests": [
-    { "icon": "🏎", "label": "Rally & Motorsport", "sub": "Precision, rhythm, decisions made at speed." },
-    { "icon": "⛩", "label": "Asian Culture", "sub": "Craft, minimalism, restraint as design." },
-    { "icon": "🧪", "label": "Perpetual Learner", "sub": "New stacks, new tools, weekly." }
+    { "icon": "🏎", "label": "Rally & Motorsport", "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance." },
+    { "icon": "⛩", "label": "Asian Culture", "sub": "The culture of respect, discipline and harmony." },
+    { "icon": "🧪", "label": "Perpetual Learner", "sub": "I always optimize my tools to improve my daily life & work." }
   ],
 
   "footer": {

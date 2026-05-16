@@ -3,12 +3,12 @@
     "name": "Kevin RIOU",
     "highlight": "Architecte",
     "role": "Frontend",
-    "subtitle": "27 ans · Code depuis 2018",
+    "subtitle": "27 ans · Problem solver depuis 2017",
     "stamp": "Riou Kevin",
     "contact": {
       "email": "riou.kkevin@gmail.com",
       "github": "@rioukkevin",
-      "linkedin": "#kevinatooof",
+      "linkedin": "in → kevinatooof",
       "location": "Paris, France"
     }
   },
@@ -16,31 +16,31 @@
   "tags": [
     { "label": "Senior · 9 Ans", "style": "senior" },
     { "label": "FR · Natif / EN · Pro", "style": "hl" },
-    { "label": "L'IA en Renfort, Non en Pilote", "style": "hl" },
-    { "label": "Chef d'Équipe" },
-    { "label": "Orienté Frontend", "style": "hl" },
+    { "label": "L'IA en Renfort, Pas en Pilote", "style": "hl" },
+    { "label": "Leader d'Équipe" },
+    { "label": "Frontend Orienté", "style": "hl" },
     { "label": "Mentalité UX / UI", "style": "hl" },
     { "label": "Autonome" },
-    { "label": "Apprenant Perpétuel" },
+    { "label": "Adaptatif" },
     { "label": "Ouvert au Freelance" }
   ],
 
   "approach": [
     {
-      "title": "Besoins d'Abord",
-      "description": "Tout projet ou fonctionnalité doit bien cerner les besoins utilisateurs et objectifs métier."
+      "title": "Les Besoins d'Abord",
+      "description": "Pour chaque projet ou fonctionnalité, il faut bien comprendre les besoins utilisateurs et objectifs métier."
     },
     {
       "title": "Conçu pour Évoluer",
-      "description": "Construire en sachant qu'un autre dev pourra reprendre le projet plus tard."
+      "description": "Construire en sachant qu'un autre dev peut reprendre le projet plus tard."
     },
     {
       "title": "Dev Créatif",
-      "description": "Sensibilité design, attention aux détails qui rendront l'expérience utilisateur meilleure."
+      "description": "Sensibilité design, attention aux détails pour une bonne expérience utilisateur."
     },
     {
       "title": "L'IA en Outil",
-      "description": "L'IA se limite à 1M de contexte textuel, sans les besoins ni objectifs humains. Utilisée comme équipe support."
+      "description": "L'IA se limite à 1M de contexte textuel, sans la compréhension humaine des besoins et objectifs."
     }
   ],
 
@@ -49,7 +49,7 @@
       "type": "App Mobile",
       "name": "Relation Link",
       "tech": "React Native · Expo · TypeScript · NextJS",
-      "description": "Un lieu petit et lent pour deux. Vous écrivez un message. Vous le scellez. Il arrive à l'heure de l'autre, pas la vôtre.",
+      "description": "Un endroit pour deux, sceller votre message pour que votre bien aimé le reçoive scellé jusqu'à la bonne heure.",
       "image": "images/relation-link.png",
       "imageBg": "#f1ece4"
     },
@@ -65,7 +65,7 @@
       "type": "Boutique Shopify",
       "name": "Musc Intime",
       "tech": "Liquid · TypeScript · CSS · React · GraphQL",
-      "description": "Refonte complète de la boutique shopify principale, gains techniques et nouvelle identité.",
+      "description": "Refonte complète de la boutique shopify principale, gains techniques et nouvelle identité graphique.",
       "image": "images/musc-intime.png",
       "imageBg": "#6b1a2e"
     }
@@ -76,31 +76,30 @@
       "year": "2017–2021",
       "badge": "Alternance × 4",
       "badgeType": "alternance",
-      "title": "4 Entreprises - Spectre Complet",
-      "description": "Une année chacune : <em>CDG29</em> (info), <em>Triskalia / Eureden</em> (lead frontend, web & mobile), <em>Brioche Pasquier</em> (UI kit, R&D), <em>Alpha8</em> (dev web). Hébergement, backend, frontend, architecture, support, réseau, etc.",
+      "title": "4 Entreprises - Spectre Complet du développeur",
+      "description": "Une année chacune : <em>CDG29</em> (informaticien), <em>Triskalia / Eureden</em> (lead frontend, web & mobile), <em>Brioche Pasquier</em> (R&D), <em>Alpha8</em> (dev fullstack). Hébergement, backend, frontend, architecture, support, etc.",
       "compact": true
     },
     {
       "year": "2021–2024",
       "badge": "CDI × 2",
       "badgeType": "cdi",
-      "title": "Lead Fullstack @Alpha8 → Dev Fullstack @Technis",
-      "description": "3 ans. <em>Alpha8</em> (2021-22) : direction d'une section SaaS - générateur de rapports personnalisables sur Apollo Federation, contribution à la direction produit. <em>Technis</em> (2022-24, sol intelligent suisse) : pilotage d'équipes dev internationales, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."
+      "title": "Lead Fullstack @Alpha8 → Fullstack Dev @Technis",
+      "description": "3 ans. <em>Alpha8</em> (2021-22) : gestion d'une partie de SaaS - générateur de rapports personnalisables, contribution à la direction produit. <em>Technis</em> (2022-24, sol intelligent Suisse) : pilotage d'équipes, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."
     },
     {
-      "year": "2024–À jamais",
+      "year": "2024–Aujourd'hui",
       "badge": "Entrepreneur · Nareli",
       "badgeType": "entrepreneur",
       "title": "Fondateur & Développeur - Nareli",
-      "description": "<em>Nareli</em> (depuis août 2024) : freelance sur boutiques shopify, application de l'architecture de projets communs à des environnements complexes. Création de produits annexes pour pousser l'IA aux limites et offrir les outils nécessaires."
+      "description": "<em>Nareli</em> (depuis août 2024) : freelance sur boutiques shopify, application de l'architecture de projets classiques à un environnement complexe. Création de produits numériques pour pousser l'IA dans ses limites et répondre à des besoins B2B et B2C."
     },
     {
       "year": "Demain → ...",
       "badge": "Ensemble",
       "badgeType": "together",
       "title": "&lt;Insérez le nom de votre entreprise ici&gt;",
-      "description": "&lt;Contactez-moi pour prendre place ici, je peux vous aider à bâtir la solution à vos problèmes&gt;",
-
+      "description": "&lt;Contactez-moi pour remplir cette case, je vous aiderai à solutionner vos problèmes&gt;",
       "future": true
     }
   ],
@@ -115,7 +114,7 @@
 
 
   "stack": {
-    "description": "<em>Stacks basés sur React</em>, <em>Next.js</em> par défaut. TypeScript partout. La techno s'adapte aux besoins et objectifs, un langage n'est qu'un moyen de parler à la machine, pas de penser.",
+    "description": "<em>Stacks basés sur React</em>, <em>Next.js</em> par défaut. TypeScript partout. La techno s'adapte aux besoins et objectifs, un langage n'est qu'un moyen de parler à la machine, le langage ne défini pas la manière de penser.",
     "pills": [
       { "label": "TypeScript", "core": true },
       { "label": "React", "core": true },
@@ -134,9 +133,9 @@
   },
 
   "interests": [
-    { "icon": "🏎", "label": "Rallye & Sport Auto", "sub": "Précision, rythme, décisions à vive allure." },
-    { "icon": "⛩", "label": "Culture Asiatique", "sub": "Artisanat, minimalisme, retenue en design." },
-    { "icon": "🧪", "label": "Apprenant Perpétuel", "sub": "Stacks et outils nouveaux, chaque semaine." }
+    { "icon": "🏎", "label": "Rallye & Sport Auto", "sub": "Le Rallycross c'est l'art de piloter un véhicule à la limite de ses performances." },
+    { "icon": "⛩", "label": "Culture Asiatique", "sub": "Culture du respect, de la discipline et de l'harmonie." },
+    { "icon": "🧪", "label": "Apprenant Perpétuel", "sub": "J'optimise toujours mes outils pour améliorer ma vie quotidienne et mon travail." }
   ],
 
   "footer": {
