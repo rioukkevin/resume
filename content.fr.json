@@ -133,9 +133,9 @@
   },
 
   "interests": [
-    { "icon": "🏎", "label": "Rallye & Sport Auto", "sub": "Le Rallycross c'est l'art de piloter un véhicule à la limite de ses performances." },
-    { "icon": "⛩", "label": "Culture Asiatique", "sub": "Culture du respect, de la discipline et de l'harmonie." },
-    { "icon": "🧪", "label": "Apprenant Perpétuel", "sub": "J'optimise toujours mes outils pour améliorer ma vie quotidienne et mon travail." }
+    { "icon": "images/icons/rally.png", "iconScale": 0.7, "label": "Rallye & Sport Auto", "sub": "Le Rallycross c'est l'art de piloter un véhicule à la limite de ses performances." },
+    { "icon": "images/icons/torii.png", "iconScale": 0.6, "label": "Culture Asiatique", "sub": "Culture du respect, de la discipline et de l'harmonie." },
+    { "icon": "images/icons/tools.png", "iconScale": 0.5, "label": "Optimisateur Perpétuel", "sub": "J'optimise toujours mes outils pour améliorer ma vie quotidienne et mon travail." }
   ],
 
   "footer": {

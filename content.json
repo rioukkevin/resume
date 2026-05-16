@@ -134,9 +134,9 @@
   },
 
   "interests": [
-    { "icon": "🏎", "label": "Rally & Motorsport", "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance." },
-    { "icon": "⛩", "label": "Asian Culture", "sub": "The culture of respect, discipline and harmony." },
-    { "icon": "🧪", "label": "Perpetual Learner", "sub": "I always optimize my tools to improve my daily life & work." }
+    { "icon": "images/icons/rally.png", "iconScale": 0.7, "label": "Rally & Motorsport", "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance." },
+    { "icon": "images/icons/torii.png", "iconScale": 0.6, "label": "Asian Culture", "sub": "The culture of respect, discipline and harmony." },
+    { "icon": "images/icons/tools.png", "iconScale": 0.5, "label": "Perpetual Optimizer", "sub": "I always optimize my tools to improve my daily life & work." }
   ],
 
   "footer": {
