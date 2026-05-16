@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin RIOU - Fullstack Developer, Frontend Focus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="a4" id="cv"></div>
+
+  <!--
+    Inline data fallback so the page works when opened via file:// (where fetch() is blocked).
+    `./build.sh` rewrites the contents between the BEGIN/END markers from content.json / content.fr.json.
+    Edit the JSON files, not the inline blocks.
+  -->
+  <script type="application/json" id="data-en">
+    /* BEGIN data-en */{"header": {"name": "Kevin RIOU", "highlight": "Frontend", "role": "Architect", "subtitle": "27 y/o · Building since 2018", "stamp": "Riou Kevin", "contact": {"email": "riou.kkevin@gmail.com", "github": "@rioukkevin", "linkedin": "#kevinatooof", "location": "Paris, France"}}, "tags": [{"label": "Senior · 9 Years", "style": "senior"}, {"label": "FR · Native / EN · Working", "style": "hl"}, {"label": "AI Enhanced, Not AI Driven", "style": "hl"}, {"label": "Team Lead"}, {"label": "Frontend Oriented", "style": "hl"}, {"label": "UX / UI Mindset", "style": "hl"}, {"label": "Autonomous"}, {"label": "Perpetual Learner"}, {"label": "Open to Freelance"}], "approach": [{"title": "Needs-First", "description": "Projects or features need to properly understand the user's needs and the business goals."}, {"title": "Built to Evolve", "description": "Building and keeping in mind another developer could take the project over later."}, {"title": "Creative Dev", "description": "Design sensibility; paying attention to the details that make the user experience better."}, {"title": "AI as a Tool", "description": "AI is limited to a 1M textual context; it doesn't have human needs and goals in mind. I use it as a support team."}], "projects": [{"type": "Mobile App", "name": "Relation Link", "tech": "React Native · Expo · TypeScript · NextJS", "description": "A small, slow place for two people. You write one message. You seal it. It lands at your partner's hour, not yours.", "image": "images/relation-link.png", "imageBg": "#f1ece4"}, {"type": "SaaS Platform", "name": "Technis", "tech": "React · GraphQL · TypeScript · Node.js · SQL", "description": "Smart flooring solution. Building a SaaS platform for the clients to better manage their buildings.", "image": "images/technis.png", "imageBg": "#e8472a"}, {"type": "Shopify Store", "name": "Musc Intime", "tech": "Liquid · TypeScript · CSS · React · GraphQL", "description": "Full rework of the main shopify store, Technical improvements and whole new branding.", "image": "images/musc-intime.png", "imageBg": "#6b1a2e"}], "experience": [{"year": "2017–2021", "badge": "Internship × 4", "badgeType": "alternance", "title": "4 Companies - Full Spectrum", "description": "One year each: <em>CDG29<\/em> (IT), <em>Triskalia / Eureden<\/em> (frontend lead, web & mobile), <em>Brioche Pasquier<\/em> (UI kit, R&D), <em>Alpha8<\/em> (web dev). Hosting, backend, frontend, architecture, support, network, etc.", "compact": true}, {"year": "2021–2024", "badge": "Fulltime × 2", "badgeType": "cdi", "title": "Fullstack Lead @Alpha8 → Fullstack Dev @Technis", "description": "3 years. <em>Alpha8<\/em> (2021-22): led a SaaS section - customizable report generator on Apollo Federation, helped shape product direction. <em>Technis<\/em> (2022-24, Swiss smart-flooring): managed international dev teams, contributed to the Paris 2024 Olympics project, drove documentation and frontend best-practices."}, {"year": "2024–Forever", "badge": "Entrepreneur · Nareli", "badgeType": "entrepreneur", "title": "Founder & Developer - Nareli", "description": "<em>Nareli<\/em> (since Aug 2024): freelance on Shopify stores, applying the architecture of common projects to complex environments. Creating some products on the side to push AI to limits and give people the tools they need."}, {"year": "Now → ...", "badge": "Together", "badgeType": "together", "title": "&lt;Insert your company name here&gt;", "description": "&lt;Contact me to take place here. I'll help you build the solution to your problems.&gt;", "future": true}], "manifesto": "\"Tell me your <span>needs<\/span>, I'll build the solution to <span>reach your goals<\/span>.\"", "education": [{"short": "Master/MBA", "year": "2019–2021", "title": "Web development + Management", "school": "MyDigitalSchool Angers"}, {"short": "LPWeb", "year": "2018–2019", "title": "Web development", "school": "University of Rennes I"}, {"short": "DUT", "year": "2016–2018", "title": "Computer Science + Management", "school": "University of Rennes I"}], "stack": {"description": "<em>React-based stacks<\/em>, <em>Next.js<\/em> by default. TypeScript everywhere. Technologies adapt to needs and goals; a language is only a way to speak to a computer, not a way to think.", "pills": [{"label": "TypeScript", "core": true}, {"label": "React", "core": true}, {"label": "Next.js", "core": true}, {"label": "React Native"}, {"label": "Expo"}, {"label": "Remotion"}, {"label": "Ink"}, {"label": "Node.js"}, {"label": "GraphQL"}, {"label": "REST"}, {"label": "SQLBased Databases"}, {"label": "Mongo Databases"}, {"label": "Liquid"}]}, "interests": [{"icon": "🏎", "label": "Rally & Motorsport", "sub": "Precision, rhythm, decisions made at speed."}, {"icon": "⛩", "label": "Asian Culture", "sub": "Craft, minimalism, restraint as design."}, {"icon": "🧪", "label": "Perpetual Learner", "sub": "New stacks, new tools, weekly."}], "footer": {"quote": "\"AI as a tool, not AI-driven.\""}, "sections": {"approach": "Approach", "projects": "Selected Work", "experience": "Experience", "education": "Education", "stack": "Stack", "interests": "Beyond Coding (Almost)"}, "ui": {"footerEmail": "Reach me at", "footerGithub": "riou.kkevin@gmail.com", "footerLinkedin": "or via my socials"}}/* END data-en */
+  </script>
+  <script type="application/json" id="data-fr">
+    /* BEGIN data-fr */{"header": {"name": "Kevin RIOU", "highlight": "Architecte", "role": "Frontend", "subtitle": "27 ans · Code depuis 2018", "stamp": "Riou Kevin", "contact": {"email": "riou.kkevin@gmail.com", "github": "@rioukkevin", "linkedin": "#kevinatooof", "location": "Paris, France"}}, "tags": [{"label": "Senior · 9 Ans", "style": "senior"}, {"label": "FR · Natif / EN · Pro", "style": "hl"}, {"label": "L'IA en Renfort, Non en Pilote", "style": "hl"}, {"label": "Chef d'Équipe"}, {"label": "Orienté Frontend", "style": "hl"}, {"label": "Mentalité UX / UI", "style": "hl"}, {"label": "Autonome"}, {"label": "Apprenant Perpétuel"}, {"label": "Ouvert au Freelance"}], "approach": [{"title": "Besoins d'Abord", "description": "Tout projet ou fonctionnalité doit bien cerner les besoins utilisateurs et objectifs métier."}, {"title": "Conçu pour Évoluer", "description": "Construire en sachant qu'un autre dev pourra reprendre le projet plus tard."}, {"title": "Dev Créatif", "description": "Sensibilité design, attention aux détails qui rendront l'expérience utilisateur meilleure."}, {"title": "L'IA en Outil", "description": "L'IA se limite à 1M de contexte textuel, sans les besoins ni objectifs humains. Utilisée comme équipe support."}], "projects": [{"type": "App Mobile", "name": "Relation Link", "tech": "React Native · Expo · TypeScript · NextJS", "description": "Un lieu petit et lent pour deux. Vous écrivez un message. Vous le scellez. Il arrive à l'heure de l'autre, pas la vôtre.", "image": "images/relation-link.png", "imageBg": "#f1ece4"}, {"type": "Plateforme SaaS", "name": "Technis", "tech": "React · GraphQL · TypeScript · Node.js · SQL", "description": "Solution de sol intelligent. Plateforme SaaS pour aider les clients à mieux gérer leurs bâtiments.", "image": "images/technis.png", "imageBg": "#e8472a"}, {"type": "Boutique Shopify", "name": "Musc Intime", "tech": "Liquid · TypeScript · CSS · React · GraphQL", "description": "Refonte complète de la boutique shopify principale, gains techniques et nouvelle identité.", "image": "images/musc-intime.png", "imageBg": "#6b1a2e"}], "experience": [{"year": "2017–2021", "badge": "Alternance × 4", "badgeType": "alternance", "title": "4 Entreprises - Spectre Complet", "description": "Une année chacune : <em>CDG29<\/em> (info), <em>Triskalia / Eureden<\/em> (lead frontend, web & mobile), <em>Brioche Pasquier<\/em> (UI kit, R&D), <em>Alpha8<\/em> (dev web). Hébergement, backend, frontend, architecture, support, réseau, etc.", "compact": true}, {"year": "2021–2024", "badge": "CDI × 2", "badgeType": "cdi", "title": "Lead Fullstack @Alpha8 → Dev Fullstack @Technis", "description": "3 ans. <em>Alpha8<\/em> (2021-22) : direction d'une section SaaS - générateur de rapports personnalisables sur Apollo Federation, contribution à la direction produit. <em>Technis<\/em> (2022-24, sol intelligent suisse) : pilotage d'équipes dev internationales, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."}, {"year": "2024–À jamais", "badge": "Entrepreneur · Nareli", "badgeType": "entrepreneur", "title": "Fondateur & Développeur - Nareli", "description": "<em>Nareli<\/em> (depuis août 2024) : freelance sur boutiques shopify, application de l'architecture de projets communs à des environnements complexes. Création de produits annexes pour pousser l'IA aux limites et offrir les outils nécessaires."}, {"year": "Demain → ...", "badge": "Ensemble", "badgeType": "together", "title": "&lt;Insérez le nom de votre entreprise ici&gt;", "description": "&lt;Contactez-moi pour prendre place ici, je peux vous aider à bâtir la solution à vos problèmes&gt;", "future": true}], "manifesto": "\"Dites-moi vos <span>besoins<\/span>, je bâtirai la solution pour <span>atteindre vos buts<\/span>.\"", "education": [{"short": "Master/MBA", "year": "2019–2021", "title": "Développement web + Management", "school": "MyDigitalSchool Angers"}, {"short": "LPWeb", "year": "2018–2019", "title": "Développement web", "school": "Université de Rennes I"}, {"short": "DUT", "year": "2016–2018", "title": "Informatique + Management", "school": "Université de Rennes I"}], "stack": {"description": "<em>Stacks basés sur React<\/em>, <em>Next.js<\/em> par défaut. TypeScript partout. La techno s'adapte aux besoins et objectifs, un langage n'est qu'un moyen de parler à la machine, pas de penser.", "pills": [{"label": "TypeScript", "core": true}, {"label": "React", "core": true}, {"label": "Next.js", "core": true}, {"label": "React Native"}, {"label": "Expo"}, {"label": "Remotion"}, {"label": "Ink"}, {"label": "Node.js"}, {"label": "GraphQL"}, {"label": "REST"}, {"label": "Bases SQL"}, {"label": "Bases Mongo"}, {"label": "Liquid"}]}, "interests": [{"icon": "🏎", "label": "Rallye & Sport Auto", "sub": "Précision, rythme, décisions à vive allure."}, {"icon": "⛩", "label": "Culture Asiatique", "sub": "Artisanat, minimalisme, retenue en design."}, {"icon": "🧪", "label": "Apprenant Perpétuel", "sub": "Stacks et outils nouveaux, chaque semaine."}], "footer": {"quote": "\"L'IA en outil, pas en pilote.\""}, "sections": {"approach": "Approche", "projects": "Travaux Choisis", "experience": "Expérience", "education": "Formation", "stack": "Stack", "interests": "Au-delà du Code (Presque)"}, "ui": {"footerEmail": "Écrivez-moi à", "footerGithub": "riou.kkevin@gmail.com", "footerLinkedin": "ou via mes réseaux"}}/* END data-fr */
+  </script>
+
+  <script>
+    // ─── MOCK TEMPLATES (visual-only, not content) ─── //
+    const MOCKS = {
+      mobile: `
+        <div class="sc-preview prev-mobile">
+          <div>
+            <div class="pm-circles">
+              <div class="pm-c dk">K</div>
+              <div class="pm-arr">⟷</div>
+              <div class="pm-c rs">M</div>
+            </div>
+            <div class="pm-hl">Linked.</div>
+          </div>
+        </div>`,
+      desktop: `
+        <div class="sc-preview prev-desktop">
+          <div class="pd-wrap">
+            <div class="pd-sb">
+              <div class="pd-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+              <div class="pd-nav on">Kanban</div>
+              <div class="pd-nav">Calendar</div>
+              <div class="pd-nav">AI</div>
+            </div>
+            <div class="pd-mn">
+              <div class="pd-mh">Tasks</div>
+              <div class="pd-cols">
+                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div><div class="pd-tk"></div></div>
+                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div></div>
+                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div><div class="pd-tk"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+      shopify: `
+        <div class="sc-preview prev-shopify">
+          <div class="ps-wrap">
+            <div class="ps-nav">MUSC INTIME</div>
+            <div class="ps-hero">Beauty</div>
+            <div class="ps-prods">
+              <div class="ps-prod"></div>
+              <div class="ps-prod"></div>
+              <div class="ps-prod"></div>
+            </div>
+          </div>
+        </div>`
+    };
+
+    // ─── RENDER FUNCTIONS ─── //
+
+    function renderHeader(h) {
+      return `
+        <div class="header-stamp">${h.stamp}</div>
+        <div class="header">
+          <div class="header-left">
+            <h1>${h.name}, <em>${h.highlight}</em> ${h.role}</h1>
+            <div class="header-title">${h.subtitle}</div>
+          </div>
+          <div class="header-right">
+            <a href="mailto:${h.contact.email}">${h.contact.email}</a><br>
+            <a href="https://${h.contact.github}">${h.contact.github}</a><br>
+            <a href="https://${h.contact.linkedin}">${h.contact.linkedin}</a><br>
+            ${h.contact.location}
+          </div>
+        </div>`;
+    }
+
+    function renderTags(tags) {
+      return `<div class="tags-row">${
+        tags.map(t => `<span class="${t.style || ''}">${t.label}</span>`).join('')
+      }</div>`;
+    }
+
+    function renderApproach(items) {
+      return items.map((a, i) => `
+        <div class="approach-card">
+          <div class="a-num">${String(i + 1).padStart(2, '0')}</div>
+          <h3>${a.title}</h3>
+          <p>${a.description}</p>
+        </div>`).join('');
+    }
+
+    function renderProjects(projects) {
+      return projects.map(p => {
+        const visual = p.image
+          ? `<div class="sc-preview sc-image" style="background:${p.imageBg || 'var(--paper)'}"><img src="${p.image}" alt="${p.name}"></div>`
+          : (MOCKS[p.mock] || '');
+        return `
+        <div class="sc-card">
+          ${visual}
+          <div class="sc-info">
+            <div class="sc-type">${p.type}</div>
+            <div class="sc-name">${p.name}</div>
+            ${p.description ? `<div class="sc-desc">${p.description}</div>` : ''}
+            <div class="sc-tech">${p.tech}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderTimeline(items) {
+      return items.map(e => `
+        <div class="tl-item${e.compact ? ' tl-compact' : ''}${e.future ? ' future' : ''}">
+          <div class="tl-dot${e.future ? ' future' : ''}"></div>
+          <div class="tl-meta">
+            <div class="tl-year">${e.year}</div>
+            <div class="tl-type-badge ${e.badgeType}">${e.badge}</div>
+          </div>
+          <div class="tl-body">
+            <h4>${e.title}</h4>
+            <p>${e.description}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderStack(stack) {
+      return `
+        <p>${stack.description}</p>
+        <div class="stack-pills">
+          ${stack.pills.map(p => `<span class="${p.core ? 'core' : ''}">${p.label}</span>`).join('')}
+        </div>`;
+    }
+
+    function renderInterests(items) {
+      return items.map(i => `
+        <div class="int-item">
+          <div class="int-icon">${i.icon}</div>
+          <div class="int-text">
+            <span class="int-label">${i.label}</span>
+            ${i.sub ? `<span class="int-sub">${i.sub}</span>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function renderEducation(items) {
+      return items.map(e => `
+        <div class="edu-item">
+          <div class="edu-year">${e.short || e.year}</div>
+          <div class="edu-body">
+            <div class="edu-title">${e.title}</div>
+            <div class="edu-school"><em>${e.year}</em> · ${e.school}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    // ─── MAIN ─── //
+
+    const lang = new URLSearchParams(location.search).get('lang');
+    const langCode = lang && /^[a-z]{2}$/.test(lang) ? lang : 'en';
+    const contentFile = langCode === 'en' ? 'content.json' : `content.${langCode}.json`;
+    document.documentElement.lang = langCode;
+
+    function readInline(id) {
+      const node = document.getElementById(id);
+      if (!node) return null;
+      const raw = node.textContent
+        .replace(/\/\* BEGIN [\w-]+ \*\//, '')
+        .replace(/\/\* END [\w-]+ \*\//, '')
+        .trim();
+      if (!raw || raw === 'null') return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+
+    function loadContent() {
+      return fetch(contentFile)
+        .then(r => { if (!r.ok) throw new Error('not ok'); return r.json(); })
+        .catch(() => fetch('content.json').then(r => r.json()))
+        .catch(() => {
+          // file:// or offline - fall back to inline JSON
+          const inline = readInline(`data-${langCode}`) || readInline('data-en');
+          if (inline) return inline;
+          throw new Error('No content available. Open via a local server or run ./build.sh to inline content.');
+        });
+    }
+
+    loadContent()
+      .then(data => {
+        document.getElementById('cv').innerHTML = `
+          ${renderHeader(data.header)}
+          ${renderTags(data.tags)}
+
+          <div class="content">
+            <!-- ROW 1: Approach + Selected Work -->
+            <div class="row-2col split-asym">
+              <div class="col">
+                <div class="sec-head" style="margin-top:0">
+                  <h2><span class="sec-num">01</span> ${data.sections.approach}</h2>
+                </div>
+                <div class="approach-row">
+                  ${renderApproach(data.approach)}
+                </div>
+              </div>
+              <div class="col">
+                <div class="sec-head" style="margin-top:0">
+                  <h2><span class="sec-num">02</span> ${data.sections.projects}</h2>
+                </div>
+                <div class="showcase-col">
+                  ${renderProjects(data.projects)}
+                </div>
+              </div>
+            </div>
+
+            <!-- Manifesto -->
+            <div class="manifesto">
+              <p>${data.manifesto}</p>
+            </div>
+
+            <!-- FULL WIDTH: Experience -->
+            <div class="sec-head">
+              <h2><span class="sec-num">03</span> ${data.sections.experience}</h2>
+            </div>
+            <div class="timeline timeline-grow">
+              ${renderTimeline(data.experience)}
+            </div>
+
+            <!-- Education strip -->
+            <div class="sec-head" style="margin-top:1mm">
+              <h2><span class="sec-num">04</span> ${data.sections.education}</h2>
+            </div>
+            <div class="education-row">
+              ${renderEducation(data.education)}
+            </div>
+
+            <!-- ROW 2: Stack + Beyond Code -->
+            <div class="row-2col" style="margin-top:1mm">
+              <div class="col">
+                <div class="sec-head" style="margin-top:0">
+                  <h2><span class="sec-num">05</span> ${data.sections.stack}</h2>
+                </div>
+                <div class="stack-simple">
+                  ${renderStack(data.stack)}
+                </div>
+              </div>
+              <div class="col">
+                <div class="sec-head" style="margin-top:0">
+                  <h2><span class="sec-num">06</span> ${data.sections.interests}</h2>
+                </div>
+                <div class="interests-compact">
+                  ${renderInterests(data.interests)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-footer">
+            <span>${data.header.name} - ${new Date().getFullYear()}</span>
+            <span style="font-family:Georgia,serif;font-style:italic;font-size:7.5px">${data.footer.quote}</span>
+            <div>
+              <span>${data.ui.footerEmail}</span>
+              <a href="mailto:${data.header.contact.email}">${data.ui.footerGithub}</a>
+              <a href="https://linkedin.com/in/kevinatooof">${data.ui.footerLinkedin}</a>
+            </div>
+          </div>
+        `;
+      })
+      .catch(err => {
+        document.getElementById('cv').innerHTML = `
+          <div style="padding:40mm 20mm;font-family:Georgia,serif;color:#1a1a1a">
+            <h1 style="font-size:24px;margin-bottom:8mm;color:#c23616">Content not loaded</h1>
+            <p style="font-size:12px;line-height:1.6;margin-bottom:6mm">${err.message}</p>
+            <p style="font-size:11px;line-height:1.6;color:#8a8575">
+              <strong>If you opened this file by double-clicking it</strong>, browsers block <code>fetch()</code> from <code>file://</code> for security.
+              Either run a local server in this folder:
+            </p>
+            <pre style="background:rgba(0,0,0,0.05);padding:3mm 4mm;margin-top:3mm;font-size:11px">cd &quot;${location.pathname.replace(/[^\/]*$/, '')}&quot; &amp;&amp; python3 -m http.server</pre>
+            <p style="font-size:11px;margin-top:4mm;color:#8a8575">…or run <code>./build.sh</code> once to inline the JSON so this page works under <code>file://</code> too.</p>
+          </div>`;
+      });
+  </script>
+</body>
+</html>

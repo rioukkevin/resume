@@ -1,0 +1,160 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "highlight": "Frontend",
+    "role": "Architect",
+    "subtitle": "27 y/o · Building since 2018",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "github": "@rioukkevin",
+      "linkedin": "#kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+
+  "tags": [
+    { "label": "Senior · 9 Years", "style": "senior" },
+    { "label": "FR · Native / EN · Working", "style": "hl" },
+    { "label": "AI Enhanced, Not AI Driven", "style": "hl" },
+    { "label": "Team Lead" },
+    { "label": "Frontend Oriented", "style": "hl" },
+    { "label": "UX / UI Mindset", "style": "hl" },
+    { "label": "Autonomous" },
+    { "label": "Perpetual Learner" },
+    { "label": "Open to Freelance" }
+  ],
+
+  "approach": [
+    {
+      "title": "Needs-First",
+      "description": "Projects or features need to properly understand the user's needs and the business goals."
+    },
+    {
+      "title": "Built to Evolve",
+      "description": "Building and keeping in mind another developer could take the project over later."
+    },
+    {
+      "title": "Creative Dev",
+      "description": "Design sensibility; paying attention to the details that make the user experience better."
+    },
+    {
+      "title": "AI as a Tool",
+      "description": "AI is limited to a 1M textual context; it doesn't have human needs and goals in mind. I use it as a support team."
+    }
+  ],
+
+  "projects": [
+    {
+      "type": "Mobile App",
+      "name": "Relation Link",
+      "tech": "React Native · Expo · TypeScript · NextJS",
+      "description": "A small, slow place for two people. You write one message. You seal it. It lands at your partner's hour, not yours.",
+      "image": "images/relation-link.png",
+      "imageBg": "#f1ece4"
+    },
+    {
+      "type": "SaaS Platform",
+      "name": "Technis",
+      "tech": "React · GraphQL · TypeScript · Node.js · SQL",
+      "description": "Smart flooring solution. Building a SaaS platform for the clients to better manage their buildings.",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a"
+    },
+    {
+      "type": "Shopify Store",
+      "name": "Musc Intime",
+      "tech": "Liquid · TypeScript · CSS · React · GraphQL",
+      "description": "Full rework of the main shopify store, Technical improvements and whole new branding.",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e"
+    }
+  ],
+
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Internship × 4",
+      "badgeType": "alternance",
+      "title": "4 Companies - Full Spectrum",
+      "description": "One year each: <em>CDG29</em> (IT), <em>Triskalia / Eureden</em> (frontend lead, web & mobile), <em>Brioche Pasquier</em> (UI kit, R&D), <em>Alpha8</em> (web dev). Hosting, backend, frontend, architecture, support, network, etc.",
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "Fulltime × 2",
+      "badgeType": "cdi",
+      "title": "Fullstack Lead @Alpha8 → Fullstack Dev @Technis",
+      "description": "3 years. <em>Alpha8</em> (2021-22): led a SaaS section - customizable report generator on Apollo Federation, helped shape product direction. <em>Technis</em> (2022-24, Swiss smart-flooring): managed international dev teams, contributed to the Paris 2024 Olympics project, drove documentation and frontend best-practices."
+    },
+    {
+      "year": "2024–Forever",
+      "badge": "Entrepreneur · Nareli",
+      "badgeType": "entrepreneur",
+      "title": "Founder & Developer - Nareli",
+      "description": "<em>Nareli</em> (since Aug 2024): freelance on Shopify stores, applying the architecture of common projects to complex environments. Creating some products on the side to push AI to limits and give people the tools they need."
+    },
+    {
+      "year": "Now → ...",
+      "badge": "Together",
+      "badgeType": "together",
+      "title": "&lt;Insert your company name here&gt;",
+      "description": "&lt;Contact me to take place here. I'll help you build the solution to your problems.&gt;",
+
+      "future": true
+    }
+  ],
+
+  "manifesto": "\"Tell me your <span>needs</span>, I'll build the solution to <span>reach your goals</span>.\"",
+
+  "education": [
+    { "short": "Master/MBA", "year": "2019–2021", "title": "Web development + Management", "school": "MyDigitalSchool Angers" },
+    { "short": "LPWeb", "year": "2018–2019", "title": "Web development", "school": "University of Rennes I" },
+    { "short": "DUT", "year": "2016–2018", "title": "Computer Science + Management", "school": "University of Rennes I" }
+  ],
+
+
+  "stack": {
+    "description": "<em>React-based stacks</em>, <em>Next.js</em> by default. TypeScript everywhere. Technologies adapt to needs and goals; a language is only a way to speak to a computer, not a way to think.",
+    "pills": [
+      { "label": "TypeScript", "core": true },
+      { "label": "React", "core": true },
+      { "label": "Next.js", "core": true },
+      { "label": "React Native" },
+      { "label": "Expo" },
+      { "label": "Remotion" },
+      { "label": "Ink" },
+      { "label": "Node.js" },
+      { "label": "GraphQL" },
+      { "label": "REST" },
+      { "label": "SQLBased Databases" },
+      { "label": "Mongo Databases" },
+      { "label": "Liquid" }
+    ]
+  },
+
+  "interests": [
+    { "icon": "🏎", "label": "Rally & Motorsport", "sub": "Precision, rhythm, decisions made at speed." },
+    { "icon": "⛩", "label": "Asian Culture", "sub": "Craft, minimalism, restraint as design." },
+    { "icon": "🧪", "label": "Perpetual Learner", "sub": "New stacks, new tools, weekly." }
+  ],
+
+  "footer": {
+    "quote": "\"AI as a tool, not AI-driven.\""
+  },
+
+  "sections": {
+    "approach": "Approach",
+    "projects": "Selected Work",
+    "experience": "Experience",
+    "education": "Education",
+    "stack": "Stack",
+    "interests": "Beyond Coding (Almost)"
+  },
+
+  "ui": {
+    "footerEmail": "Reach me at",
+    "footerGithub": "riou.kkevin@gmail.com",
+    "footerLinkedin": "or via my socials"
+  }
+}

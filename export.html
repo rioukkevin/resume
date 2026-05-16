@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export CV - Kévin RIOU</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --paper: #f5f0e8;
+      --accent: #c23616;
+      --muted: #8a8575;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', 'Courier', monospace;
+      background: #d5d0c8;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--paper);
+      max-width: 540px;
+      width: 100%;
+      padding: 36px 32px;
+      border: 1px solid rgba(26,26,26,0.1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    button:hover, .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    button.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    button.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .lang-label {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .group { display: flex; flex-direction: column; gap: 8px; }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--muted);
+      font-weight: 400;
+      margin: 20px 0 10px;
+      padding-top: 16px;
+      border-top: 0.5px solid rgba(26,26,26,0.12);
+    }
+    h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+    code {
+      font-family: inherit;
+      font-size: 11px;
+      background: rgba(26,26,26,0.05);
+      padding: 2px 6px;
+      border: 0.5px solid rgba(26,26,26,0.1);
+    }
+    p {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    p strong { color: var(--ink); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Kévin RIOU - <em>Export</em></h1>
+    <div class="sub">A4 PDF · Print Helper</div>
+
+    <h2>Print to PDF (in browser)</h2>
+    <p>Opens the CV in a new tab and triggers the print dialog. Choose <strong>Save as PDF</strong> and confirm <strong>A4</strong>, margins <strong>None</strong>, background graphics <strong>On</strong>.</p>
+    <div class="row">
+      <div class="group">
+        <div class="lang-label">English</div>
+        <button class="primary" onclick="openAndPrint('')">Print → PDF (EN)</button>
+        <a class="btn" href="index.html" target="_blank">Preview EN</a>
+      </div>
+      <div class="group">
+        <div class="lang-label">Français</div>
+        <button class="primary" onclick="openAndPrint('?lang=fr')">Print → PDF (FR)</button>
+        <a class="btn" href="index.html?lang=fr" target="_blank">Preview FR</a>
+      </div>
+    </div>
+
+    <h2>Headless export (script)</h2>
+    <p>Runs Chrome in headless mode and writes <code>Kevin-RIOU-CV-en.pdf</code> and <code>Kevin-RIOU-CV-fr.pdf</code> next to <code>index.html</code>:</p>
+    <p><code>./export.sh</code> &nbsp; - both<br>
+       <code>./export.sh en</code> &nbsp; - English only<br>
+       <code>./export.sh fr</code> &nbsp; - French only</p>
+  </div>
+
+  <script>
+    function openAndPrint(query) {
+      const w = window.open('index.html' + query, '_blank');
+      if (!w) return;
+      const tryPrint = () => {
+        try {
+          w.focus();
+          w.print();
+        } catch (_) {}
+      };
+      // Wait for the new window to load + content fetch
+      w.addEventListener('load', () => setTimeout(tryPrint, 600), { once: true });
+    }
+  </script>
+</body>
+</html>

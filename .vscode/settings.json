@@ -1,0 +1,14 @@
+{
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#f63cde",
+    "activityBar.background": "#f63cde",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#505b04",
+    "activityBarBadge.foreground": "#e7e7e7",
+    "sash.hoverBorder": "#f63cde",
+    "sideBar.border": "#f63cde",
+    "tab.activeBorder": "#f63cde"
+  },
+  "peacock.color": "#f40bd6"
+}

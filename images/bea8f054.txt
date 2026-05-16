@@ -1,0 +1,61 @@
+This image is a screenshot of a project management application dashboard, specifically showing a Kanban board view of tasks. The interface uses a dark mode theme with various neon-colored accents.
+
+### Sidebar (Left)
+The left sidebar contains navigation elements:
+*   **Top Left:** Red, yellow, and green window control buttons, with "DEV" in orange text to their right.
+*   **Search:** A search bar with a magnifying glass icon and the text "Search...".
+*   **Navigation Links:**
+    *   **Dashboard:** With a house icon.
+    *   **CLIENTS section:** Includes "Clients" (users icon) and "Projects" (briefcase icon).
+    *   **TASKS section:** Includes "List" (bullet list icon), "Kanban" (board icon, highlighted in orange indicating it's the current view), "Calendar" (calendar icon), and "Recurring" (circular arrows icon).
+    *   **TIME ENTRIES section:** Includes "Day", "Week", and "Month", each with a calendar/grid icon.
+    *   **AI section:** Includes "Suggestions" (lightbulb icon) and "Learnings" (graduation cap icon).
+    *   **DATA section:** Includes "Reports" (bar chart icon) and "Weekly Reports" (document icon).
+*   **Bottom Section:** Displays the user email "kevin@nare.li" and "Business plan," with a logout icon. Below this is a row of small icons: a square, a clock, a box, a document, a clock in a circle, a moon, and a gear.
+
+### Top Header Bar
+*   **Title:** Large white text "Tasks" with a subtitle below: "Track and manage your tasks".
+*   **Filters:** Four dropdown menus: "All Statuses," "All Priorities," "All Clients," and "All Projects."
+*   **View Selectors:** Buttons for "List," "Kanban" (active, highlighted in red), and "Calendar."
+*   **Action Button:** A bright orange-red button on the far right labeled "+ Add Task."
+
+### Statistics Bar
+A horizontal bar below the header shows task counts:
+*   **76 Total** (list icon)
+*   **13 Pending** (open circle icon)
+*   **4 In Progress** (blue clock icon)
+*   **0 Blocked** (red prohibited icon)
+*   **0 Background** (orange minus icon)
+*   **59 Completed** (green checked circle icon)
+
+### Kanban Board (Main Content Area)
+The board is divided into five columns, each with a header showing the status, an icon, and the count of tasks.
+
+1.  **PENDING (13 tasks):**
+    *   **Card 1:** Dashed orange outline. "Update task: Priority change requested for checkout redesign." Subtext: @Luminova, Mobile App (both in orange). Top right icons: lightbulb, checkmark, 'x'.
+    *   **Card 2:** Dashed orange outline. "Create task: Fix mobile display bug on cart page." Subtext: @Piktura (green), Photographer App (blue). Top right icons: lightbulb, checkmark, 'x'.
+    *   **Card 3:** "Abandoned cart email sequence." Subtext: @Atelier Nomade (purple), Marketing Automation (pink). Includes a "HIGH" priority tag in yellow.
+    *   **Card 4:** "Multi-practitioner scheduling." Subtext: @Solaris Health (pink), Practitioner Back-office (pink). Includes a "LOW" tag, a red "3/3" tag, and red "Overdue by..." text.
+
+2.  **IN PROGRESS (4 tasks):**
+    *   **Card 1:** "Legacy data migration script." Subtext: @Luminova, Ops & Monitoring (both in orange). Includes a "MEDIUM" tag with a green border and red text "Overdue by 3 days."
+    *   **Card 2:** "Photo print ordering." Subtext: @Piktura, Online Gallery (both in green). Includes a grey "LOW" tag.
+    *   **Card 3:** "Shareable wishlist." Subtext: @Atelier Nomade, Online Store (both in purple). Includes a grey "LOW" tag.
+    *   **Card 4:** "Verified post-purchase reviews." Subtext: @Atelier Nomade, Online Store (both in purple). Includes a grey "LOW" tag and a "2/5" progress tag.
+
+3.  **BLOCKED (0 tasks):** Displays the text "No tasks" in the center.
+
+4.  **BACKGROUND (0 tasks):** Displays the text "No tasks" in the center.
+
+5.  **COMPLETED (59 tasks):**
+    *   **Card 1:** Dashed orange outline. "Create task: Implement lazy loading on product images." Subtext: @FoodCraft, Showcase Website (both in blue). Top right icons: lightbulb, checkmark, 'x'.
+    *   **Card 2:** Dashed orange outline. "Create task: Configure Stripe webhooks for refunds." Subtext: @Atelier Nomade (purple), Online Store (purple). Top right icons: lightbulb, checkmark, 'x'.
+    *   **Card 3:** Dashed orange outline. "Time entry: Slack discussion about API v2 architecture." Subtext: @Luminova, Ops & Monitoring (both in orange). Top right icons: lightbulb, checkmark, 'x'.
+    *   **Card 4:** Dashed orange outline. "Create task: Fix mobile display bug on cart page." Subtext: @Belvida (green), Showcase Website (green). Top right icons: lightbulb, checkmark, 'x'.
+
+### Bottom Right Action Area
+A floating bar at the bottom right allows for quick time entry:
+*   An input field with placeholder text "What are you working on?".
+*   Dropdown selectors for "No client" and "No project."
+*   A "Task" icon button.
+*   A bright green "Start" button with a play icon.

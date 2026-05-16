@@ -1,0 +1,160 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "highlight": "Architecte",
+    "role": "Frontend",
+    "subtitle": "27 ans · Code depuis 2018",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "github": "@rioukkevin",
+      "linkedin": "#kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+
+  "tags": [
+    { "label": "Senior · 9 Ans", "style": "senior" },
+    { "label": "FR · Natif / EN · Pro", "style": "hl" },
+    { "label": "L'IA en Renfort, Non en Pilote", "style": "hl" },
+    { "label": "Chef d'Équipe" },
+    { "label": "Orienté Frontend", "style": "hl" },
+    { "label": "Mentalité UX / UI", "style": "hl" },
+    { "label": "Autonome" },
+    { "label": "Apprenant Perpétuel" },
+    { "label": "Ouvert au Freelance" }
+  ],
+
+  "approach": [
+    {
+      "title": "Besoins d'Abord",
+      "description": "Tout projet ou fonctionnalité doit bien cerner les besoins utilisateurs et objectifs métier."
+    },
+    {
+      "title": "Conçu pour Évoluer",
+      "description": "Construire en sachant qu'un autre dev pourra reprendre le projet plus tard."
+    },
+    {
+      "title": "Dev Créatif",
+      "description": "Sensibilité design, attention aux détails qui rendront l'expérience utilisateur meilleure."
+    },
+    {
+      "title": "L'IA en Outil",
+      "description": "L'IA se limite à 1M de contexte textuel, sans les besoins ni objectifs humains. Utilisée comme équipe support."
+    }
+  ],
+
+  "projects": [
+    {
+      "type": "App Mobile",
+      "name": "Relation Link",
+      "tech": "React Native · Expo · TypeScript · NextJS",
+      "description": "Un lieu petit et lent pour deux. Vous écrivez un message. Vous le scellez. Il arrive à l'heure de l'autre, pas la vôtre.",
+      "image": "images/relation-link.png",
+      "imageBg": "#f1ece4"
+    },
+    {
+      "type": "Plateforme SaaS",
+      "name": "Technis",
+      "tech": "React · GraphQL · TypeScript · Node.js · SQL",
+      "description": "Solution de sol intelligent. Plateforme SaaS pour aider les clients à mieux gérer leurs bâtiments.",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a"
+    },
+    {
+      "type": "Boutique Shopify",
+      "name": "Musc Intime",
+      "tech": "Liquid · TypeScript · CSS · React · GraphQL",
+      "description": "Refonte complète de la boutique shopify principale, gains techniques et nouvelle identité.",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e"
+    }
+  ],
+
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Alternance × 4",
+      "badgeType": "alternance",
+      "title": "4 Entreprises - Spectre Complet",
+      "description": "Une année chacune : <em>CDG29</em> (info), <em>Triskalia / Eureden</em> (lead frontend, web & mobile), <em>Brioche Pasquier</em> (UI kit, R&D), <em>Alpha8</em> (dev web). Hébergement, backend, frontend, architecture, support, réseau, etc.",
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "CDI × 2",
+      "badgeType": "cdi",
+      "title": "Lead Fullstack @Alpha8 → Dev Fullstack @Technis",
+      "description": "3 ans. <em>Alpha8</em> (2021-22) : direction d'une section SaaS - générateur de rapports personnalisables sur Apollo Federation, contribution à la direction produit. <em>Technis</em> (2022-24, sol intelligent suisse) : pilotage d'équipes dev internationales, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."
+    },
+    {
+      "year": "2024–À jamais",
+      "badge": "Entrepreneur · Nareli",
+      "badgeType": "entrepreneur",
+      "title": "Fondateur & Développeur - Nareli",
+      "description": "<em>Nareli</em> (depuis août 2024) : freelance sur boutiques shopify, application de l'architecture de projets communs à des environnements complexes. Création de produits annexes pour pousser l'IA aux limites et offrir les outils nécessaires."
+    },
+    {
+      "year": "Demain → ...",
+      "badge": "Ensemble",
+      "badgeType": "together",
+      "title": "&lt;Insérez le nom de votre entreprise ici&gt;",
+      "description": "&lt;Contactez-moi pour prendre place ici, je peux vous aider à bâtir la solution à vos problèmes&gt;",
+
+      "future": true
+    }
+  ],
+
+  "manifesto": "\"Dites-moi vos <span>besoins</span>, je bâtirai la solution pour <span>atteindre vos buts</span>.\"",
+
+  "education": [
+    { "short": "Master/MBA", "year": "2019–2021", "title": "Développement web + Management", "school": "MyDigitalSchool Angers" },
+    { "short": "LPWeb", "year": "2018–2019", "title": "Développement web", "school": "Université de Rennes I" },
+    { "short": "DUT", "year": "2016–2018", "title": "Informatique + Management", "school": "Université de Rennes I" }
+  ],
+
+
+  "stack": {
+    "description": "<em>Stacks basés sur React</em>, <em>Next.js</em> par défaut. TypeScript partout. La techno s'adapte aux besoins et objectifs, un langage n'est qu'un moyen de parler à la machine, pas de penser.",
+    "pills": [
+      { "label": "TypeScript", "core": true },
+      { "label": "React", "core": true },
+      { "label": "Next.js", "core": true },
+      { "label": "React Native" },
+      { "label": "Expo" },
+      { "label": "Remotion" },
+      { "label": "Ink" },
+      { "label": "Node.js" },
+      { "label": "GraphQL" },
+      { "label": "REST" },
+      { "label": "Bases SQL" },
+      { "label": "Bases Mongo" },
+      { "label": "Liquid" }
+    ]
+  },
+
+  "interests": [
+    { "icon": "🏎", "label": "Rallye & Sport Auto", "sub": "Précision, rythme, décisions à vive allure." },
+    { "icon": "⛩", "label": "Culture Asiatique", "sub": "Artisanat, minimalisme, retenue en design." },
+    { "icon": "🧪", "label": "Apprenant Perpétuel", "sub": "Stacks et outils nouveaux, chaque semaine." }
+  ],
+
+  "footer": {
+    "quote": "\"L'IA en outil, pas en pilote.\""
+  },
+
+  "sections": {
+    "approach": "Approche",
+    "projects": "Travaux Choisis",
+    "experience": "Expérience",
+    "education": "Formation",
+    "stack": "Stack",
+    "interests": "Au-delà du Code (Presque)"
+  },
+
+  "ui": {
+    "footerEmail": "Écrivez-moi à",
+    "footerGithub": "riou.kkevin@gmail.com",
+    "footerLinkedin": "ou via mes réseaux"
+  }
+}

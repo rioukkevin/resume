@@ -1,0 +1,9 @@
+A vertical screenshot of a mobile application with a minimalist design against a cream-colored background. 
+
+At the very top, the status bar displays the time "10:42" on the left and icons for cellular signal, Wi-Fi, and battery on the right. 
+
+In the center of the screen, the word "PAIRED" is written in a small, light gray, uppercase serif font. Below this are two circular icons positioned side-by-side. The left circle is black with a large white serif letter "K" in the center. The right circle is a muted rust-red color with a large white serif letter "M" in the center. A small rust-red double-headed horizontal arrow ($\leftrightarrow$) is placed between the two circles.
+
+Underneath the icons, a headline in a large, black, italicized serif font reads "You and Mira, linked." Below this headline is a line of smaller, gray text in a serif font that says, "End-to-end keys live only on your phone."
+
+Near the bottom of the screen, a final line of text in a small, gray, uppercase serif font is flanked by two four-pointed stars: "✦ ONE THREAD, TWO PHONES ✦".
