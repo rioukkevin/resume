@@ -1,0 +1,225 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "highlight": "Software",
+    "role": "Architect",
+    "subtitle": "27 y/o · Building since 2017",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "github": "@rioukkevin",
+      "githubUrl": "https://kevin.riou.pro",
+      "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+  "tags": [
+    {
+      "label": "Senior · 9 Years",
+      "style": "senior"
+    },
+    {
+      "label": "FR · Native / EN · Working",
+      "style": "hl"
+    },
+    {
+      "label": "AI Enhanced, Not AI Driven",
+      "style": "hl"
+    },
+    {
+      "label": "Team Lead"
+    },
+    {
+      "label": "System Design",
+      "style": "hl"
+    },
+    {
+      "label": "Full Spectrum",
+      "style": "hl"
+    },
+    {
+      "label": "Autonomous"
+    },
+    {
+      "label": "Perpetual Learner"
+    }
+  ],
+  "approach": [
+    {
+      "title": "Needs-First",
+      "description": "Every architecture decision starts from the user's needs and the business goals."
+    },
+    {
+      "title": "Built to Evolve",
+      "description": "Maintainable by design: another developer must be able to take the project over later."
+    },
+    {
+      "title": "Big Picture",
+      "description": "Hosting, network, backend, frontend: designing with the whole system in mind."
+    },
+    {
+      "title": "AI as a Tool",
+      "description": "AI is limited to a 1M textual context; humans have no limits."
+    }
+  ],
+  "projects": [
+    {
+      "type": "SaaS Platform",
+      "name": "Technis",
+      "tech": "React · GraphQL · TypeScript · Node.js · SQL",
+      "description": "Smart flooring solution. Building a SaaS platform, from GraphQL API to UI, for clients to manage buildings.",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a"
+    },
+    {
+      "type": "Shopify Store",
+      "name": "Musc Intime",
+      "tech": "Liquid · TypeScript · CSS · React · GraphQL",
+      "description": "Full rework of the main Shopify store: technical improvements and a whole new branding.",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e"
+    },
+    {
+      "type": "SaaS Product",
+      "name": "Overlitch",
+      "tech": "Next.js · React · TypeScript · Twitch API · Polar · OBS",
+      "description": "Twitch overlay packs: every scene, alert and widget in one look, running on live Twitch data, synced to OBS.",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
+    }
+  ],
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Internship × 4",
+      "badgeType": "alternance",
+      "title": "4 Companies - Full Spectrum",
+      "description": "One year each: <em>CDG29</em> (IT), <em>Triskalia / Eureden</em> (frontend lead, web & mobile), <em>Brioche Pasquier</em> (UI kit, R&D), <em>Alpha8</em> (web dev). Architecture, hosting, backend, frontend, network, support, etc.",
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "Fulltime × 2",
+      "badgeType": "cdi",
+      "title": "Fullstack Lead @Alpha8 → Fullstack Dev @Technis",
+      "description": "3 years. <em>Alpha8</em> (2021-22): led a SaaS section, a customizable report generator built on Apollo Federation; helped shape product direction. <em>Technis</em> (2022-24, Swiss smart-flooring): managed international dev teams, contributed to the Paris 2024 Olympics project, drove documentation and frontend best-practices."
+    },
+    {
+      "year": "2024–Forever",
+      "badge": "Entrepreneur · Nareli",
+      "badgeType": "entrepreneur",
+      "title": "Founder & Developer - Nareli",
+      "description": "<em>Nareli</em> (since Aug 2024): freelance on Shopify stores, bringing the architecture of common projects to complex environments. Creating some products on the side to push AI to limits and give people the tools they need."
+    },
+    {
+      "year": "Now → ...",
+      "badge": "Together",
+      "badgeType": "together",
+      "title": "&lt;Insert your company name here&gt;",
+      "description": "&lt;Contact me to take place here. I'll help you build the solution to your problems.&gt;",
+      "future": true
+    }
+  ],
+  "manifesto": "\"Tell me your <span>needs</span>, I'll design the solution to <span>reach your goals</span>.\"",
+  "education": [
+    {
+      "short": "Master/MBA",
+      "year": "2019–2021",
+      "title": "Web development + Management",
+      "school": "MyDigitalSchool Angers"
+    },
+    {
+      "short": "LPWeb",
+      "year": "2018–2019",
+      "title": "Web development",
+      "school": "University of Rennes I"
+    },
+    {
+      "short": "DUT",
+      "year": "2016–2018",
+      "title": "Computer Science + Management",
+      "school": "University of Rennes I"
+    }
+  ],
+  "stack": {
+    "description": "Practices before tools: <em>SOLID</em>, <em>KISS</em> and <em>DDD</em> for simple code split by role, <em>CI/CD</em> and unit tests as a safety net, AI skills to make deliverables reliable. Tech adapts to needs and goals.",
+    "pills": [
+      {
+        "label": "SOLID",
+        "core": true
+      },
+      {
+        "label": "KISS",
+        "core": true
+      },
+      {
+        "label": "DDD",
+        "core": true
+      },
+      {
+        "label": "CI/CD",
+        "core": true
+      },
+      {
+        "label": "Unit Tests",
+        "core": true
+      },
+      {
+        "label": "AI Skills",
+        "core": true
+      },
+      {
+        "label": "Strong Typing"
+      },
+      {
+        "label": "Microservices"
+      },
+      {
+        "label": "Loose Coupling"
+      },
+      {
+        "label": "Code Review"
+      },
+      {
+        "label": "Scalability"
+      }
+    ]
+  },
+  "interests": [
+    {
+      "icon": "images/icons/rally.png",
+      "iconScale": 0.7,
+      "label": "Rally & Motorsport",
+      "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance."
+    },
+    {
+      "icon": "images/icons/torii.png",
+      "iconScale": 0.6,
+      "label": "Asian Culture",
+      "sub": "The culture of respect, discipline and harmony."
+    },
+    {
+      "icon": "images/icons/tools.png",
+      "iconScale": 0.5,
+      "label": "Perpetual Optimizer",
+      "sub": "I always optimize my tools to improve my daily life & work."
+    }
+  ],
+  "footer": {
+    "quote": "\"AI as a tool, not AI-driven.\""
+  },
+  "sections": {
+    "approach": "Approach",
+    "projects": "Selected Work",
+    "experience": "Experience",
+    "education": "Education",
+    "stack": "Stack & Practices",
+    "interests": "Beyond Coding (Almost)"
+  },
+  "ui": {
+    "footerEmail": "Reach me at",
+    "footerGithub": "riou.kkevin@gmail.com",
+    "footerLinkedin": "or via my socials"
+  }
+}

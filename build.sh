@@ -1,59 +1,60 @@
 #!/usr/bin/env bash
-# Inline content.json and content.fr.json into index.html between the
-# BEGIN/END markers so the page works when opened via file:// (no server).
+# Inline every content file into cv.html between the BEGIN/END data-all
+# markers so the page works when opened via file:// (no server).
+#
+# The inline block is a JSON map:
+#   content.json            -> "en"
+#   content.<lang>.json     -> "<lang>"
+#   variants/<v>.<lang>.json -> "<v>.<lang>"
 #
 # Safe to re-run. Source of truth stays in the JSON files; the inline
-# blocks are just a cached copy used as a fallback.
+# block is just a cached copy used as a fallback.
 
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-HTML="index.html"
+HTML="cv.html"
 
 if [[ ! -f "$HTML" ]]; then
   echo "[err] $HTML not found" >&2
   exit 1
 fi
 
-inline_one() {
-  local key="$1"
-  local file="$2"
+echo "-> Inlining content into $HTML"
 
-  if [[ ! -f "$file" ]]; then
-    echo "  - skip $key: $file not found"
-    return
-  fi
-
-  # Validate JSON
-  if ! python3 -c "import json, sys; json.load(open('$file'))" >/dev/null 2>&1; then
-    echo "[err] $file is not valid JSON" >&2
-    exit 1
-  fi
-
-  python3 - "$HTML" "$key" "$file" <<'PY'
+python3 - "$HTML" <<'PY'
 import json, re, sys, pathlib
 
-html_path, key, json_path = sys.argv[1], sys.argv[2], sys.argv[3]
-html = pathlib.Path(html_path).read_text(encoding='utf-8')
-payload = json.dumps(json.loads(pathlib.Path(json_path).read_text(encoding='utf-8')), ensure_ascii=False)
+html_path = pathlib.Path(sys.argv[1])
+
+files = {'en': pathlib.Path('content.json')}
+for f in sorted(pathlib.Path('.').glob('content.*.json')):
+    files[f.name.split('.')[1]] = f
+for f in sorted(pathlib.Path('variants').glob('*.json')):
+    files[f.stem] = f  # "<variant>.<lang>"
+
+data = {}
+for key, path in files.items():
+    try:
+        data[key] = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"[err] {path}: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"  [ok] {key} <- {path}")
+
+payload = json.dumps(data, ensure_ascii=False)
 # Escape `</script` defensively so embedded JSON can never break out of the script tag
 payload = payload.replace('</', '<\\/')
-pattern = re.compile(
-    r'(/\* BEGIN ' + re.escape(key) + r' \*/)(.*?)(/\* END ' + re.escape(key) + r' \*/)',
-    re.DOTALL,
-)
+
+html = html_path.read_text(encoding='utf-8')
+pattern = re.compile(r'(/\* BEGIN data-all \*/)(.*?)(/\* END data-all \*/)', re.DOTALL)
 new_html, count = pattern.subn(lambda m: m.group(1) + payload + m.group(3), html, count=1)
 if count == 0:
-    print(f"[err] markers for {key} not found in {html_path}", file=sys.stderr)
+    print(f"[err] data-all markers not found in {html_path}", file=sys.stderr)
     sys.exit(1)
-pathlib.Path(html_path).write_text(new_html, encoding='utf-8')
-size = len(payload)
-print(f"  [ok] {key} <- {json_path} ({size} bytes inlined)")
+html_path.write_text(new_html, encoding='utf-8')
+print(f"  {len(payload)} bytes inlined")
 PY
-}
 
-echo "-> Inlining content into $HTML"
-inline_one "data-en" "content.json"
-inline_one "data-fr" "content.fr.json"
-echo "[ok] Done. Open index.html directly (file://) or via a server."
+echo "[ok] Done. Open cv.html directly (file://) or via a server."

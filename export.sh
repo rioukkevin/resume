@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Export the CV to A4 PDFs (EN + FR) via headless Chrome.
+# Export the CV to A4 PDFs via headless Chrome: the default CV plus every
+# variant in variants/, each in EN + FR.
 # Usage:
-#   ./export.sh                # exports both languages
-#   ./export.sh en             # only English
-#   ./export.sh fr             # only French
-#   ./export.sh en fr          # explicit list
+#   ./export.sh                    # everything
+#   ./export.sh en                 # only English (all versions)
+#   ./export.sh fr lead-dev        # only French, only the lead-dev variant
+#   ./export.sh default            # only the default CV (both languages)
+# Output: Kevin-RIOU-CV-<lang>.pdf (default), Kevin-RIOU-CV-<variant>-<lang>.pdf
 
 set -euo pipefail
 
@@ -32,14 +34,23 @@ if [[ -z "$CHROME" ]]; then
   exit 1
 fi
 
-LANGS=("$@")
-if [[ ${#LANGS[@]} -eq 0 ]]; then
-  LANGS=("en" "fr")
-fi
+ALL_VARIANTS=("default")
+for f in variants/*.en.json; do
+  [[ -f "$f" ]] && ALL_VARIANTS+=("$(basename "$f" .en.json)")
+done
+
+# Args are either languages (2 letters) or variant names
+LANGS=()
+VARIANTS=()
+for arg in "$@"; do
+  if [[ "$arg" =~ ^[a-z]{2}$ ]]; then LANGS+=("$arg"); else VARIANTS+=("$arg"); fi
+done
+[[ ${#LANGS[@]} -eq 0 ]] && LANGS=("en" "fr")
+[[ ${#VARIANTS[@]} -eq 0 ]] && VARIANTS=("${ALL_VARIANTS[@]}")
 
 mkdir -p "$OUT_DIR"
 
-# Sync inline JSON into index.html so the page works under file:// too.
+# Sync inline JSON into cv.html so the page works under file:// too.
 if [[ -x "./build.sh" ]]; then
   ./build.sh >/dev/null
 fi
@@ -60,33 +71,37 @@ for _ in {1..30}; do
   sleep 0.1
 done
 
-for LANG_CODE in "${LANGS[@]}"; do
-  if [[ "$LANG_CODE" == "en" ]]; then
-    URL="http://127.0.0.1:$PORT/"
-  else
-    URL="http://127.0.0.1:$PORT/?lang=$LANG_CODE"
-  fi
-  OUT="$OUT_DIR/$NAME-$LANG_CODE.pdf"
+for VARIANT in "${VARIANTS[@]}"; do
+  for LANG_CODE in "${LANGS[@]}"; do
+    if [[ "$VARIANT" == "default" ]]; then
+      URL="http://127.0.0.1:$PORT/cv.html?lang=$LANG_CODE"
+      OUT="$OUT_DIR/$NAME-$LANG_CODE.pdf"
+    else
+      URL="http://127.0.0.1:$PORT/cv.html?v=$VARIANT&lang=$LANG_CODE"
+      OUT="$OUT_DIR/$NAME-$VARIANT-$LANG_CODE.pdf"
+    fi
 
-  echo "->Rendering $LANG_CODE ->$OUT"
-  "$CHROME" \
-    --headless=new \
-    --disable-gpu \
-    --no-sandbox \
-    --hide-scrollbars \
-    --no-pdf-header-footer \
-    --run-all-compositor-stages-before-draw \
-    --virtual-time-budget=10000 \
-    --print-to-pdf="$OUT" \
-    "$URL" >/dev/null 2>&1
+    echo "->Rendering $VARIANT/$LANG_CODE ->$OUT"
+    rm -f "$OUT"
+    "$CHROME" \
+      --headless=new \
+      --disable-gpu \
+      --no-sandbox \
+      --hide-scrollbars \
+      --no-pdf-header-footer \
+      --run-all-compositor-stages-before-draw \
+      --virtual-time-budget=10000 \
+      --print-to-pdf="$OUT" \
+      "$URL" >/dev/null 2>&1
 
-  if [[ -f "$OUT" ]]; then
-    SIZE=$(du -h "$OUT" | cut -f1)
-    echo "  [ok] $OUT ($SIZE)"
-  else
-    echo "  [err] Failed to render $LANG_CODE" >&2
-    exit 1
-  fi
+    if [[ -f "$OUT" ]]; then
+      SIZE=$(du -h "$OUT" | cut -f1)
+      echo "  [ok] $OUT ($SIZE)"
+    else
+      echo "  [err] Failed to render $VARIANT/$LANG_CODE" >&2
+      exit 1
+    fi
+  done
 done
 
 echo "[ok] Done."

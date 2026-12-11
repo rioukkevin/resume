@@ -1,311 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin RIOU - Fullstack Developer, Frontend Focus</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Kevin RIOU - CV</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --paper: #f5f0e8;
+      --accent: #c23616;
+      --muted: #8a8575;
+      --line: rgba(26,26,26,0.12);
+      --bg: #d5d0c8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Courier New', 'Courier', monospace;
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a { color: inherit; }
+
+    /* ─── SIDE PANEL ─── */
+    .panel {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 36px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      overflow-y: auto;
+    }
+    .brand h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
+    .brand h1 em { font-style: italic; color: var(--accent); }
+    .brand p {
+      margin-top: 8px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .langs { display: inline-flex; border: 1px solid var(--ink); }
+    .langs button {
+      padding: 7px 14px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .langs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+    .versions { list-style: none; border-top: 1px solid var(--line); position: relative; }
+    .versions button {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      transition: color .15s, padding .15s;
+    }
+    .versions .num { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+    .versions .name { font-family: Georgia, serif; font-size: 18px; letter-spacing: -0.3px; }
+    .versions button:hover { padding-left: 10px; }
+    .versions button[aria-current="true"] { color: var(--accent); padding-left: 10px; }
+    .versions button[aria-current="true"] .num { color: var(--accent); }
+    .versions button[aria-current="true"] .name { font-style: italic; }
+
+    .actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 16px;
+      border: 1px solid var(--ink);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .hint { font-size: 10px; color: var(--muted); text-align: center; letter-spacing: 1px; }
+
+    /* ─── PREVIEW STAGE ─── */
+    .stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 28px 20px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .frame-box { position: relative; flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .viewport iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 0;
+      transform-origin: 0 0;
+      transition: opacity .2s;
+    }
+    .viewport iframe.loading { opacity: 0; }
+
+    .nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      font-size: 18px;
+      transition: background .15s, color .15s;
+    }
+    .nav:hover { background: var(--ink); color: var(--paper); }
+    .counter {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    /* ─── SMALL SCREENS ─── */
+    @media (max-width: 900px) {
+      body { display: block; height: auto; }
+      .panel { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 18px; gap: 18px; }
+      .versions { display: flex; overflow-x: auto; gap: 6px; border: 0; }
+      .versions button { white-space: nowrap; border: 1px solid var(--line); padding: 8px 12px; }
+      .versions button:hover, .versions button[aria-current="true"] { padding-left: 12px; border-color: var(--accent); }
+      .versions .name { font-size: 14px; }
+      .actions { flex-direction: row; }
+      .actions .btn { flex: 1; }
+      .hint { display: none; }
+      .stage { padding: 16px 8px 36px; gap: 8px; }
+      .nav { width: 34px; height: 34px; font-size: 14px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="a4" id="cv"></div>
+  <aside class="panel">
+    <div class="brand">
+      <h1>Kevin <em>RIOU</em></h1>
+      <p data-i18n="tagline"></p>
+    </div>
 
-  <!--
-    Inline data fallback so the page works when opened via file:// (where fetch() is blocked).
-    `./build.sh` rewrites the contents between the BEGIN/END markers from content.json / content.fr.json.
-    Edit the JSON files, not the inline blocks.
-  -->
-  <script type="application/json" id="data-en">
-    /* BEGIN data-en */{"header": {"name": "Kevin RIOU", "highlight": "Frontend", "role": "Architect", "subtitle": "27 y/o · Building since 2017", "stamp": "Riou Kevin", "contact": {"email": "riou.kkevin@gmail.com", "github": "@rioukkevin", "linkedin": "in → kevinatooof", "location": "Paris, France"}}, "tags": [{"label": "Senior · 9 Years", "style": "senior"}, {"label": "FR · Native / EN · Working", "style": "hl"}, {"label": "AI Enhanced, Not AI Driven", "style": "hl"}, {"label": "Team Lead"}, {"label": "Frontend Oriented", "style": "hl"}, {"label": "UX / UI Mindset", "style": "hl"}, {"label": "Autonomous"}, {"label": "Perpetual Learner"}, {"label": "Open to Freelance"}], "approach": [{"title": "Needs-First", "description": "Projects or features need to properly understand the user's needs and the business goals."}, {"title": "Built to Evolve", "description": "Building and keeping in mind another developer could take the project over later."}, {"title": "Creative Dev", "description": "Design sensibility; paying attention to the details that make the user experience better."}, {"title": "AI as a Tool", "description": "AI is limited to a 1M textual context; it doesn't have human needs and goals in mind. I use it as a support team."}], "projects": [{"type": "Mobile App", "name": "Relation Link", "tech": "React Native · Expo · TypeScript · NextJS", "description": "A small, slow place for two people. You write one message. You seal it. It lands at your partner's hour, not yours.", "image": "images/relation-link.png", "imageBg": "#f1ece4"}, {"type": "SaaS Platform", "name": "Technis", "tech": "React · GraphQL · TypeScript · Node.js · SQL", "description": "Smart flooring solution. Building a SaaS platform for the clients to better manage their buildings.", "image": "images/technis.png", "imageBg": "#e8472a"}, {"type": "Shopify Store", "name": "Musc Intime", "tech": "Liquid · TypeScript · CSS · React · GraphQL", "description": "Full rework of the main shopify store, Technical improvements and whole new branding.", "image": "images/musc-intime.png", "imageBg": "#6b1a2e"}], "experience": [{"year": "2017–2021", "badge": "Internship × 4", "badgeType": "alternance", "title": "4 Companies - Full Spectrum", "description": "One year each: <em>CDG29<\/em> (IT), <em>Triskalia / Eureden<\/em> (frontend lead, web & mobile), <em>Brioche Pasquier<\/em> (UI kit, R&D), <em>Alpha8<\/em> (web dev). Hosting, backend, frontend, architecture, support, network, etc.", "compact": true}, {"year": "2021–2024", "badge": "Fulltime × 2", "badgeType": "cdi", "title": "Fullstack Lead @Alpha8 → Fullstack Dev @Technis", "description": "3 years. <em>Alpha8<\/em> (2021-22): led a SaaS section - customizable report generator on Apollo Federation, helped shape product direction. <em>Technis<\/em> (2022-24, Swiss smart-flooring): managed international dev teams, contributed to the Paris 2024 Olympics project, drove documentation and frontend best-practices."}, {"year": "2024–Forever", "badge": "Entrepreneur · Nareli", "badgeType": "entrepreneur", "title": "Founder & Developer - Nareli", "description": "<em>Nareli<\/em> (since Aug 2024): freelance on Shopify stores, applying the architecture of common projects to complex environments. Creating some products on the side to push AI to limits and give people the tools they need."}, {"year": "Now → ...", "badge": "Together", "badgeType": "together", "title": "&lt;Insert your company name here&gt;", "description": "&lt;Contact me to take place here. I'll help you build the solution to your problems.&gt;", "future": true}], "manifesto": "\"Tell me your <span>needs<\/span>, I'll build the solution to <span>reach your goals<\/span>.\"", "education": [{"short": "Master/MBA", "year": "2019–2021", "title": "Web development + Management", "school": "MyDigitalSchool Angers"}, {"short": "LPWeb", "year": "2018–2019", "title": "Web development", "school": "University of Rennes I"}, {"short": "DUT", "year": "2016–2018", "title": "Computer Science + Management", "school": "University of Rennes I"}], "stack": {"description": "<em>React-based stacks<\/em>, <em>Next.js<\/em> by default. TypeScript everywhere. Technologies adapt to needs and goals; a language is only a way to speak to a computer, not a way to think.", "pills": [{"label": "TypeScript", "core": true}, {"label": "React", "core": true}, {"label": "Next.js", "core": true}, {"label": "React Native"}, {"label": "Expo"}, {"label": "Remotion"}, {"label": "Ink"}, {"label": "Node.js"}, {"label": "GraphQL"}, {"label": "REST"}, {"label": "SQLBased Databases"}, {"label": "Mongo Databases"}, {"label": "Liquid"}]}, "interests": [{"icon": "images/icons/rally.png", "iconScale": 0.7, "label": "Rally & Motorsport", "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance."}, {"icon": "images/icons/torii.png", "iconScale": 0.6, "label": "Asian Culture", "sub": "The culture of respect, discipline and harmony."}, {"icon": "images/icons/tools.png", "iconScale": 0.5, "label": "Perpetual Optimizer", "sub": "I always optimize my tools to improve my daily life & work."}], "footer": {"quote": "\"AI as a tool, not AI-driven.\""}, "sections": {"approach": "Approach", "projects": "Selected Work", "experience": "Experience", "education": "Education", "stack": "Stack", "interests": "Beyond Coding (Almost)"}, "ui": {"footerEmail": "Reach me at", "footerGithub": "riou.kkevin@gmail.com", "footerLinkedin": "or via my socials"}}/* END data-en */
-  </script>
-  <script type="application/json" id="data-fr">
-    /* BEGIN data-fr */{"header": {"name": "Kevin RIOU", "highlight": "Architecte", "role": "Frontend", "subtitle": "27 ans · Problem solver depuis 2017", "stamp": "Riou Kevin", "contact": {"email": "riou.kkevin@gmail.com", "github": "@rioukkevin", "linkedin": "in → kevinatooof", "location": "Paris, France"}}, "tags": [{"label": "Senior · 9 Ans", "style": "senior"}, {"label": "FR · Natif / EN · Pro", "style": "hl"}, {"label": "L'IA en Renfort, Pas en Pilote", "style": "hl"}, {"label": "Leader d'Équipe"}, {"label": "Frontend Orienté", "style": "hl"}, {"label": "Mentalité UX / UI", "style": "hl"}, {"label": "Autonome"}, {"label": "Adaptatif"}, {"label": "Ouvert au Freelance"}], "approach": [{"title": "Les Besoins d'Abord", "description": "Pour chaque projet ou fonctionnalité, il faut bien comprendre les besoins utilisateurs et objectifs métier."}, {"title": "Conçu pour Évoluer", "description": "Construire en sachant qu'un autre dev peut reprendre le projet plus tard."}, {"title": "Dev Créatif", "description": "Sensibilité design, attention aux détails pour une bonne expérience utilisateur."}, {"title": "L'IA en Outil", "description": "L'IA se limite à 1M de contexte textuel, sans la compréhension humaine des besoins et objectifs."}], "projects": [{"type": "App Mobile", "name": "Relation Link", "tech": "React Native · Expo · TypeScript · NextJS", "description": "Un endroit pour deux, sceller votre message pour que votre bien aimé le reçoive scellé jusqu'à la bonne heure.", "image": "images/relation-link.png", "imageBg": "#f1ece4"}, {"type": "Plateforme SaaS", "name": "Technis", "tech": "React · GraphQL · TypeScript · Node.js · SQL", "description": "Solution de sol intelligent. Plateforme SaaS pour aider les clients à mieux gérer leurs bâtiments.", "image": "images/technis.png", "imageBg": "#e8472a"}, {"type": "Boutique Shopify", "name": "Musc Intime", "tech": "Liquid · TypeScript · CSS · React · GraphQL", "description": "Refonte complète de la boutique shopify principale, gains techniques et nouvelle identité graphique.", "image": "images/musc-intime.png", "imageBg": "#6b1a2e"}], "experience": [{"year": "2017–2021", "badge": "Alternance × 4", "badgeType": "alternance", "title": "4 Entreprises - Spectre Complet du développeur", "description": "Une année chacune : <em>CDG29<\/em> (informaticien), <em>Triskalia / Eureden<\/em> (lead frontend, web & mobile), <em>Brioche Pasquier<\/em> (R&D), <em>Alpha8<\/em> (dev fullstack). Hébergement, backend, frontend, architecture, support, etc.", "compact": true}, {"year": "2021–2024", "badge": "CDI × 2", "badgeType": "cdi", "title": "Lead Fullstack @Alpha8 → Fullstack Dev @Technis", "description": "3 ans. <em>Alpha8<\/em> (2021-22) : gestion d'une partie de SaaS - générateur de rapports personnalisables, contribution à la direction produit. <em>Technis<\/em> (2022-24, sol intelligent Suisse) : pilotage d'équipes, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."}, {"year": "2024–Aujourd'hui", "badge": "Entrepreneur · Nareli", "badgeType": "entrepreneur", "title": "Fondateur & Développeur - Nareli", "description": "<em>Nareli<\/em> (depuis août 2024) : freelance sur boutiques shopify, application de l'architecture de projets classiques à un environnement complexe. Création de produits numériques pour pousser l'IA dans ses limites et répondre à des besoins B2B et B2C."}, {"year": "Demain → ...", "badge": "Ensemble", "badgeType": "together", "title": "&lt;Insérez le nom de votre entreprise ici&gt;", "description": "&lt;Contactez-moi pour remplir cette case, je vous aiderai à solutionner vos problèmes&gt;", "future": true}], "manifesto": "\"Dites-moi vos <span>besoins<\/span>, je bâtirai la solution pour <span>atteindre vos buts<\/span>.\"", "education": [{"short": "Master/MBA", "year": "2019–2021", "title": "Développement web + Management", "school": "MyDigitalSchool Angers"}, {"short": "LPWeb", "year": "2018–2019", "title": "Développement web", "school": "Université de Rennes I"}, {"short": "DUT", "year": "2016–2018", "title": "Informatique + Management", "school": "Université de Rennes I"}], "stack": {"description": "<em>Stacks basés sur React<\/em>, <em>Next.js<\/em> par défaut. TypeScript partout. La techno s'adapte aux besoins et objectifs, un langage n'est qu'un moyen de parler à la machine, le langage ne défini pas la manière de penser.", "pills": [{"label": "TypeScript", "core": true}, {"label": "React", "core": true}, {"label": "Next.js", "core": true}, {"label": "React Native"}, {"label": "Expo"}, {"label": "Remotion"}, {"label": "Ink"}, {"label": "Node.js"}, {"label": "GraphQL"}, {"label": "REST"}, {"label": "Bases SQL"}, {"label": "Bases Mongo"}, {"label": "Liquid"}]}, "interests": [{"icon": "images/icons/rally.png", "iconScale": 0.7, "label": "Rallye & Sport Auto", "sub": "Le Rallycross c'est l'art de piloter un véhicule à la limite de ses performances."}, {"icon": "images/icons/torii.png", "iconScale": 0.6, "label": "Culture Asiatique", "sub": "Culture du respect, de la discipline et de l'harmonie."}, {"icon": "images/icons/tools.png", "iconScale": 0.5, "label": "Optimisateur Perpétuel", "sub": "J'optimise toujours mes outils pour améliorer ma vie quotidienne et mon travail."}], "footer": {"quote": "\"L'IA en outil, pas en pilote.\""}, "sections": {"approach": "Approche", "projects": "Travaux Choisis", "experience": "Expérience", "education": "Formation", "stack": "Stack", "interests": "Au-delà du Code (Presque)"}, "ui": {"footerEmail": "Écrivez-moi à", "footerGithub": "riou.kkevin@gmail.com", "footerLinkedin": "ou via mes réseaux"}}/* END data-fr */
-  </script>
+    <div>
+      <div class="label" data-i18n="language"></div>
+      <div class="langs" id="langs"></div>
+    </div>
 
+    <div>
+      <div class="label" data-i18n="versions"></div>
+      <ul class="versions" id="versions"></ul>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" id="pdf" download></a>
+      <a class="btn" id="open" target="_blank" rel="noopener"></a>
+      <p class="hint" data-i18n="hint"></p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <button class="nav" id="prev" aria-label="Previous">←</button>
+    <div class="frame-box" id="box">
+      <div class="viewport" id="viewport">
+        <iframe id="frame" title="CV" scrolling="no"></iframe>
+      </div>
+    </div>
+    <button class="nav" id="next" aria-label="Next">→</button>
+    <div class="counter" id="counter"></div>
+  </main>
+
+  <script src="versions.js"></script>
   <script>
-    // ─── MOCK TEMPLATES (visual-only, not content) ─── //
-    const MOCKS = {
-      mobile: `
-        <div class="sc-preview prev-mobile">
-          <div>
-            <div class="pm-circles">
-              <div class="pm-c dk">K</div>
-              <div class="pm-arr">⟷</div>
-              <div class="pm-c rs">M</div>
-            </div>
-            <div class="pm-hl">Linked.</div>
-          </div>
-        </div>`,
-      desktop: `
-        <div class="sc-preview prev-desktop">
-          <div class="pd-wrap">
-            <div class="pd-sb">
-              <div class="pd-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
-              <div class="pd-nav on">Kanban</div>
-              <div class="pd-nav">Calendar</div>
-              <div class="pd-nav">AI</div>
-            </div>
-            <div class="pd-mn">
-              <div class="pd-mh">Tasks</div>
-              <div class="pd-cols">
-                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div><div class="pd-tk"></div></div>
-                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div></div>
-                <div class="pd-cl"><div class="pd-tk"></div><div class="pd-tk"></div><div class="pd-tk"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>`,
-      shopify: `
-        <div class="sc-preview prev-shopify">
-          <div class="ps-wrap">
-            <div class="ps-nav">MUSC INTIME</div>
-            <div class="ps-hero">Beauty</div>
-            <div class="ps-prods">
-              <div class="ps-prod"></div>
-              <div class="ps-prod"></div>
-              <div class="ps-prod"></div>
-            </div>
-          </div>
-        </div>`
+    const VERSIONS = window.CV_VERSIONS;
+    const LANGS = window.CV_LANGS;
+
+    const UI = {
+      fr: { tagline: 'CV · 5 profils', language: 'Langue', versions: 'Versions',
+            pdf: 'Télécharger le PDF', open: 'Ouvrir en plein écran', hint: '← → pour naviguer' },
+      en: { tagline: 'Resume · 5 profiles', language: 'Language', versions: 'Versions',
+            pdf: 'Download PDF', open: 'Open full page', hint: '← → to navigate' },
     };
 
-    // ─── RENDER FUNCTIONS ─── //
+    // cv.html lays out an A4 page (794px) inside 16px side / 32px top padding.
+    // The iframe is rendered at that native size, cropped to the page + a small margin, then scaled.
+    const FRAME = { w: 826, h: 1235 };
+    const VIEW = { w: 826, h: 1155, top: 16 };
 
-    function renderHeader(h) {
-      return `
-        <div class="header-stamp">${h.stamp}</div>
-        <div class="header">
-          <div class="header-left">
-            <h1>${h.name}, <em>${h.highlight}</em> ${h.role}</h1>
-            <div class="header-title">${h.subtitle}</div>
-          </div>
-          <div class="header-right">
-            <a href="mailto:${h.contact.email}">${h.contact.email}</a><br>
-            <a href="https://${h.contact.github}">${h.contact.github}</a><br>
-            <a href="https://${h.contact.linkedin}">${h.contact.linkedin}</a><br>
-            ${h.contact.location}
-          </div>
-        </div>`;
+    // ─── STATE (mirrored in the URL: ?v=<variant>&lang=<lang>) ─── //
+    const params = new URLSearchParams(location.search);
+    const initialLang = LANGS.includes(params.get('lang')) ? params.get('lang')
+      : (navigator.language || '').startsWith('fr') ? 'fr' : 'en';
+    const initialIndex = Math.max(0, VERSIONS.findIndex(x => x.v === (params.get('v') || null)));
+    const state = { index: initialIndex, lang: initialLang };
+
+    const $ = id => document.getElementById(id);
+    const frame = $('frame');
+
+    // ─── RENDER ─── //
+    function renderStatic() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+      $('pdf').textContent = t.pdf;
+      $('open').textContent = t.open;
+
+      $('langs').innerHTML = LANGS.map(l =>
+        `<button data-lang="${l}" aria-pressed="${l === state.lang}">${l}</button>`).join('');
+
+      $('versions').innerHTML = VERSIONS.map((x, i) => `
+        <li><button data-index="${i}" aria-current="${i === state.index}">
+          <span class="num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="name">${x.label[state.lang]}</span>
+        </button></li>`).join('');
+
+      // Mobile: versions are a horizontal strip, keep the active one in sight
+      const list = $('versions');
+      const active = list.querySelector('[aria-current="true"]');
+      list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
     }
 
-    function renderTags(tags) {
-      return `<div class="tags-row">${
-        tags.map(t => `<span class="${t.style || ''}">${t.label}</span>`).join('')
-      }</div>`;
-    }
+    function render() {
+      const { v, label } = VERSIONS[state.index];
+      const query = window.cvQuery(v, state.lang);
+      const src = 'cv.html' + query;
 
-    function renderApproach(items) {
-      return items.map((a, i) => `
-        <div class="approach-card">
-          <div class="a-num">${String(i + 1).padStart(2, '0')}</div>
-          <h3>${a.title}</h3>
-          <p>${a.description}</p>
-        </div>`).join('');
-    }
+      renderStatic();
+      $('pdf').href = window.cvPdf(v, state.lang);
+      $('open').href = src;
+      $('counter').textContent = `${String(state.index + 1).padStart(2, '0')} / ${String(VERSIONS.length).padStart(2, '0')}`;
+      document.title = `Kevin RIOU - ${label[state.lang]}`;
+      history.replaceState(null, '', query);
 
-    function renderProjects(projects) {
-      return projects.map(p => {
-        const visual = p.image
-          ? `<div class="sc-preview sc-image" style="background:${p.imageBg || 'var(--paper)'}"><img src="${p.image}" alt="${p.name}"></div>`
-          : (MOCKS[p.mock] || '');
-        return `
-        <div class="sc-card">
-          ${visual}
-          <div class="sc-info">
-            <div class="sc-type">${p.type}</div>
-            <div class="sc-name">${p.name}</div>
-            ${p.description ? `<div class="sc-desc">${p.description}</div>` : ''}
-            <div class="sc-tech">${p.tech}</div>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function renderTimeline(items) {
-      return items.map(e => `
-        <div class="tl-item${e.compact ? ' tl-compact' : ''}${e.future ? ' future' : ''}">
-          <div class="tl-dot${e.future ? ' future' : ''}"></div>
-          <div class="tl-meta">
-            <div class="tl-year">${e.year}</div>
-            <div class="tl-type-badge ${e.badgeType}">${e.badge}</div>
-          </div>
-          <div class="tl-body">
-            <h4>${e.title}</h4>
-            <p>${e.description}</p>
-          </div>
-        </div>`).join('');
-    }
-
-    function renderStack(stack) {
-      return `
-        <p>${stack.description}</p>
-        <div class="stack-pills">
-          ${stack.pills.map(p => `<span class="${p.core ? 'core' : ''}">${p.label}</span>`).join('')}
-        </div>`;
-    }
-
-    // ─── Heroicons v2 (outline) — used by Beyond Coding (Almost) ─── //
-    const HEROICONS = {
-      'bolt': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3.75 13.5L14.25 2.25L12 10.5H20.25L9.75 21.75L12 13.5H3.75Z"/></svg>',
-      'globe-asia-australia': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12.75 3.03081V3.59808C12.75 3.93196 12.8983 4.24858 13.1548 4.46233L14.2234 5.35284C14.6651 5.7209 14.7582 6.36275 14.4393 6.84112L13.9282 7.60766C13.6507 8.02398 13.2423 8.3359 12.7676 8.49413L12.6254 8.54154C11.9327 8.77243 11.6492 9.59877 12.0542 10.2063C12.4237 10.7605 12.2238 11.5131 11.6281 11.811L9 13.125L9.42339 14.1835C9.608 14.645 9.40803 15.171 8.96343 15.3933C8.5503 15.5999 8.04855 15.4814 7.77142 15.1119L7.09217 14.2062C6.59039 13.5372 5.55995 13.6301 5.18594 14.3781L4.5 15.75L3.88804 15.903M12.75 3.03081C12.5027 3.0104 12.2526 3 12 3C7.02944 3 3 7.02944 3 12C3 13.3984 3.31894 14.7223 3.88804 15.903M12.75 3.03081C17.3696 3.41192 21 7.282 21 12C21 13.8792 20.4241 15.6239 19.4391 17.0672M19.4391 17.0672L19.2628 16.5385C18.9566 15.6197 18.0968 15 17.1283 15H16.5L16.1756 14.6756C15.9031 14.4031 15.5335 14.25 15.1481 14.25C14.5977 14.25 14.0945 14.561 13.8484 15.0533L13.8119 15.1263C13.6131 15.5237 13.2567 15.8195 12.8295 15.9416L11.8408 16.2241C11.2906 16.3813 10.9461 16.9263 11.0401 17.4907L11.1131 17.9285C11.1921 18.4026 11.6022 18.75 12.0828 18.75C12.9291 18.75 13.6805 19.2916 13.9482 20.0945L14.1628 20.7384M19.4391 17.0672C18.2095 18.8688 16.3425 20.2007 14.1628 20.7384M14.1628 20.7384C13.47 20.9093 12.7456 21 12 21C8.42785 21 5.34177 18.9189 3.88804 15.903M15.7498 9C15.7498 9.89602 15.3569 10.7003 14.7341 11.25"/></svg>',
-      'academic-cap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4.25933 10.1466C3.98688 12.2307 3.82139 14.3483 3.76853 16.494C6.66451 17.703 9.41893 19.1835 12 20.9036C14.5811 19.1835 17.3355 17.703 20.2315 16.494C20.1786 14.3484 20.0131 12.2307 19.7407 10.1467M4.25933 10.1466C3.38362 9.8523 2.49729 9.58107 1.60107 9.3337C4.84646 7.05887 8.32741 5.0972 12 3.49255C15.6727 5.0972 19.1536 7.05888 22.399 9.33371C21.5028 9.58109 20.6164 9.85233 19.7407 10.1467M4.25933 10.1466C6.94656 11.0499 9.5338 12.1709 12 13.4886C14.4663 12.1709 17.0535 11.0499 19.7407 10.1467M6.75 15C7.16421 15 7.5 14.6642 7.5 14.25C7.5 13.8358 7.16421 13.5 6.75 13.5C6.33579 13.5 6 13.8358 6 14.25C6 14.6642 6.33579 15 6.75 15ZM6.75 15V11.3245C8.44147 10.2735 10.1936 9.31094 12 8.44329M4.99264 19.9926C6.16421 18.8211 6.75 17.2855 6.75 15.75V14.25"/></svg>'
-    };
-
-    function renderIconCell(icon, label, scale) {
-      if (!icon) return '';
-      const styleAttr = scale != null ? ` style="transform:scale(${scale})"` : '';
-      if (/\.(png|jpe?g|webp|svg|gif)$/i.test(icon)) {
-        return `<img src="${icon}" alt="${label || ''}"${styleAttr}>`;
+      if (frame.getAttribute('src') !== src) {
+        frame.classList.add('loading');
+        frame.setAttribute('src', src);
       }
-      // SVG/emoji fallback: wrap so scale still applies if provided
-      const inner = HEROICONS[icon] || icon;
-      return scale != null ? `<span class="int-icon-wrap"${styleAttr}>${inner}</span>` : inner;
     }
 
-    function renderInterests(items) {
-      return items.map(i => `
-        <div class="int-item">
-          <div class="int-icon">${renderIconCell(i.icon, i.label, i.iconScale)}</div>
-          <div class="int-text">
-            <span class="int-label">${i.label}</span>
-            ${i.sub ? `<span class="int-sub">${i.sub}</span>` : ''}
-          </div>
-        </div>`).join('');
+    function fit() {
+      const box = $('box');
+      const narrow = window.matchMedia('(max-width: 900px)').matches;
+      const scale = narrow
+        ? box.clientWidth / VIEW.w
+        : Math.min(box.clientWidth / VIEW.w, box.clientHeight / VIEW.h);
+      const vp = $('viewport');
+      vp.style.width = `${VIEW.w * scale}px`;
+      vp.style.height = `${VIEW.h * scale}px`;
+      frame.style.width = `${FRAME.w}px`;
+      frame.style.height = `${FRAME.h}px`;
+      frame.style.transform = `scale(${scale}) translateY(-${VIEW.top}px)`;
     }
 
-    function renderEducation(items) {
-      return items.map(e => `
-        <div class="edu-item">
-          <div class="edu-year">${e.short || e.year}</div>
-          <div class="edu-body">
-            <div class="edu-title">${e.title}</div>
-            <div class="edu-school"><em>${e.year}</em> · ${e.school}</div>
-          </div>
-        </div>`).join('');
+    function go(step) {
+      state.index = (state.index + step + VERSIONS.length) % VERSIONS.length;
+      render();
     }
 
-    // ─── MAIN ─── //
+    // ─── EVENTS ─── //
+    frame.addEventListener('load', () => frame.classList.remove('loading'));
+    $('prev').addEventListener('click', () => go(-1));
+    $('next').addEventListener('click', () => go(1));
+    $('versions').addEventListener('click', e => {
+      const b = e.target.closest('[data-index]');
+      if (b) { state.index = Number(b.dataset.index); render(); }
+    });
+    $('langs').addEventListener('click', e => {
+      const b = e.target.closest('[data-lang]');
+      if (b) { state.lang = b.dataset.lang; render(); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+    window.addEventListener('resize', fit);
 
-    const lang = new URLSearchParams(location.search).get('lang');
-    const langCode = lang && /^[a-z]{2}$/.test(lang) ? lang : 'en';
-    const contentFile = langCode === 'en' ? 'content.json' : `content.${langCode}.json`;
-    document.documentElement.lang = langCode;
-
-    function readInline(id) {
-      const node = document.getElementById(id);
-      if (!node) return null;
-      const raw = node.textContent
-        .replace(/\/\* BEGIN [\w-]+ \*\//, '')
-        .replace(/\/\* END [\w-]+ \*\//, '')
-        .trim();
-      if (!raw || raw === 'null') return null;
-      try { return JSON.parse(raw); } catch { return null; }
-    }
-
-    function loadContent() {
-      return fetch(contentFile)
-        .then(r => { if (!r.ok) throw new Error('not ok'); return r.json(); })
-        .catch(() => fetch('content.json').then(r => r.json()))
-        .catch(() => {
-          // file:// or offline - fall back to inline JSON
-          const inline = readInline(`data-${langCode}`) || readInline('data-en');
-          if (inline) return inline;
-          throw new Error('No content available. Open via a local server or run ./build.sh to inline content.');
-        });
-    }
-
-    loadContent()
-      .then(data => {
-        document.getElementById('cv').innerHTML = `
-          ${renderHeader(data.header)}
-          ${renderTags(data.tags)}
-
-          <div class="content">
-            <!-- ROW 1: Approach + Selected Work -->
-            <div class="row-2col split-asym">
-              <div class="col">
-                <div class="sec-head" style="margin-top:0">
-                  <h2><span class="sec-num">01</span> ${data.sections.approach}</h2>
-                </div>
-                <div class="approach-row">
-                  ${renderApproach(data.approach)}
-                </div>
-              </div>
-              <div class="col">
-                <div class="sec-head" style="margin-top:0">
-                  <h2><span class="sec-num">02</span> ${data.sections.projects}</h2>
-                </div>
-                <div class="showcase-col">
-                  ${renderProjects(data.projects)}
-                </div>
-              </div>
-            </div>
-
-            <!-- Manifesto -->
-            <div class="manifesto">
-              <p>${data.manifesto}</p>
-            </div>
-
-            <!-- FULL WIDTH: Experience -->
-            <div class="sec-head">
-              <h2><span class="sec-num">03</span> ${data.sections.experience}</h2>
-            </div>
-            <div class="timeline timeline-grow">
-              ${renderTimeline(data.experience)}
-            </div>
-
-            <!-- Education strip -->
-            <div class="sec-head" style="margin-top:-1mm">
-              <h2><span class="sec-num">04</span> ${data.sections.education}</h2>
-            </div>
-            <div class="education-row">
-              ${renderEducation(data.education)}
-            </div>
-
-            <!-- ROW 2: Stack + Beyond Code -->
-            <div class="row-2col" style="margin-top:1mm">
-              <div class="col">
-                <div class="sec-head" style="margin-top:0">
-                  <h2><span class="sec-num">05</span> ${data.sections.stack}</h2>
-                </div>
-                <div class="stack-simple">
-                  ${renderStack(data.stack)}
-                </div>
-              </div>
-              <div class="col">
-                <div class="sec-head" style="margin-top:0">
-                  <h2><span class="sec-num">06</span> ${data.sections.interests}</h2>
-                </div>
-                <div class="interests-compact">
-                  ${renderInterests(data.interests)}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="page-footer">
-            <span>${data.header.name} - ${new Date().getFullYear()}</span>
-            <span style="font-family:Georgia,serif;font-style:italic;font-size:7.5px">${data.footer.quote}</span>
-            <div>
-              <span>${data.ui.footerEmail}</span>
-              <a href="mailto:${data.header.contact.email}">${data.ui.footerGithub}</a>
-              <a href="https://linkedin.com/in/kevinatooof">${data.ui.footerLinkedin}</a>
-            </div>
-          </div>
-        `;
-      })
-      .catch(err => {
-        document.getElementById('cv').innerHTML = `
-          <div style="padding:40mm 20mm;font-family:Georgia,serif;color:#1a1a1a">
-            <h1 style="font-size:24px;margin-bottom:8mm;color:#c23616">Content not loaded</h1>
-            <p style="font-size:12px;line-height:1.6;margin-bottom:6mm">${err.message}</p>
-            <p style="font-size:11px;line-height:1.6;color:#8a8575">
-              <strong>If you opened this file by double-clicking it</strong>, browsers block <code>fetch()</code> from <code>file://</code> for security.
-              Either run a local server in this folder:
-            </p>
-            <pre style="background:rgba(0,0,0,0.05);padding:3mm 4mm;margin-top:3mm;font-size:11px">cd &quot;${location.pathname.replace(/[^\/]*$/, '')}&quot; &amp;&amp; python3 -m http.server</pre>
-            <p style="font-size:11px;margin-top:4mm;color:#8a8575">…or run <code>./build.sh</code> once to inline the JSON so this page works under <code>file://</code> too.</p>
-          </div>`;
-      });
+    render();
+    fit();
   </script>
 </body>
 </html>

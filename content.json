@@ -8,7 +8,9 @@
     "contact": {
       "email": "riou.kkevin@gmail.com",
       "github": "@rioukkevin",
+      "githubUrl": "https://kevin.riou.pro",
       "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
       "location": "Paris, France"
     }
   },
@@ -21,8 +23,7 @@
     { "label": "Frontend Oriented", "style": "hl" },
     { "label": "UX / UI Mindset", "style": "hl" },
     { "label": "Autonomous" },
-    { "label": "Perpetual Learner" },
-    { "label": "Open to Freelance" }
+    { "label": "Perpetual Learner" }
   ],
 
   "approach": [
@@ -40,18 +41,18 @@
     },
     {
       "title": "AI as a Tool",
-      "description": "AI is limited to a 1M textual context; it doesn't have human needs and goals in mind. I use it as a support team."
+      "description": "AI is limited to a 1M textual context; humans have no limits."
     }
   ],
 
   "projects": [
     {
-      "type": "Mobile App",
-      "name": "Relation Link",
-      "tech": "React Native · Expo · TypeScript · NextJS",
-      "description": "A small, slow place for two people. You write one message. You seal it. It lands at your partner's hour, not yours.",
-      "image": "images/relation-link.png",
-      "imageBg": "#f1ece4"
+      "type": "SaaS Product",
+      "name": "Overlitch",
+      "tech": "Next.js · React · TypeScript · Twitch API · Polar · OBS",
+      "description": "Twitch overlay packs: every scene, alert and widget in one look, running on live Twitch data, synced to OBS.",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
     },
     {
       "type": "SaaS Platform",

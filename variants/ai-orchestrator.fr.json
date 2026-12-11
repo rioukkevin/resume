@@ -1,0 +1,206 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "highlight": "Orchestrateur",
+    "role": "IA",
+    "subtitle": "27 ans · Problem solver depuis 2017",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "github": "@rioukkevin",
+      "githubUrl": "https://kevin.riou.pro",
+      "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+  "tags": [
+    {
+      "label": "Senior · 9 Ans",
+      "style": "senior"
+    },
+    {
+      "label": "FR · Natif / EN · Pro",
+      "style": "hl"
+    },
+    {
+      "label": "Workflows Multi-Agents",
+      "style": "hl"
+    },
+    {
+      "label": "Leader d'Équipe"
+    },
+    {
+      "label": "Humain dans la Boucle",
+      "style": "hl"
+    },
+    {
+      "label": "Autonome"
+    },
+    {
+      "label": "Adaptatif"
+    }
+  ],
+  "approach": [
+    {
+      "title": "Les Besoins d'Abord",
+      "description": "Je porte les besoins utilisateurs et objectifs métier ; les agents reçoivent une mission claire et cadrée."
+    },
+    {
+      "title": "Contexte d'Abord",
+      "description": "Specs et contexte d'abord, pour que les agents bâtissent le vrai besoin."
+    },
+    {
+      "title": "Revue Humaine",
+      "description": "Tout code généré est relu et testé : aller vite sans perdre en qualité."
+    },
+    {
+      "title": "L'IA en Équipe",
+      "description": "L'IA se limite à 1M de contexte. Les agents sont mon équipe, l'architecture reste humaine."
+    }
+  ],
+  "projects": [
+    {
+      "type": "Produit SaaS",
+      "name": "Overlitch",
+      "tech": "Next.js · React · TypeScript · Twitch API · Polar · OBS",
+      "description": "Packs d'overlays Twitch : scènes, alertes et widgets dans un même style, sur données Twitch en direct, synchro OBS.",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
+    },
+    {
+      "type": "Plateforme SaaS",
+      "name": "Technis",
+      "tech": "React · GraphQL · TypeScript · Node.js · SQL",
+      "description": "Sol intelligent. Pilotage d'équipes internationales sur la plateforme SaaS de gestion de bâtiments.",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a"
+    },
+    {
+      "type": "Boutique Shopify",
+      "name": "Musc Intime",
+      "tech": "Liquid · TypeScript · CSS · React · GraphQL",
+      "description": "Refonte complète de la boutique Shopify principale : gains techniques et nouvelle identité graphique.",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e"
+    }
+  ],
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Alternance × 4",
+      "badgeType": "alternance",
+      "title": "4 Entreprises - Spectre Complet du développeur",
+      "description": "Une année chacune : <em>CDG29</em> (informaticien), <em>Triskalia / Eureden</em> (lead frontend, web & mobile), <em>Brioche Pasquier</em> (R&D), <em>Alpha8</em> (dev fullstack). Hébergement, backend, frontend, architecture, support, etc.",
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "CDI × 2",
+      "badgeType": "cdi",
+      "title": "Lead Fullstack @Alpha8 → Fullstack Dev @Technis",
+      "description": "3 ans. <em>Alpha8</em> (2021-22) : gestion d'une partie de SaaS - générateur de rapports personnalisables, contribution à la direction produit. <em>Technis</em> (2022-24, sol intelligent Suisse) : pilotage d'équipes, contribution au projet JO Paris 2024, impulsion documentation et bonnes pratiques frontend."
+    },
+    {
+      "year": "2024–Aujourd'hui",
+      "badge": "Entrepreneur · Nareli",
+      "badgeType": "entrepreneur",
+      "title": "Fondateur & Développeur - Nareli",
+      "description": "<em>Nareli</em> (depuis août 2024) : freelance sur boutiques shopify, architecture de projets classiques appliquée à un environnement complexe. Workflows <em>multi-agents</em> au quotidien (Claude Code, sous-agents, skills) ; produits pour pousser l'IA dans ses limites."
+    },
+    {
+      "year": "Demain → ...",
+      "badge": "Ensemble",
+      "badgeType": "together",
+      "title": "&lt;Insérez le nom de votre entreprise ici&gt;",
+      "description": "&lt;Contactez-moi pour remplir cette case, je vous aiderai à solutionner vos problèmes&gt;",
+      "future": true
+    }
+  ],
+  "manifesto": "\"Dites-moi vos <span>besoins</span>, j'orchestrerai la solution pour <span>atteindre vos buts</span>.\"",
+  "education": [
+    {
+      "short": "Master/MBA",
+      "year": "2019–2021",
+      "title": "Développement web + Management",
+      "school": "MyDigitalSchool Angers"
+    },
+    {
+      "short": "LPWeb",
+      "year": "2018–2019",
+      "title": "Développement web",
+      "school": "Université de Rennes I"
+    },
+    {
+      "short": "DUT",
+      "year": "2016–2018",
+      "title": "Informatique + Management",
+      "school": "Université de Rennes I"
+    }
+  ],
+  "stack": {
+    "description": "Le bon modèle pour chaque tâche : <em>Claude</em> pour le code, <em>Claude Design</em> pour le visuel, <em>GPT</em> pour la 3D, <em>Mistral</em> pour la souveraineté, des modèles maison pour les tâches précises.",
+    "pills": [
+      {
+        "label": "Claude",
+        "core": true
+      },
+      {
+        "label": "Claude Design",
+        "core": true
+      },
+      {
+        "label": "GPT",
+        "core": true
+      },
+      {
+        "label": "Mistral",
+        "core": true
+      },
+      {
+        "label": "Modèles Maison",
+        "core": true
+      },
+      {
+        "label": "Multi-Agents",
+        "core": true
+      }
+    ]
+  },
+  "interests": [
+    {
+      "icon": "images/icons/rally.png",
+      "iconScale": 0.7,
+      "label": "Rallye & Sport Auto",
+      "sub": "Le Rallycross c'est l'art de piloter un véhicule à la limite de ses performances."
+    },
+    {
+      "icon": "images/icons/torii.png",
+      "iconScale": 0.6,
+      "label": "Culture Asiatique",
+      "sub": "Culture du respect, de la discipline et de l'harmonie."
+    },
+    {
+      "icon": "images/icons/tools.png",
+      "iconScale": 0.5,
+      "label": "Optimisateur Perpétuel",
+      "sub": "J'optimise toujours mes outils pour améliorer ma vie quotidienne et mon travail."
+    }
+  ],
+  "footer": {
+    "quote": "\"L'IA en équipe, l'humain pilote.\""
+  },
+  "sections": {
+    "approach": "Approche",
+    "projects": "Travaux Choisis",
+    "experience": "Expérience",
+    "education": "Formation",
+    "stack": "Stack IA",
+    "interests": "Au-delà du Code (Presque)"
+  },
+  "ui": {
+    "footerEmail": "Écrivez-moi à",
+    "footerGithub": "riou.kkevin@gmail.com",
+    "footerLinkedin": "ou via mes réseaux"
+  }
+}

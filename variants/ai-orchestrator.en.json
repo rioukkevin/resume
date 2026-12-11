@@ -1,0 +1,206 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "highlight": "AI",
+    "role": "Orchestrator",
+    "subtitle": "27 y/o · Building since 2017",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "github": "@rioukkevin",
+      "githubUrl": "https://kevin.riou.pro",
+      "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+  "tags": [
+    {
+      "label": "Senior · 9 Years",
+      "style": "senior"
+    },
+    {
+      "label": "FR · Native / EN · Working",
+      "style": "hl"
+    },
+    {
+      "label": "Multi-Agent Workflows",
+      "style": "hl"
+    },
+    {
+      "label": "Team Lead"
+    },
+    {
+      "label": "Human in the Loop",
+      "style": "hl"
+    },
+    {
+      "label": "Autonomous"
+    },
+    {
+      "label": "Perpetual Learner"
+    }
+  ],
+  "approach": [
+    {
+      "title": "Needs-First",
+      "description": "I own the user's needs and the business goals; agents only get a clear, scoped mission."
+    },
+    {
+      "title": "Context-First",
+      "description": "Specs, context and constraints come first, so agents build what's needed, not guesses."
+    },
+    {
+      "title": "Human Review",
+      "description": "Every AI output is reviewed and tested before it ships, so speed never costs quality."
+    },
+    {
+      "title": "AI as a Team",
+      "description": "AI is limited to a 1M textual context, blind to human goals. Agents are my support team; the architecture stays mine."
+    }
+  ],
+  "projects": [
+    {
+      "type": "SaaS Product",
+      "name": "Overlitch",
+      "tech": "Next.js · React · TypeScript · Twitch API · Polar · OBS",
+      "description": "Twitch overlay packs: every scene, alert and widget in one look, running on live Twitch data, synced to OBS.",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
+    },
+    {
+      "type": "SaaS Platform",
+      "name": "Technis",
+      "tech": "React · GraphQL · TypeScript · Node.js · SQL",
+      "description": "Smart flooring SaaS. Coordinated international dev teams on a platform to manage buildings.",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a"
+    },
+    {
+      "type": "Shopify Store",
+      "name": "Musc Intime",
+      "tech": "Liquid · TypeScript · CSS · React · GraphQL",
+      "description": "Full rework of the main Shopify store: technical improvements and a whole new branding.",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e"
+    }
+  ],
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Internship × 4",
+      "badgeType": "alternance",
+      "title": "4 Companies - Full Spectrum",
+      "description": "One year each: <em>CDG29</em> (IT), <em>Triskalia / Eureden</em> (frontend lead, web & mobile), <em>Brioche Pasquier</em> (UI kit, R&D), <em>Alpha8</em> (web dev). Hosting, backend, frontend, architecture, support, network, etc.",
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "Fulltime × 2",
+      "badgeType": "cdi",
+      "title": "Fullstack Lead @Alpha8 → Fullstack Dev @Technis",
+      "description": "3 years. <em>Alpha8</em> (2021-22): led a SaaS section - customizable report generator on Apollo Federation, helped shape product direction. <em>Technis</em> (2022-24, Swiss smart-flooring): managed international dev teams, contributed to the Paris 2024 Olympics project, drove documentation and frontend best-practices."
+    },
+    {
+      "year": "2024–Forever",
+      "badge": "Entrepreneur · Nareli",
+      "badgeType": "entrepreneur",
+      "title": "Founder & Developer - Nareli",
+      "description": "<em>Nareli</em> (since Aug 2024): freelance on Shopify stores, applying common-project architecture to complex environments. Daily <em>multi-agent workflows</em> (Claude Code, sub-agents, reusable skills); side products pushing AI to its limits."
+    },
+    {
+      "year": "Now → ...",
+      "badge": "Together",
+      "badgeType": "together",
+      "title": "&lt;Insert your company name here&gt;",
+      "description": "&lt;Contact me to take place here. I'll help you build the solution to your problems.&gt;",
+      "future": true
+    }
+  ],
+  "manifesto": "\"Tell me your <span>needs</span>, I'll orchestrate the build to <span>reach your goals</span>.\"",
+  "education": [
+    {
+      "short": "Master/MBA",
+      "year": "2019–2021",
+      "title": "Web development + Management",
+      "school": "MyDigitalSchool Angers"
+    },
+    {
+      "short": "LPWeb",
+      "year": "2018–2019",
+      "title": "Web development",
+      "school": "University of Rennes I"
+    },
+    {
+      "short": "DUT",
+      "year": "2016–2018",
+      "title": "Computer Science + Management",
+      "school": "University of Rennes I"
+    }
+  ],
+  "stack": {
+    "description": "The right model for each job: <em>Claude</em> for code, <em>Claude Design</em> for visuals, <em>GPT</em> for 3D models, <em>Mistral</em> for sovereignty, in-house models for specific tasks.",
+    "pills": [
+      {
+        "label": "Claude",
+        "core": true
+      },
+      {
+        "label": "Claude Design",
+        "core": true
+      },
+      {
+        "label": "GPT",
+        "core": true
+      },
+      {
+        "label": "Mistral",
+        "core": true
+      },
+      {
+        "label": "In-House Models",
+        "core": true
+      },
+      {
+        "label": "Multi-Agent",
+        "core": true
+      }
+    ]
+  },
+  "interests": [
+    {
+      "icon": "images/icons/rally.png",
+      "iconScale": 0.7,
+      "label": "Rally & Motorsport",
+      "sub": "The Rallycross is the art of driving a vehicle at the limit of its performance."
+    },
+    {
+      "icon": "images/icons/torii.png",
+      "iconScale": 0.6,
+      "label": "Asian Culture",
+      "sub": "The culture of respect, discipline and harmony."
+    },
+    {
+      "icon": "images/icons/tools.png",
+      "iconScale": 0.5,
+      "label": "Perpetual Optimizer",
+      "sub": "I always optimize my tools to improve my daily life & work."
+    }
+  ],
+  "footer": {
+    "quote": "\"AI as a team, the human pilots.\""
+  },
+  "sections": {
+    "approach": "Approach",
+    "projects": "Selected Work",
+    "experience": "Experience",
+    "education": "Education",
+    "stack": "AI Stack",
+    "interests": "Beyond Coding (Almost)"
+  },
+  "ui": {
+    "footerEmail": "Reach me at",
+    "footerGithub": "riou.kkevin@gmail.com",
+    "footerLinkedin": "or via my socials"
+  }
+}

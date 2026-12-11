@@ -121,29 +121,34 @@
 
     <h2>Print to PDF (in browser)</h2>
     <p>Opens the CV in a new tab and triggers the print dialog. Choose <strong>Save as PDF</strong> and confirm <strong>A4</strong>, margins <strong>None</strong>, background graphics <strong>On</strong>.</p>
-    <div class="row">
-      <div class="group">
-        <div class="lang-label">English</div>
-        <button class="primary" onclick="openAndPrint('')">Print → PDF (EN)</button>
-        <a class="btn" href="index.html" target="_blank">Preview EN</a>
-      </div>
-      <div class="group">
-        <div class="lang-label">Français</div>
-        <button class="primary" onclick="openAndPrint('?lang=fr')">Print → PDF (FR)</button>
-        <a class="btn" href="index.html?lang=fr" target="_blank">Preview FR</a>
-      </div>
-    </div>
+    <div id="versions"></div>
 
     <h2>Headless export (script)</h2>
-    <p>Runs Chrome in headless mode and writes <code>Kevin-RIOU-CV-en.pdf</code> and <code>Kevin-RIOU-CV-fr.pdf</code> next to <code>index.html</code>:</p>
-    <p><code>./export.sh</code> &nbsp; - both<br>
+    <p>Runs Chrome in headless mode and writes <code>Kevin-RIOU-CV-&lt;lang&gt;.pdf</code> (default) and <code>Kevin-RIOU-CV-&lt;version&gt;-&lt;lang&gt;.pdf</code> next to <code>cv.html</code>:</p>
+    <p><code>./export.sh</code> &nbsp; - every version, both languages<br>
        <code>./export.sh en</code> &nbsp; - English only<br>
-       <code>./export.sh fr</code> &nbsp; - French only</p>
+       <code>./export.sh fr lead-dev</code> &nbsp; - one version, French only<br>
+       <code>./export.sh default</code> &nbsp; - default CV only</p>
   </div>
 
+  <script src="versions.js"></script>
   <script>
+    // Version list lives in versions.js (shared with the home page)
+    const LANGS = [{ code: 'en', label: 'English' }, { code: 'fr', label: 'Français' }];
+    const queryFor = window.cvQuery;
+
+    document.getElementById('versions').innerHTML = window.CV_VERSIONS.map(({ v, label }) => `
+      <div class="lang-label" style="margin-top:14px">${label.en}${v ? '' : ' (default)'}</div>
+      <div class="row">
+        ${LANGS.map(l => `
+          <div class="group">
+            <button class="primary" onclick="openAndPrint('${queryFor(v, l.code)}')">Print → PDF (${l.code.toUpperCase()})</button>
+            <a class="btn" href="cv.html${queryFor(v, l.code)}" target="_blank">Preview ${l.code.toUpperCase()}</a>
+          </div>`).join('')}
+      </div>`).join('');
+
     function openAndPrint(query) {
-      const w = window.open('index.html' + query, '_blank');
+      const w = window.open('cv.html' + query, '_blank');
       if (!w) return;
       const tryPrint = () => {
         try {
