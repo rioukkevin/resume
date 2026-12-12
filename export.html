@@ -135,20 +135,20 @@
   <script>
     // Version list lives in versions.js (shared with the home page)
     const LANGS = [{ code: 'en', label: 'English' }, { code: 'fr', label: 'Français' }];
-    const queryFor = window.cvQuery;
+    const VERSIONS = window.CV_ITEMS;
 
-    document.getElementById('versions').innerHTML = window.CV_VERSIONS.map(({ v, label }) => `
-      <div class="lang-label" style="margin-top:14px">${label.en}${v ? '' : ' (default)'}</div>
+    document.getElementById('versions').innerHTML = VERSIONS.map(item => `
+      <div class="lang-label" style="margin-top:14px">${item.group.toUpperCase()} · ${item.label.en}</div>
       <div class="row">
         ${LANGS.map(l => `
           <div class="group">
-            <button class="primary" onclick="openAndPrint('${queryFor(v, l.code)}')">Print → PDF (${l.code.toUpperCase()})</button>
-            <a class="btn" href="cv.html${queryFor(v, l.code)}" target="_blank">Preview ${l.code.toUpperCase()}</a>
+            <button class="primary" onclick="openAndPrint('${window.cvSrc(item, l.code)}')">Print → PDF (${l.code.toUpperCase()})</button>
+            <a class="btn" href="${window.cvSrc(item, l.code)}" target="_blank">Preview ${l.code.toUpperCase()}</a>
           </div>`).join('')}
       </div>`).join('');
 
-    function openAndPrint(query) {
-      const w = window.open('cv.html' + query, '_blank');
+    function openAndPrint(src) {
+      const w = window.open(src, '_blank');
       if (!w) return;
       const tryPrint = () => {
         try {

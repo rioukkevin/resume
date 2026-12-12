@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin RIOU - CV</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="cv"></div>
+
+  <script>
+    const CIRCLE_ORDER = ['human', 'need', 'dev', 'ai'];
+
+    // ─── DIAGRAM ─── //
+    // Four circles that all contain the centre point: Kevin sits where every one of them collides,
+    // and is drawn as the light source. Geometry is in viewBox units; label spots sit in the part
+    // of each circle no other circle covers.
+    const DG = {
+      view: { x: 22, y: 12, w: 356, h: 306 },
+      center: { x: 200, y: 165 },
+      r: 88,
+      core: 31,
+      circles: {
+        need:  { x: 200, y: 105, label: { x: 200, y: 42 },  kw: 'below' },  // top
+        ai:    { x: 270, y: 165, label: { x: 316, y: 156 }, kw: 'below' },  // right
+        dev:   { x: 200, y: 225, label: { x: 200, y: 290 }, kw: 'above' },  // bottom
+        human: { x: 130, y: 165, label: { x: 84,  y: 156 }, kw: 'below' },  // left
+      },
+      overlaps: {
+        'human-need': { x: 148, y: 116 },
+        'need-ai':    { x: 252, y: 116 },
+        'ai-dev':     { x: 252, y: 216 },
+        'dev-human':  { x: 148, y: 216 },
+      },
+    };
+
+    function renderDiagram(d) {
+      const { center: C, r, view: V, core } = DG;
+      const entries = Object.entries(DG.circles);
+
+      // Each circle is an aura: almost clear in the middle, gathering colour towards its rim,
+      // plus a faint glow just outside the rim that fades to nothing.
+      const defs = entries.map(([k]) => `
+        <radialGradient id="aura-${k}">
+          <stop offset="0"    style="stop-color: var(--c-${k}); stop-opacity: 0"/>
+          <stop offset=".55"  style="stop-color: var(--c-${k}); stop-opacity: .04"/>
+          <stop offset=".88"  style="stop-color: var(--c-${k}); stop-opacity: .13"/>
+          <stop offset="1"    style="stop-color: var(--c-${k}); stop-opacity: .26"/>
+        </radialGradient>
+        <radialGradient id="glow-${k}">
+          <stop offset="${(r / (r + 9)).toFixed(3)}" style="stop-color: var(--c-${k}); stop-opacity: .16"/>
+          <stop offset="1" style="stop-color: var(--c-${k}); stop-opacity: 0"/>
+        </radialGradient>
+        <radialGradient id="spark-${k}" cx=".38" cy=".38" r=".62">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".55" style="stop-color: var(--c-${k})"/>
+          <stop offset="1" style="stop-color: var(--c-${k})"/>
+        </radialGradient>`).join('');
+
+      const glows = entries.map(([k, p]) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="${r + 9}" fill="url(#glow-${k})"/>`).join('');
+      const circles = entries.map(([k, p]) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#aura-${k})" class="dg-circle" style="--c: var(--c-${k})"/>`).join('');
+
+      const labels = entries.map(([k, p]) => {
+        const c = d.circles[k], l = p.label;
+        const kws = c.keywords.map((w, i) => {
+          const y = p.kw === 'below' ? l.y + 13.5 + i * 10.5 : l.y - 40 + i * 10.5;
+          return `<text x="${l.x}" y="${y}" class="dg-kw">${w}</text>`;
+        }).join('');
+        return `<text x="${l.x}" y="${l.y}" class="dg-label" style="fill: var(--d-${k})">${c.label}</text>${kws}`;
+      }).join('');
+
+      const overlaps = Object.entries(DG.overlaps).map(([k, p]) => {
+        const text = d.overlaps[k];
+        const w = text.length * 5.6 + 12;  // Inter 7.8px uppercase + tracking
+        return `<g class="dg-overlap">
+          <rect x="${p.x - w / 2}" y="${p.y - 6.8}" width="${w}" height="13.6" rx="6.8"/>
+          <text x="${p.x}" y="${p.y + 2.7}">${text}</text>
+        </g>`;
+      }).join('');
+
+      // The core: a warm radial light, faint concentric rings, one spark per circle on the inner ring
+      const rings = [core + 9, core + 17, core + 26].map((rr, i) =>
+        `<circle cx="${C.x}" cy="${C.y}" r="${rr}" class="dg-ring" style="stroke-opacity: ${[.42, .26, .14][i]}"/>`).join('');
+      const sparks = entries.map(([k, p]) => {
+        const a = Math.atan2(p.y - C.y, p.x - C.x), rr = core + 9;
+        return `<circle cx="${C.x + Math.cos(a) * rr}" cy="${C.y + Math.sin(a) * rr}" r="2.4" fill="url(#spark-${k})"/>`;
+      }).join('');
+
+      return `
+        <svg class="diagram" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            ${defs}
+            <radialGradient id="halo">
+              <stop offset="0"   stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset=".42" stop-color="#fff7ec" stop-opacity=".95"/>
+              <stop offset=".62" stop-color="#ffe2bf" stop-opacity=".55"/>
+              <stop offset=".82" stop-color="#ffd0b0" stop-opacity=".2"/>
+              <stop offset="1"   stop-color="#ffd0b0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="core-fill" cx=".42" cy=".36" r=".7">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".7" stop-color="#fffaf2"/>
+              <stop offset="1" stop-color="#ffeedd"/>
+            </radialGradient>
+            <linearGradient id="core-rim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3a65a"/>
+              <stop offset="1" stop-color="#ee7a62"/>
+            </linearGradient>
+          </defs>
+          ${glows}
+          ${circles}
+          <circle cx="${C.x}" cy="${C.y}" r="${core + 36}" fill="url(#halo)"/>
+          ${rings}
+          ${labels}
+          ${overlaps}
+          ${sparks}
+          <circle cx="${C.x}" cy="${C.y}" r="${core}" fill="url(#core-fill)" class="dg-core"/>
+          <text x="${C.x}" y="${C.y + 2.5}" class="dg-name">${d.center.name}</text>
+          <text x="${C.x}" y="${C.y + 13.5}" class="dg-sub">${d.center.sub}</text>
+        </svg>`;
+    }
+
+    // ─── BLOCKS ─── //
+    const sec = (title, extra = '') =>
+      `<div class="sec-head"><span class="glint"></span><h2>${title}</h2><span class="rule"></span>${extra}</div>`;
+
+    const dots = keys => `<span class="dots">${
+      CIRCLE_ORDER.filter(k => keys.includes(k)).map(k => `<i style="--c: var(--c-${k})"></i>`).join('')
+    }</span>`;
+
+    function renderHeader(h) {
+      return `
+        <header class="header">
+          <div class="stamp">${h.stamp}</div>
+          <div class="header-left">
+            <h1>${h.name}</h1>
+            <div class="title">${h.title}</div>
+            <div class="subtitle">${h.subtitle}</div>
+          </div>
+          <div class="contact">
+            <a href="mailto:${h.contact.email}">${h.contact.email}</a>
+            <a href="${h.contact.websiteUrl}">${h.contact.website}</a>
+            <a href="${h.contact.linkedinUrl}">${h.contact.linkedin}</a>
+            <span class="loc">${h.contact.location}</span>
+          </div>
+        </header>`;
+    }
+
+    function renderPrinciples(items) {
+      return `<div class="principles">${items.map(p => `
+        <div class="principle" style="--c: var(--c-${p.circle}); --d: var(--d-${p.circle})">
+          <h3>${p.title}</h3>
+          <p>${p.text}</p>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderLegend(circles) {
+      return `<div class="legend">${CIRCLE_ORDER.map(k =>
+        `<span><i style="--c: var(--c-${k})"></i>${circles[k].short}</span>`).join('')}</div>`;
+    }
+
+    function renderProject(p) {
+      return `
+        <div class="pj${p.featured ? ' featured' : ''}">
+          <div class="pj-visual" style="background:${p.imageBg}"><img src="../../${p.image}" alt="${p.name}"></div>
+          <div class="pj-info">
+            <div class="pj-type">${p.type} · ${p.year}</div>
+            <div class="pj-name">${p.name}${p.url ? `<a href="https://${p.url}">${p.url}</a>` : ''}${dots(p.circles)}</div>
+            <div class="pj-desc">${p.description}</div>
+            <div class="pj-tech">${p.tech}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderProjects(projects) {
+      const featured = projects.filter(p => p.featured).map(renderProject).join('');
+      const others = projects.filter(p => !p.featured).map(renderProject).join('');
+      return `${featured}<div class="pj-grid">${others}</div>`;
+    }
+
+    function renderTimeline(items) {
+      return `<div class="timeline">${items.map(e => `
+        <div class="tl-item${e.compact ? ' compact' : ''}${e.future ? ' future' : ''}">
+          <span class="tl-node"></span>
+          <div class="tl-meta">
+            <div class="tl-year">${e.year}</div>
+            <div class="tl-badge ${e.badgeType}">${e.badge}</div>
+          </div>
+          <div class="tl-body">
+            <h4>${e.title}</h4>
+            <p>${e.description}</p>
+            ${e.keywords ? `<div class="kw">${e.keywords.map(k =>
+              `<span style="--c: var(--c-${k.circle}); --d: var(--d-${k.circle})">${k.label}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderEducation(items) {
+      return `<div class="edu">${items.map(e => `
+        <div class="edu-item"><b>${e.short}</b><span>${e.title} <span class="school">· ${e.school}, ${e.year}</span></span></div>`).join('')}</div>`;
+    }
+
+    function renderSkills(s) {
+      return `
+        <div class="pills">${s.pills.map(p => `<span>${p}</span>`).join('')}</div>
+        <div class="langs">${s.languages}</div>`;
+    }
+
+    // ─── FIT CHECK ─── //
+    // Vertical: page must not scroll and the last flow block must end above the absolute footer.
+    // Horizontal: nothing may poke past the inner right edge. Diagram: smallest rendered font size.
+    async function checkFit(page) {
+      await Promise.all([
+        '200 34px Sora', '300 14px Sora', '400 12px Sora', '500 12px Sora', '600 12px Sora',
+        '400 8px Inter', '500 8px Inter', '600 8px Inter',
+      ].map(f => document.fonts.load(f))).catch(() => {});
+      document.documentElement.dataset.fit = 'pending:fonts';
+      await document.fonts.ready;
+      document.documentElement.dataset.fit = 'pending:img';
+      await Promise.all([...page.querySelectorAll('img')].map(i => i.complete ? null : new Promise(r => {
+        i.addEventListener('load', r, { once: true });
+        i.addEventListener('error', r, { once: true });
+      })));
+      await new Promise(r => setTimeout(r, 60));
+
+      const pr = page.getBoundingClientRect();
+      const cs = getComputedStyle(page);
+      const innerRight = pr.right - parseFloat(cs.paddingRight) + 0.5;
+      const footer = page.querySelector('.page-footer');
+      const limit = footer.getBoundingClientRect().top - 4;   // keep a small breath above the footer rule
+      const issues = [];
+
+      const vOver = page.scrollHeight - page.clientHeight;
+      if (vOver > 0) issues.push(`overflow:${vOver}`);
+      const flow = [...page.children].filter(el => getComputedStyle(el).position !== 'absolute');
+      const deepest = Math.max(...flow.map(el => {
+        const last = el.classList.contains('timeline') ? el.lastElementChild : el;
+        return last.getBoundingClientRect().bottom;
+      }));
+      if (deepest > limit) issues.push(`overflow:${Math.ceil(deepest - limit)}`);
+
+      page.querySelectorAll('.page > * *:not(.stamp)').forEach(el => {
+        if (el.closest('svg')) return;
+        const r = el.getBoundingClientRect();
+        if (r.width && r.right > innerRight) issues.push(`x:${el.className || el.tagName}:${Math.ceil(r.right - innerRight)}`);
+        if (getComputedStyle(el).whiteSpace === 'nowrap' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth)
+          issues.push(`clip:${el.className || el.tagName}`);
+      });
+
+      const svg = page.querySelector('.diagram');
+      const scale = svg.getBoundingClientRect().width / DG.view.w;
+      const minFont = Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize) * scale));
+      document.documentElement.dataset.dgMinFont = minFont.toFixed(2);
+      if (minFont < 6.5) issues.push(`dg-font:${minFont.toFixed(2)}`);
+
+      document.documentElement.dataset.fit = issues.length ? [...new Set(issues)].slice(0, 6).join(' ') : 'ok';
+    }
+
+    // ─── MAIN ─── //
+    const params = new URLSearchParams(location.search);
+    const lang = ['en', 'fr'].includes(params.get('lang')) ? params.get('lang') : 'en';
+    document.documentElement.lang = lang;
+    const page = document.getElementById('cv');
+
+    fetch(`../content.${lang}.json`)
+      .then(r => { if (!r.ok) throw new Error(`content.${lang}.json: HTTP ${r.status}`); return r.json(); })
+      .then(data => {
+        document.title = `${data.header.name} - CV`;
+        page.innerHTML = `
+          ${renderHeader(data.header)}
+          <section class="hero">
+            ${renderDiagram(data.diagram)}
+            <div class="hero-side">
+              <p class="pitch">${data.pitch}</p>
+              ${sec(data.sections.principles)}
+              ${renderPrinciples(data.principles)}
+            </div>
+          </section>
+          ${sec(data.sections.projects, renderLegend(data.diagram.circles))}
+          ${renderProjects(data.projects)}
+          ${sec(data.sections.experience)}
+          ${renderTimeline(data.experience)}
+          <section class="bottom-row">
+            <div>${sec(data.sections.education)}${renderEducation(data.education)}</div>
+            <div>${sec(data.sections.skills)}${renderSkills(data.skills)}</div>
+          </section>
+          <footer class="page-footer">
+            <span>${data.header.name} · ${new Date().getFullYear()}</span>
+            <span class="footer-quote">${data.footer.quote}</span>
+            <span class="footer-cta">${data.footer.cta}<a href="mailto:${data.header.contact.email}">${data.header.contact.email}</a></span>
+          </footer>`;
+        // French typography: keep ; : ! ? » glued to the previous word and « to the next one
+        if (lang === 'fr') page.innerHTML = page.innerHTML.replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+        page.offsetHeight;  // force layout before measuring
+        document.documentElement.dataset.fit = 'pending';
+        return checkFit(page);
+      })
+      .catch(err => {
+        document.documentElement.dataset.fit = `error:${err.message}`;
+        page.innerHTML = `<p class="load-error">Could not load the CV content (${err.message}). Serve this folder over http.</p>`;
+      });
+  </script>
+</body>
+</html>

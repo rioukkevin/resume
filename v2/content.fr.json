@@ -1,0 +1,172 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "title": "Le <em>trait d'union</em> entre l'humain, le besoin, le code et l'IA",
+    "subtitle": "Lead Dev · Fondateur de Nareli · 27 ans · depuis 2017",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "website": "kevin.riou.pro",
+      "websiteUrl": "https://kevin.riou.pro",
+      "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+
+  "pitch": "Depuis 2017, j'ai appris qu'un projet échoue rarement à cause du code. Mon rôle : <em>comprendre le besoin</em>, <em>embarquer les équipes</em>, choisir la technique juste, et utiliser <em>l'IA</em> là où elle fait gagner du temps, sans lui laisser le volant.",
+
+  "diagram": {
+    "center": { "name": "Kevin", "sub": "l'équilibre" },
+    "circles": {
+      "need":  { "label": "Le Besoin",        "short": "Besoin", "keywords": ["Écoute client", "Cadrage", "Sens produit"] },
+      "ai":    { "label": "L'IA",             "short": "IA",     "keywords": ["Agents & MCP", "LLM locaux", "Automatisation"] },
+      "dev":   { "label": "Le Développement", "short": "Dév",    "keywords": ["Architecture", "Fullstack", "Qualité & doc"] },
+      "human": { "label": "L'Humain",         "short": "Humain", "keywords": ["Management", "Mentorat", "Communication"] }
+    },
+    "overlaps": {
+      "need-ai": "Cas d'usage",
+      "ai-dev": "Outillage",
+      "dev-human": "Transmission",
+      "human-need": "Empathie"
+    }
+  },
+
+  "principles": [
+    { "circle": "need",  "title": "Le besoin avant la solution",   "text": "Écouter, reformuler, cadrer avec le client avant d'écrire une ligne." },
+    { "circle": "human", "title": "Les gens d'abord",              "text": "Mener une équipe, transmettre, documenter : un projet vit par ceux qui le portent." },
+    { "circle": "dev",   "title": "Le juste équilibre",            "text": "Proposer des améliorations à coût maîtrisé, et savoir dire non au scope creep." },
+    { "circle": "ai",    "title": "L'IA en renfort, pas en pilote", "text": "Je la connecte à des outils sur mesure ; la décision reste humaine." }
+  ],
+
+  "projects": [
+    {
+      "name": "Pandora",
+      "featured": true,
+      "image": "images/pandora.png",
+      "imageBg": "#0f1117",
+      "type": "Assistante vocale · Projet perso",
+      "year": "2026",
+      "url": "pandora-show.vercel.app",
+      "circles": ["human", "need", "dev", "ai"],
+      "description": "Une assistante vocale qui vit à la maison et n'en sort jamais. Elle entend son nom, comprend grâce à un <em>modèle local</em>, utilise ses outils (maison, agenda, mails…) et répond par la voix et par des widgets. Conçue pour la vie privée : <em>rien ne sort de la maison</em>, ni la voix, ni les mots.",
+      "tech": "IA locale · Speech-to-text · Tool use · VPN privé · 33 widgets"
+    },
+    {
+      "name": "Gantt MCP",
+      "image": "images/gantt-mcp.svg",
+      "imageBg": "#2563eb",
+      "type": "Service MCP · Freemium",
+      "year": "2026",
+      "url": "gantt.nare.li",
+      "circles": ["need", "ai", "dev"],
+      "description": "Les entreprises ont déjà l'IA, mais font leurs Gantt à la main. On décrit le projet en langage naturel, le serveur calcule le planning.",
+      "tech": "MCP · OAuth 2.1 · Claude · ChatGPT · Cursor"
+    },
+    {
+      "name": "Overlitch",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b",
+      "type": "SaaS · Streamers Twitch",
+      "year": "2026",
+      "url": "overlitch.com",
+      "circles": ["need", "dev"],
+      "description": "Des overlays pour les streamers qui débutent : on paie une fois, on colle une URL dans OBS, on teste avant d'acheter.",
+      "tech": "Next.js · Postgres · Polar · Twitch API"
+    },
+    {
+      "name": "Musc Intime",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e",
+      "type": "Refonte Shopify · Client",
+      "year": "2026",
+      "url": "muscintime.fr",
+      "circles": ["human", "need", "dev"],
+      "description": "9 mois de refonte de marque : référent technique Shopify aux côtés de l'agence CRO, ~300 nouveaux produits.",
+      "tech": "Shopify · Liquid · TypeScript"
+    },
+    {
+      "name": "Technis",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a",
+      "type": "Sol intelligent · CDI",
+      "year": "2022–24",
+      "circles": ["human", "dev"],
+      "description": "SaaS de données de sols connectés. Management d'une équipe internationale, projet JO Paris 2024 à son lancement.",
+      "tech": "React · GraphQL · Node.js"
+    }
+  ],
+
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Alternance × 4",
+      "badgeType": "alternance",
+      "title": "4 entreprises, tout le spectre",
+      "description": "<em>CDG29</em> (technicien), <em>Triskalia</em> (passage à Vue avec l'équipe), <em>Brioche Pasquier</em> (UI kit R&D, formation des devs), <em>Alpha8</em> (fullstack).",
+      "keywords": [
+        { "label": "Formation", "circle": "human" },
+        { "label": "Documentation", "circle": "human" },
+        { "label": "UI kit", "circle": "dev" }
+      ],
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "CDI × 2",
+      "badgeType": "cdi",
+      "title": "Lead Fullstack @Alpha8 → Fullstack @Technis",
+      "description": "<em>Alpha8</em> : lead de l'équipe du générateur de rapports, alignement technique et objectifs business, conseil aux fondateurs. <em>Technis</em> : management d'une équipe internationale, un projet de l'idée au support (équipe, planning, dépendances), lancement du projet JO 2024.",
+      "keywords": [
+        { "label": "Management", "circle": "human" },
+        { "label": "Vision produit", "circle": "need" },
+        { "label": "Architecture", "circle": "dev" }
+      ]
+    },
+    {
+      "year": "2024–Auj.",
+      "badge": "Entrepreneur",
+      "badgeType": "entrepreneur",
+      "title": "Fondateur & CEO - Nareli",
+      "description": "Du besoin au produit : recueillir les retours clients, identifier les besoins, en faire des offres viables. Pilotage de développeurs, Shopify complexe, SaaS, et IA connectée à des outils sur mesure.",
+      "keywords": [
+        { "label": "Relation client", "circle": "need" },
+        { "label": "Pilotage d'équipe", "circle": "human" },
+        { "label": "IA appliquée", "circle": "ai" },
+        { "label": "Fullstack", "circle": "dev" }
+      ]
+    },
+    {
+      "year": "Demain → ...",
+      "badge": "Ensemble",
+      "badgeType": "together",
+      "title": "&lt;Votre entreprise ici&gt;",
+      "description": "Trouvons ensemble l'équilibre entre vos équipes, vos besoins, votre technique et l'IA.",
+      "future": true
+    }
+  ],
+
+  "education": [
+    { "short": "MBA", "year": "2019–2021", "title": "Dév web + Management", "school": "MyDigitalSchool Angers" },
+    { "short": "LP Web", "year": "2018–2019", "title": "Développement web", "school": "Université de Rennes I" },
+    { "short": "DUT", "year": "2016–2018", "title": "Informatique", "school": "Université de Rennes I" }
+  ],
+
+  "skills": {
+    "pills": ["TypeScript", "React", "Next.js", "React Native · Expo", "Node.js", "GraphQL", "Shopify · Liquid", "PostgreSQL", "MCP", "Docker"],
+    "languages": "Français natif · Anglais pro"
+  },
+
+  "footer": {
+    "quote": "« L'IA en outil, pas en pilote. »",
+    "cta": "Écrivez-moi à"
+  },
+
+  "sections": {
+    "principles": "Ma façon de travailler",
+    "projects": "Projets choisis",
+    "experience": "Parcours",
+    "education": "Formation",
+    "skills": "Boîte à outils"
+  }
+}

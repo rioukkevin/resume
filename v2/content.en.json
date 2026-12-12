@@ -1,0 +1,172 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "title": "The <em>link</em> between people, needs, code and AI",
+    "subtitle": "Lead Dev · Founder of Nareli · 27 y/o · since 2017",
+    "stamp": "Riou Kevin",
+    "contact": {
+      "email": "riou.kkevin@gmail.com",
+      "website": "kevin.riou.pro",
+      "websiteUrl": "https://kevin.riou.pro",
+      "linkedin": "in → kevinatooof",
+      "linkedinUrl": "https://linkedin.com/in/kevinatooof",
+      "location": "Paris, France"
+    }
+  },
+
+  "pitch": "Since 2017 I've learned that projects rarely fail because of code. My job: <em>understand the need</em>, <em>bring people along</em>, pick the right technical answer, and use <em>AI</em> where it saves time, without handing it the wheel.",
+
+  "diagram": {
+    "center": { "name": "Kevin", "sub": "the balance" },
+    "circles": {
+      "need":  { "label": "Discovery",   "short": "Discovery", "keywords": ["Client listening", "Scoping", "Product sense"] },
+      "ai":    { "label": "AI",          "short": "AI",        "keywords": ["Agents & MCP", "Local LLMs", "Automation"] },
+      "dev":   { "label": "Development", "short": "Dev",       "keywords": ["Architecture", "Fullstack", "Quality & docs"] },
+      "human": { "label": "People",      "short": "People",    "keywords": ["Management", "Mentoring", "Communication"] }
+    },
+    "overlaps": {
+      "need-ai": "Use cases",
+      "ai-dev": "Tooling",
+      "dev-human": "Teaching",
+      "human-need": "Empathy"
+    }
+  },
+
+  "principles": [
+    { "circle": "need",  "title": "The need before the solution", "text": "Listen, rephrase and scope with the client before writing a line." },
+    { "circle": "human", "title": "People first",                 "text": "Lead a team, teach, document: a project lives through the people carrying it." },
+    { "circle": "dev",   "title": "The right balance",            "text": "Suggest improvements at a balanced cost, and say no to scope creep." },
+    { "circle": "ai",    "title": "AI as backup, not pilot",      "text": "I connect it to custom tools; decisions stay human." }
+  ],
+
+  "projects": [
+    {
+      "name": "Pandora",
+      "featured": true,
+      "image": "images/pandora.png",
+      "imageBg": "#0f1117",
+      "type": "Voice assistant · Personal project",
+      "year": "2026",
+      "url": "pandora-show.vercel.app",
+      "circles": ["human", "need", "dev", "ai"],
+      "description": "A voice assistant that lives at home and never leaves. She hears her name, understands through a <em>local model</em>, uses her tools (home, calendar, mail…) and answers by voice and with widgets. Built for privacy: <em>nothing leaves the house</em>, neither your voice nor your words.",
+      "tech": "Local AI · Speech-to-text · Tool use · Private VPN · 33 widgets"
+    },
+    {
+      "name": "Gantt MCP",
+      "image": "images/gantt-mcp.svg",
+      "imageBg": "#2563eb",
+      "type": "MCP service · Freemium",
+      "year": "2026",
+      "url": "gantt.nare.li",
+      "circles": ["need", "ai", "dev"],
+      "description": "Companies already pay for AI, yet still draw Gantt charts by hand. Describe the project in plain words, the server computes the schedule.",
+      "tech": "MCP · OAuth 2.1 · Claude · ChatGPT · Cursor"
+    },
+    {
+      "name": "Overlitch",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b",
+      "type": "SaaS · Twitch streamers",
+      "year": "2026",
+      "url": "overlitch.com",
+      "circles": ["need", "dev"],
+      "description": "Overlays for streamers starting out: pay once, paste one URL into OBS, try before you buy.",
+      "tech": "Next.js · Postgres · Polar · Twitch API"
+    },
+    {
+      "name": "Musc Intime",
+      "image": "images/musc-intime.png",
+      "imageBg": "#6b1a2e",
+      "type": "Shopify rework · Client",
+      "year": "2026",
+      "url": "muscintime.fr",
+      "circles": ["human", "need", "dev"],
+      "description": "A 9-month brand rework: Shopify technical lead alongside the CRO agency, ~300 new products.",
+      "tech": "Shopify · Liquid · TypeScript"
+    },
+    {
+      "name": "Technis",
+      "image": "images/technis.png",
+      "imageBg": "#e8472a",
+      "type": "Smart flooring · Full-time",
+      "year": "2022–24",
+      "circles": ["human", "dev"],
+      "description": "Data SaaS for sensor floors. Managed an international team, joined the Paris 2024 Olympics project at its start.",
+      "tech": "React · GraphQL · Node.js"
+    }
+  ],
+
+  "experience": [
+    {
+      "year": "2017–2021",
+      "badge": "Work-study × 4",
+      "badgeType": "alternance",
+      "title": "4 companies, the full spectrum",
+      "description": "<em>CDG29</em> (IT technician), <em>Triskalia</em> (moved the team to Vue), <em>Brioche Pasquier</em> (R&D UI kit, trained the devs), <em>Alpha8</em> (fullstack).",
+      "keywords": [
+        { "label": "Training", "circle": "human" },
+        { "label": "Documentation", "circle": "human" },
+        { "label": "UI kit", "circle": "dev" }
+      ],
+      "compact": true
+    },
+    {
+      "year": "2021–2024",
+      "badge": "Full-time × 2",
+      "badgeType": "cdi",
+      "title": "Lead Fullstack @Alpha8 → Fullstack @Technis",
+      "description": "<em>Alpha8</em>: led the report-generator team, aligned tech with business goals, advised the founders. <em>Technis</em>: managed an international team, ran a project from idea to support (people, timeline, dependencies), joined the Paris 2024 project at its start.",
+      "keywords": [
+        { "label": "Management", "circle": "human" },
+        { "label": "Product vision", "circle": "need" },
+        { "label": "Architecture", "circle": "dev" }
+      ]
+    },
+    {
+      "year": "2024–Now",
+      "badge": "Entrepreneur",
+      "badgeType": "entrepreneur",
+      "title": "Founder & CEO - Nareli",
+      "description": "From need to product: gather client feedback, identify needs, shape them into viable offers. Managing developers, complex Shopify, SaaS, and AI connected to custom tools.",
+      "keywords": [
+        { "label": "Client relations", "circle": "need" },
+        { "label": "Team lead", "circle": "human" },
+        { "label": "Applied AI", "circle": "ai" },
+        { "label": "Fullstack", "circle": "dev" }
+      ]
+    },
+    {
+      "year": "Tomorrow → ...",
+      "badge": "Together",
+      "badgeType": "together",
+      "title": "&lt;Your company here&gt;",
+      "description": "Let's find the balance between your teams, your needs, your tech and AI.",
+      "future": true
+    }
+  ],
+
+  "education": [
+    { "short": "MBA", "year": "2019–2021", "title": "Web dev + Management", "school": "MyDigitalSchool Angers" },
+    { "short": "Bachelor", "year": "2018–2019", "title": "Web development", "school": "Université de Rennes I" },
+    { "short": "DUT", "year": "2016–2018", "title": "Computer science", "school": "Université de Rennes I" }
+  ],
+
+  "skills": {
+    "pills": ["TypeScript", "React", "Next.js", "React Native · Expo", "Node.js", "GraphQL", "Shopify · Liquid", "PostgreSQL", "MCP", "Docker"],
+    "languages": "French native · English pro"
+  },
+
+  "footer": {
+    "quote": "“AI as a tool, not a pilot.”",
+    "cta": "Reach me at"
+  },
+
+  "sections": {
+    "principles": "How I work",
+    "projects": "Selected work",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Toolbox"
+  }
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin RIOU - CV</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="cv"></div>
+
+  <script>
+    const CIRCLE_ORDER = ['human', 'need', 'dev', 'ai'];
+
+    // ─── DIAGRAM ─── //
+    // Four flat colour discs that all contain the centre point: Kevin sits where every one of them collides.
+    // Geometry is in viewBox units; label spots sit in the part of each circle no other circle covers.
+    const DG = {
+      view: { x: 22, y: 12, w: 356, h: 306 },
+      center: { x: 200, y: 165 },
+      r: 88,
+      core: 35,
+      circles: {
+        need:  { x: 200, y: 105, label: { x: 200, y: 42 },  kw: 'below' },  // top
+        ai:    { x: 270, y: 165, label: { x: 316, y: 157 }, kw: 'below' },  // right
+        dev:   { x: 200, y: 225, label: { x: 200, y: 290 }, kw: 'above' },  // bottom
+        human: { x: 130, y: 165, label: { x: 84,  y: 157 }, kw: 'below' },  // left
+      },
+      overlaps: {
+        'human-need': { x: 148, y: 116 },
+        'need-ai':    { x: 252, y: 116 },
+        'ai-dev':     { x: 252, y: 214 },
+        'dev-human':  { x: 148, y: 214 },
+      },
+    };
+
+    // SVG arc from angle a0 to a1 (radians) on a circle of radius rr around the centre
+    function arc(rr, a0, a1) {
+      const { x, y } = DG.center;
+      const p = a => `${(x + Math.cos(a) * rr).toFixed(2)} ${(y + Math.sin(a) * rr).toFixed(2)}`;
+      return `M ${p(a0)} A ${rr} ${rr} 0 0 1 ${p(a1)}`;
+    }
+
+    function renderDiagram(d) {
+      const { center: C, r, view: V } = DG;
+      const entries = Object.entries(DG.circles);
+
+      const circles = entries.map(([k, p]) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="${r}" class="dg-circle" style="--c: var(--c-${k})"/>`).join('');
+
+      const labels = entries.map(([k, p]) => {
+        const c = d.circles[k], l = p.label;
+        const kws = c.keywords.map((w, i) => {
+          const y = p.kw === 'below' ? l.y + 14 + i * 10.5 : l.y - 42 + i * 10.5;
+          return `<text x="${l.x}" y="${y}" class="dg-kw">${w}</text>`;
+        }).join('');
+        return `<text x="${l.x}" y="${l.y}" class="dg-label" style="fill: var(--t-${k})">${c.label}</text>${kws}`;
+      }).join('');
+
+      // Pills are sized after layout (see sizeOverlapPills), from the real text width
+      const overlaps = Object.entries(DG.overlaps).map(([k, p]) => `
+        <g class="dg-overlap">
+          <rect x="${p.x}" y="${p.y - 7}" width="0" height="14" rx="7"/>
+          <text x="${p.x}" y="${p.y + 2.8}">${d.overlaps[k]}</text>
+        </g>`).join('');
+
+      // One coloured arc per circle around the core, facing the circle it belongs to
+      const ring = entries.map(([k, p]) => {
+        const a = Math.atan2(p.y - C.y, p.x - C.x), span = 0.62;
+        return `<path d="${arc(DG.core + 5, a - span, a + span)}" class="dg-arc" style="stroke: var(--c-${k})"/>`;
+      }).join('');
+
+      return `
+        <svg class="diagram" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" xmlns="http://www.w3.org/2000/svg">
+          ${circles}
+          ${labels}
+          ${overlaps}
+          ${ring}
+          <circle cx="${C.x}" cy="${C.y}" r="${DG.core}" class="dg-core"/>
+          <text x="${C.x}" y="${C.y + 2}" class="dg-name">${d.center.name}</text>
+          <text x="${C.x}" y="${C.y + 14}" class="dg-sub">${d.center.sub}</text>
+        </svg>`;
+    }
+
+    function sizeOverlapPills(svg) {
+      svg.querySelectorAll('.dg-overlap').forEach(g => {
+        const t = g.querySelector('text'), rect = g.querySelector('rect');
+        const w = t.getComputedTextLength() + 12;
+        rect.setAttribute('x', parseFloat(t.getAttribute('x')) - w / 2);
+        rect.setAttribute('width', w);
+      });
+    }
+
+    // ─── BLOCKS ─── //
+    // Each section head carries a small colour square; the colours cycle through the four circles.
+    const SEC_COLORS = ['need', 'dev', 'human', 'ai', 'need'];
+    let secCount = 0;
+    const sec = (title, extra = '') =>
+      `<div class="sec-head" style="--c: var(--c-${SEC_COLORS[secCount++ % SEC_COLORS.length]})"><i class="sq"></i><h2>${title}</h2><span class="rule"></span>${extra}</div>`;
+
+    const dots = keys => `<span class="dots">${
+      CIRCLE_ORDER.filter(k => keys.includes(k)).map(k => `<i style="--c: var(--c-${k})"></i>`).join('')
+    }</span>`;
+
+    function renderHeader(h) {
+      return `
+        <div class="stamp"><span class="stamp-sq">${CIRCLE_ORDER.map(k => `<i style="--c: var(--c-${k})"></i>`).join('')}</span>${h.stamp}</div>
+        <header class="header">
+          <div>
+            <h1>${h.name}</h1>
+            <div class="title">${h.title}</div>
+            <div class="subtitle">${h.subtitle}</div>
+          </div>
+          <div class="contact">
+            <a href="mailto:${h.contact.email}">${h.contact.email}</a><br>
+            <a href="${h.contact.websiteUrl}">${h.contact.website}</a><br>
+            <a href="${h.contact.linkedinUrl}">${h.contact.linkedin}</a><br>
+            <span class="loc">${h.contact.location}</span>
+          </div>
+        </header>`;
+    }
+
+    function renderPrinciples(items) {
+      return `<div class="principles">${items.map(p => `
+        <div class="principle" style="--c: var(--c-${p.circle}); --t: var(--t-${p.circle})">
+          <h3>${p.title}</h3>
+          <p>${p.text}</p>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderLegend(circles) {
+      return `<div class="legend">${CIRCLE_ORDER.map(k =>
+        `<span style="--c: var(--c-${k}); --t: var(--t-${k})"><i></i>${circles[k].short}</span>`).join('')}</div>`;
+    }
+
+    function renderProject(p) {
+      return `
+        <div class="pj${p.featured ? ' featured' : ''}">
+          <div class="pj-visual" style="background:${p.imageBg}"><img src="../${p.image}" alt="${p.name}"></div>
+          <div class="pj-info">
+            <div class="pj-type">${p.type} · ${p.year}</div>
+            <div class="pj-name">${p.name}${p.url ? `<a href="https://${p.url}">${p.url}</a>` : ''}${dots(p.circles)}</div>
+            <div class="pj-desc">${p.description}</div>
+            <div class="pj-tech">${p.tech}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderProjects(projects) {
+      const featured = projects.filter(p => p.featured).map(renderProject).join('');
+      const others = projects.filter(p => !p.featured).map(renderProject).join('');
+      return `${featured}<div class="pj-grid">${others}</div>`;
+    }
+
+    function renderTimeline(items) {
+      return `<div class="timeline">${items.map(e => `
+        <div class="tl-item${e.compact ? ' compact' : ''}${e.future ? ' future' : ''}">
+          <span class="tl-node"></span>
+          <div class="tl-meta">
+            <div class="tl-year">${e.year}</div>
+            <div class="tl-badge ${e.badgeType}">${e.badge}</div>
+          </div>
+          <div class="tl-body">
+            <h4>${e.title}</h4>
+            <p>${e.description}</p>
+            ${e.keywords ? `<div class="kw">${e.keywords.map(k =>
+              `<span style="--c: var(--c-${k.circle}); --t: var(--t-${k.circle})">${k.label}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderEducation(items) {
+      return `<div class="edu">${items.map(e => `
+        <div class="edu-item"><b>${e.short}</b><span>${e.title} <span class="school">· ${e.school}, ${e.year}</span></span></div>`).join('')}</div>`;
+    }
+
+    function renderSkills(s) {
+      return `
+        <div class="pills">${s.pills.map(p => `<span>${p}</span>`).join('')}</div>
+        <div class="langs">${s.languages}</div>`;
+    }
+
+    // ─── FIT CHECK ─── //
+    // Vertical: page must not scroll and the last flow block must end above the absolute footer.
+    // Horizontal: nothing may poke past the inner right edge. Diagram: smallest rendered font size.
+    async function waitForAssets(page) {
+      await Promise.all([400, 500, 600, 700, 800].map(w => document.fonts.load(`${w} 12px Figtree`))
+        .concat(document.fonts.load('italic 500 12px Figtree'))).catch(() => {});
+      await document.fonts.ready;
+      await Promise.all([...page.querySelectorAll('img')].map(i => i.complete ? null : new Promise(r => {
+        i.addEventListener('load', r, { once: true });
+        i.addEventListener('error', r, { once: true });
+      })));
+      await new Promise(r => setTimeout(r, 60));
+    }
+
+    function checkFit(page) {
+      const pr = page.getBoundingClientRect();
+      const innerRight = pr.right - parseFloat(getComputedStyle(page).paddingRight) + 0.5;
+      const footer = page.querySelector('.page-footer');
+      const limit = footer.getBoundingClientRect().top - 4;   // keep a small breath above the footer rule
+      const issues = [];
+
+      const vOver = page.scrollHeight - page.clientHeight;
+      if (vOver > 0) issues.push(`overflow:${vOver}`);
+      const flow = [...page.children].filter(el => getComputedStyle(el).position !== 'absolute');
+      const deepest = Math.max(...flow.map(el => {
+        const last = el.classList.contains('timeline') ? el.lastElementChild : el;
+        return last.getBoundingClientRect().bottom;
+      }));
+      if (deepest > limit) issues.push(`overflow:${Math.ceil(deepest - limit)}`);
+
+      page.querySelectorAll('.page > *:not(.stamp) *').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.right > innerRight) issues.push(`x:${el.className.baseVal ?? el.className ?? el.tagName}:${Math.ceil(r.right - innerRight)}`);
+        if (getComputedStyle(el).whiteSpace === 'nowrap' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth)
+          issues.push(`clip:${el.className || el.tagName}`);
+      });
+
+      const svg = page.querySelector('.diagram');
+      const scale = svg.getBoundingClientRect().width / DG.view.w;
+      const minFont = Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize) * scale));
+      document.documentElement.dataset.dgMinFont = minFont.toFixed(2);
+      if (minFont < 6.5) issues.push(`dg-font:${minFont.toFixed(2)}`);
+
+      document.documentElement.dataset.fit = issues.length ? [...new Set(issues)].slice(0, 6).join(' ') : 'ok';
+    }
+
+    // ─── MAIN ─── //
+    const params = new URLSearchParams(location.search);
+    const lang = ['en', 'fr'].includes(params.get('lang')) ? params.get('lang') : 'en';
+    document.documentElement.lang = lang;
+    const page = document.getElementById('cv');
+
+    fetch(`content.${lang}.json`)
+      .then(r => { if (!r.ok) throw new Error(`content.${lang}.json: HTTP ${r.status}`); return r.json(); })
+      .then(async data => {
+        document.title = `${data.header.name} - CV`;
+        document.documentElement.dataset.fit = 'pending';
+        page.innerHTML = `
+          ${renderHeader(data.header)}
+          <section class="hero">
+            ${renderDiagram(data.diagram)}
+            <div class="hero-side">
+              <p class="pitch">${data.pitch}</p>
+              ${sec(data.sections.principles)}
+              ${renderPrinciples(data.principles)}
+            </div>
+          </section>
+          ${sec(data.sections.projects, renderLegend(data.diagram.circles))}
+          ${renderProjects(data.projects)}
+          ${sec(data.sections.experience)}
+          ${renderTimeline(data.experience)}
+          <section class="bottom-row">
+            <div>${sec(data.sections.education)}${renderEducation(data.education)}</div>
+            <div>${sec(data.sections.skills)}${renderSkills(data.skills)}</div>
+          </section>
+          <footer class="page-footer">
+            <span>${data.header.name} · ${new Date().getFullYear()}</span>
+            <span class="footer-quote">${data.footer.quote}</span>
+            <span class="footer-cta">${data.footer.cta}<a href="mailto:${data.header.contact.email}">${data.header.contact.email}</a></span>
+          </footer>`;
+        await waitForAssets(page);
+        sizeOverlapPills(page.querySelector('.diagram'));
+        checkFit(page);
+      })
+      .catch(err => {
+        document.documentElement.dataset.fit = `error:${err.message}`;
+        page.innerHTML = `<p class="load-error">Could not load the CV content (${err.message}). Serve this folder over http.</p>`;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Kevin RIOU">
+  <title>Kevin RIOU - CV</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="cv"></div>
+
+  <script>
+    // ATS-friendly variant of the "Minimal colour" page.
+    // Rules: text blocks never sit side by side (a position-based PDF parser would interleave them),
+    // no letter-spacing on real text, standard section headings, and every decorative piece that
+    // carries words (diagram, legend, stamp) is rasterised to an image so it has no text layer.
+    const CIRCLE_ORDER = ['human', 'need', 'dev', 'ai'];
+
+    // Standard ATS headings (hard-coded here on purpose: the JSON keeps the design's own wording)
+    const HEADINGS = {
+      fr: { profile: 'Profil', principles: 'Principes', projects: 'Projets', experience: 'Expérience professionnelle', education: 'Formation', skills: 'Compétences' },
+      en: { profile: 'Profile', principles: 'Principles', projects: 'Projects', experience: 'Professional experience', education: 'Education', skills: 'Skills' },
+    };
+
+    // ─── DIAGRAM ─── //
+    // Four flat colour discs that all contain the centre point: Kevin sits where every one of them collides.
+    // Geometry is in viewBox units; label spots sit in the part of each circle no other circle covers.
+    const DG = {
+      view: { x: 22, y: 12, w: 356, h: 306 },
+      center: { x: 200, y: 165 },
+      r: 88,
+      core: 36,
+      circles: {
+        need:  { x: 200, y: 105, label: { x: 200, y: 42 },  kw: 'below' },  // top
+        ai:    { x: 270, y: 165, label: { x: 316, y: 157 }, kw: 'below' },  // right
+        dev:   { x: 200, y: 225, label: { x: 200, y: 290 }, kw: 'above' },  // bottom
+        human: { x: 130, y: 165, label: { x: 84,  y: 157 }, kw: 'below' },  // left
+      },
+      overlaps: {
+        'human-need': { x: 148, y: 116 },
+        'need-ai':    { x: 252, y: 116 },
+        'ai-dev':     { x: 252, y: 214 },
+        'dev-human':  { x: 148, y: 214 },
+      },
+    };
+
+    // SVG arc from angle a0 to a1 (radians) on a circle of radius rr around the centre
+    function arc(rr, a0, a1) {
+      const { x, y } = DG.center;
+      const p = a => `${(x + Math.cos(a) * rr).toFixed(2)} ${(y + Math.sin(a) * rr).toFixed(2)}`;
+      return `M ${p(a0)} A ${rr} ${rr} 0 0 1 ${p(a1)}`;
+    }
+
+    function renderDiagram(d) {
+      const { center: C, r, view: V } = DG;
+      const entries = Object.entries(DG.circles);
+
+      const circles = entries.map(([k, p]) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="${r}" class="dg-circle" style="--c: var(--c-${k})"/>`).join('');
+
+      const labels = entries.map(([k, p]) => {
+        const c = d.circles[k], l = p.label;
+        const kws = c.keywords.map((w, i) => {
+          const y = p.kw === 'below' ? l.y + 14 + i * 10.5 : l.y - 42 + i * 10.5;
+          return `<text x="${l.x}" y="${y}" class="dg-kw">${w}</text>`;
+        }).join('');
+        return `<text x="${l.x}" y="${l.y}" class="dg-label" style="fill: var(--t-${k})">${c.label}</text>${kws}`;
+      }).join('');
+
+      // Pills are sized after layout (see sizeOverlapPills), from the real text width
+      const overlaps = Object.entries(DG.overlaps).map(([k, p]) => `
+        <g class="dg-overlap">
+          <rect x="${p.x}" y="${p.y - 7}" width="0" height="14" rx="7"/>
+          <text x="${p.x}" y="${p.y + 2.8}">${d.overlaps[k]}</text>
+        </g>`).join('');
+
+      // One coloured arc per circle around the core, facing the circle it belongs to
+      const ring = entries.map(([k, p]) => {
+        const a = Math.atan2(p.y - C.y, p.x - C.x), span = 0.62;
+        return `<path d="${arc(DG.core + 5, a - span, a + span)}" class="dg-arc" style="stroke: var(--c-${k})"/>`;
+      }).join('');
+
+      return `
+        <svg class="diagram raster" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" xmlns="http://www.w3.org/2000/svg">
+          ${circles}
+          ${labels}
+          ${overlaps}
+          ${ring}
+          <circle cx="${C.x}" cy="${C.y}" r="${DG.core}" class="dg-core"/>
+          <text x="${C.x}" y="${C.y + 2}" class="dg-name">${d.center.name}</text>
+          <text x="${C.x}" y="${C.y + 14}" class="dg-sub">${d.center.sub}</text>
+        </svg>`;
+    }
+
+    function sizeOverlapPills(svg) {
+      svg.querySelectorAll('.dg-overlap').forEach(g => {
+        const t = g.querySelector('text'), rect = g.querySelector('rect');
+        const w = t.getComputedTextLength() + 12;
+        rect.setAttribute('x', parseFloat(t.getAttribute('x')) - w / 2);
+        rect.setAttribute('width', w);
+      });
+    }
+
+    // ─── RASTERISE ─── //
+    // An <svg> → <img> with no text layer: inline the computed styles, embed Figtree as base64
+    // @font-face, draw it on a canvas at high resolution and swap the node for a PNG.
+    const RASTER_SCALE = 6;
+    const STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-dasharray',
+      'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing', 'text-anchor'];
+
+    // Figtree comes from the @font-face rules of style.css; each file is inlined as base64
+    let fontCssPromise;
+    function embeddedFontCss() {
+      fontCssPromise ??= (async () => {
+        const rules = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+          .filter(r => r instanceof CSSFontFaceRule && r.style.getPropertyValue('font-style') !== 'italic');
+        const faces = await Promise.all(rules.map(async r => {
+          const url = r.style.getPropertyValue('src').match(/url\("?([^")]+)"?\)/)[1];
+          const blob = await (await fetch(url)).blob();
+          const data = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); });
+          return r.cssText.replace(/url\([^)]*\)/, `url("${data}")`);
+        }));
+        return faces.join('\n');
+      })().catch(() => '');
+      return fontCssPromise;
+    }
+
+    async function rasterise(svg) {
+      const box = svg.getBoundingClientRect();
+      const clone = svg.cloneNode(true);
+      const src = [svg, ...svg.querySelectorAll('*')], dst = [clone, ...clone.querySelectorAll('*')];
+      src.forEach((el, i) => {
+        const cs = getComputedStyle(el);
+        dst[i].setAttribute('style', STYLE_PROPS.map(p => `${p}:${cs.getPropertyValue(p)}`).join(';'));
+        if (el.tagName === 'text' && cs.textTransform === 'uppercase') dst[i].textContent = el.textContent.toUpperCase();
+      });
+      dst.forEach(el => el.removeAttribute('class'));
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', box.width * RASTER_SCALE);
+      clone.setAttribute('height', box.height * RASTER_SCALE);
+      const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      style.textContent = await embeddedFontCss();
+      clone.prepend(style);
+
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      // decode() can resolve before the embedded fonts are ready inside the SVG document: give it a beat
+      await new Promise(r => setTimeout(r, 120));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(box.width * RASTER_SCALE);
+      canvas.height = Math.round(box.height * RASTER_SCALE);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const out = new Image();
+      out.className = svg.getAttribute('class').replace('raster', 'rastered');
+      out.alt = '';
+      out.setAttribute('aria-hidden', 'true');
+      out.style.width = `${box.width}px`;
+      out.style.height = `${box.height}px`;
+      const loaded = new Promise(r => { out.onload = out.onerror = r; });
+      out.src = canvas.toDataURL('image/png');
+      svg.replaceWith(out);
+      await loaded;
+    }
+
+    // ─── BLOCKS ─── //
+    // Each section head carries a small colour square; the colours cycle through the four circles.
+    const SEC_COLORS = ['need', 'dev', 'human', 'ai', 'need', 'dev', 'human'];
+    let secCount = 0;
+    const sec = (title, extra = '') =>
+      `<div class="sec-head" style="--c: var(--c-${SEC_COLORS[secCount++ % SEC_COLORS.length]})"><i class="sq"></i><h2>${title}</h2><span class="rule"></span>${extra}</div>`;
+
+    const dots = keys => `<span class="dots">${
+      CIRCLE_ORDER.filter(k => keys.includes(k)).map(k => `<i style="--c: var(--c-${k})"></i>`).join('')
+    }</span>`;
+
+    // Vertical "Riou Kevin" running mark: decorative, so it is drawn as an image (see rasterise)
+    function renderStamp(text) {
+      const sq = CIRCLE_ORDER.map((k, i) => `<rect x="0" y="${i * 9}" width="6" height="6" style="fill: var(--c-${k})"/>`).join('');
+      return `
+        <svg class="stamp raster" viewBox="0 0 8 190" xmlns="http://www.w3.org/2000/svg">
+          ${sq}
+          <text class="stamp-text" transform="translate(0.8 46) rotate(90)">${text}</text>
+        </svg>`;
+    }
+
+    function renderHeader(h) {
+      const c = h.contact;
+      const linkedin = c.linkedinUrl.replace(/^https?:\/\/(www\.)?/, '');
+      return `
+        ${renderStamp(h.stamp)}
+        <header class="header">
+          <div>
+            <h1>${h.name}</h1>
+            <div class="title">${h.title}</div>
+            <div class="subtitle">${h.subtitle}</div>
+          </div>
+          <div class="contact">
+            <a href="mailto:${c.email}">${c.email}</a><span class="sep"> · </span><a href="${c.websiteUrl}">${c.website}</a><span class="sep"> · </span><a href="${c.linkedinUrl}">${linkedin}</a><span class="sep"> · </span><span class="loc">${c.location}</span>
+          </div>
+        </header>`;
+    }
+
+    function renderPrinciples(items) {
+      return `<div class="principles">${items.map(p => `
+        <div class="principle" style="--c: var(--c-${p.circle}); --t: var(--t-${p.circle})">
+          <h3>${p.title}</h3>
+          <p>${p.text}</p>
+        </div>`).join('')}</div>`;
+    }
+
+    // Legend pills (Human / Need / Dev / AI) as an SVG, laid out once fonts are ready, then rasterised
+    function renderLegend(circles) {
+      return `<svg class="legend raster" xmlns="http://www.w3.org/2000/svg">${CIRCLE_ORDER.map(k => `
+        <g class="lg-pill" style="--c: var(--c-${k}); --t: var(--t-${k})">
+          <rect class="lg-bg" rx="3.8" height="13"/>
+          <circle class="lg-dot" r="2.75" cy="6.5"/>
+          <text class="lg-text" y="9">${circles[k].short}</text>
+        </g>`).join('')}</svg>`;
+    }
+
+    function layoutLegend(svg) {
+      let x = 0;
+      const gap = 5.3, padL = 5.3, dot = 5.5, dotGap = 4.2, padR = 6.8;
+      svg.querySelectorAll('.lg-pill').forEach(g => {
+        const t = g.querySelector('text');
+        const w = padL + dot + dotGap + t.getComputedTextLength() + padR;
+        g.querySelector('rect').setAttribute('x', x);
+        g.querySelector('rect').setAttribute('width', w);
+        g.querySelector('circle').setAttribute('cx', x + padL + dot / 2);
+        t.setAttribute('x', x + padL + dot + dotGap);
+        x += w + gap;
+      });
+      const w = Math.ceil(x - gap);
+      svg.setAttribute('viewBox', `0 0 ${w} 13`);
+      svg.setAttribute('width', w);
+      svg.setAttribute('height', 13);
+    }
+
+    // "~300": PDF text extractors (PDFKit at least) push a tilde-led word onto its own line, out of order;
+    // "≈" says the same thing and stays in place.
+    const parserSafe = html => html.replace(/~(?=\d)/g, '≈');
+
+    function renderProject(p) {
+      const desc = parserSafe(p.description);
+      const type = `${p.type} · ${p.year}`;
+      const site = p.url ? `<a href="https://${p.url}">${p.url}</a>` : '';
+      return p.featured ? `
+        <div class="pj featured">
+          <div class="pj-visual" style="background:${p.imageBg}"><img src="../../${p.image}" alt=""></div>
+          <div class="pj-info">
+            <div class="pj-type">${type}</div>
+            <div class="pj-name">${p.name}${site}${dots(p.circles)}</div>
+            <div class="pj-desc">${desc}</div>
+            <div class="pj-tech">${p.tech}</div>
+          </div>
+        </div>` : `
+        <div class="pj">
+          <div class="pj-visual" style="background:${p.imageBg}"><img src="../../${p.image}" alt=""></div>
+          <div class="pj-info">
+            <div class="pj-name">${p.name}${site}<span class="pj-type"> · ${type}</span>${dots(p.circles)}</div>
+            <div class="pj-desc">${desc}</div>
+            <div class="pj-tech">${p.tech}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderProjects(projects) {
+      return `<div class="pj-list">${projects.map(renderProject).join('')}</div>`;
+    }
+
+    // Year sits on the title's baseline; the badge rides at the end of the title line,
+    // so a parser reads "dates · title · badge" as one line, then the description.
+    function renderTimeline(items) {
+      return `<div class="timeline">${items.map(e => `
+        <div class="tl-item${e.compact ? ' compact' : ''}${e.future ? ' future' : ''}">
+          <span class="tl-node"></span>
+          <div class="tl-year">${e.year}</div>
+          <div class="tl-body">
+            <h4>${e.title} <span class="tl-badge ${e.badgeType}">${e.badge}</span></h4>
+            <p>${e.description}</p>
+            ${e.keywords ? `<div class="kw">${e.keywords.map(k =>
+              `<span style="--c: var(--c-${k.circle}); --t: var(--t-${k.circle})">${k.label}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderEducation(items) {
+      return `<div class="edu">${items.map(e => `
+        <div class="edu-item"><b>${e.short}</b> <span>${e.title} <span class="school">· ${e.school}, ${e.year}</span></span></div>`).join('')}</div>`;
+    }
+
+    function renderSkills(s) {
+      return `<div class="pills">${s.pills.map(p => `<span>${p}</span>`).join('')}<b class="langs">${s.languages}</b></div>`;
+    }
+
+    // ─── FIT CHECK ─── //
+    // Vertical: page must not scroll and the last flow block must end above the absolute footer.
+    // Horizontal: nothing may poke past the inner right edge. Diagram: smallest rendered font size.
+    async function waitForAssets(page) {
+      await Promise.all([400, 500, 600, 700, 800].map(w => document.fonts.load(`${w} 12px Figtree`))
+        .concat(document.fonts.load('italic 500 12px Figtree'))).catch(() => {});
+      await document.fonts.ready;
+      await Promise.all([...page.querySelectorAll('img')].map(i => i.complete ? null : new Promise(r => {
+        i.addEventListener('load', r, { once: true });
+        i.addEventListener('error', r, { once: true });
+      })));
+      await new Promise(r => setTimeout(r, 60));
+    }
+
+    // Measured on the live SVG, before it becomes an image
+    function diagramMinFont(svg) {
+      const scale = svg.getBoundingClientRect().width / DG.view.w;
+      return Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize) * scale));
+    }
+
+    function checkFit(page, minFont) {
+      const pr = page.getBoundingClientRect();
+      const innerRight = pr.right - parseFloat(getComputedStyle(page).paddingRight) + 0.5;
+      const footer = page.querySelector('.page-footer');
+      const limit = footer.getBoundingClientRect().top - 4;   // keep a small breath above the footer rule
+      const issues = [];
+
+      const vOver = page.scrollHeight - page.clientHeight;
+      if (vOver > 0) issues.push(`overflow:${vOver}`);
+      const flow = [...page.children].filter(el => getComputedStyle(el).position !== 'absolute');
+      const deepest = Math.max(...flow.map(el => {
+        const last = el.classList.contains('timeline') ? el.lastElementChild : el;
+        return last.getBoundingClientRect().bottom;
+      }));
+      if (deepest > limit) issues.push(`overflow:${Math.ceil(deepest - limit)}`);
+
+      page.querySelectorAll('.page > *:not(.stamp) *').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.right > innerRight) issues.push(`x:${el.className.baseVal ?? el.className ?? el.tagName}:${Math.ceil(r.right - innerRight)}`);
+        if (getComputedStyle(el).whiteSpace === 'nowrap' && el.scrollWidth > el.clientWidth + 1 && el.clientWidth)
+          issues.push(`clip:${el.className || el.tagName}`);
+      });
+
+      document.documentElement.dataset.dgMinFont = minFont.toFixed(2);
+      if (minFont < 6.5) issues.push(`dg-font:${minFont.toFixed(2)}`);
+      if (page.querySelector('svg.raster')) issues.push('raster-pending');
+
+      document.documentElement.dataset.fit = issues.length ? [...new Set(issues)].slice(0, 6).join(' ') : 'ok';
+    }
+
+    // ─── MAIN ─── //
+    const params = new URLSearchParams(location.search);
+    const lang = ['en', 'fr'].includes(params.get('lang')) ? params.get('lang') : 'en';
+    const H = HEADINGS[lang];
+    document.documentElement.lang = lang;
+    const page = document.getElementById('cv');
+
+    fetch(`../content.${lang}.json`)
+      .then(r => { if (!r.ok) throw new Error(`content.${lang}.json: HTTP ${r.status}`); return r.json(); })
+      .then(async data => {
+        const role = data.header.subtitle.split(' · ').slice(0, 2).join(' · ');
+        document.title = `${data.header.name} - CV - ${role}`;
+        document.documentElement.dataset.fit = 'pending';
+        page.innerHTML = `
+          ${renderHeader(data.header)}
+          <section class="hero">
+            ${renderDiagram(data.diagram)}
+            <div class="hero-side">
+              ${sec(H.profile)}
+              <p class="pitch">${data.pitch}</p>
+              ${sec(H.principles)}
+              ${renderPrinciples(data.principles)}
+            </div>
+          </section>
+          ${sec(H.projects, renderLegend(data.diagram.circles))}
+          ${renderProjects(data.projects)}
+          ${sec(H.experience)}
+          ${renderTimeline(data.experience)}
+          ${sec(H.education)}
+          ${renderEducation(data.education)}
+          ${sec(H.skills)}
+          ${renderSkills(data.skills)}
+          <footer class="page-footer">
+            <span>${data.header.name} · ${new Date().getFullYear()}</span>
+            <span class="footer-quote">&nbsp;${data.footer.quote}&nbsp;</span>
+            <span class="footer-cta">&nbsp;${data.footer.cta} <a href="mailto:${data.header.contact.email}">${data.header.contact.email}</a></span>
+          </footer>`;
+        await waitForAssets(page);
+        const diagram = page.querySelector('.diagram');
+        sizeOverlapPills(diagram);
+        layoutLegend(page.querySelector('.legend'));
+        const minFont = diagramMinFont(diagram);
+        for (const svg of page.querySelectorAll('svg.raster')) await rasterise(svg);
+        checkFit(page, minFont);
+      })
+      .catch(err => {
+        document.documentElement.dataset.fit = `error:${err.message}`;
+        page.innerHTML = `<p class="load-error">Could not load the CV content (${err.message}). Serve this folder over http.</p>`;
+      });
+  </script>
+</body>
+</html>

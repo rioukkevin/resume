@@ -68,7 +68,27 @@
     }
     .langs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-    .versions { list-style: none; border-top: 1px solid var(--line); position: relative; }
+    .folder { margin-bottom: 14px; }
+    .folder summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0 8px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .folder summary::-webkit-details-marker { display: none; }
+    .folder summary .chev { display: inline-block; width: 10px; transition: transform .15s; color: var(--muted); }
+    .folder[open] summary .chev { transform: rotate(90deg); }
+    .folder summary .icon { width: 16px; height: 13px; flex-shrink: 0; }
+    .folder summary .count { margin-left: auto; font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+    .folder.has-active summary { color: var(--accent); }
+
+    .versions ul { list-style: none; border-top: 1px solid var(--line); position: relative; margin-left: 20px; }
     .versions button {
       width: 100%;
       display: flex;
@@ -154,7 +174,8 @@
     @media (max-width: 900px) {
       body { display: block; height: auto; }
       .panel { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 18px; gap: 18px; }
-      .versions { display: flex; overflow-x: auto; gap: 6px; border: 0; }
+      .folder { margin-bottom: 8px; }
+      .versions ul { display: flex; overflow-x: auto; gap: 6px; border: 0; margin-left: 0; }
       .versions button { white-space: nowrap; border: 1px solid var(--line); padding: 8px 12px; }
       .versions button:hover, .versions button[aria-current="true"] { padding-left: 12px; border-color: var(--accent); }
       .versions .name { font-size: 14px; }
@@ -180,7 +201,7 @@
 
     <div>
       <div class="label" data-i18n="versions"></div>
-      <ul class="versions" id="versions"></ul>
+      <div class="versions" id="versions"></div>
     </div>
 
     <div class="actions">
@@ -203,27 +224,30 @@
 
   <script src="versions.js"></script>
   <script>
-    const VERSIONS = window.CV_VERSIONS;
+    const GROUPS = window.CV_GROUPS;
+    const VERSIONS = window.CV_ITEMS; // flat, in folder order: prev/next walks across folders
     const LANGS = window.CV_LANGS;
 
     const UI = {
-      fr: { tagline: 'CV · 5 profils', language: 'Langue', versions: 'Versions',
+      fr: { tagline: 'CV · V1 & V2', language: 'Langue', versions: 'Versions', cvs: 'CV',
             pdf: 'Télécharger le PDF', open: 'Ouvrir en plein écran', hint: '← → pour naviguer' },
-      en: { tagline: 'Resume · 5 profiles', language: 'Language', versions: 'Versions',
+      en: { tagline: 'Resume · V1 & V2', language: 'Language', versions: 'Versions', cvs: 'CV',
             pdf: 'Download PDF', open: 'Open full page', hint: '← → to navigate' },
     };
 
-    // cv.html lays out an A4 page (794px) inside 16px side / 32px top padding.
+    // cv.html and v2/ both lay out an A4 page (794px) inside 16px side / 32px top padding.
     // The iframe is rendered at that native size, cropped to the page + a small margin, then scaled.
     const FRAME = { w: 826, h: 1235 };
     const VIEW = { w: 826, h: 1155, top: 16 };
 
-    // ─── STATE (mirrored in the URL: ?v=<variant>&lang=<lang>) ─── //
+    // ─── STATE (mirrored in the URL: ?v=<key>&lang=<lang>; no v = first CV, i.e. V2) ─── //
     const params = new URLSearchParams(location.search);
     const initialLang = LANGS.includes(params.get('lang')) ? params.get('lang')
       : (navigator.language || '').startsWith('fr') ? 'fr' : 'en';
-    const initialIndex = Math.max(0, VERSIONS.findIndex(x => x.v === (params.get('v') || null)));
-    const state = { index: initialIndex, lang: initialLang };
+    const initialIndex = Math.max(0, VERSIONS.findIndex(x => x.key === params.get('v')));
+    const state = { index: initialIndex, lang: initialLang, closed: new Set() };
+
+    const FOLDER_ICON = `<svg class="icon" viewBox="0 0 16 13" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2.5h5l1.5 1.5H15v8H1z"/></svg>`;
 
     const $ = id => document.getElementById(id);
     const frame = $('frame');
@@ -239,29 +263,35 @@
       $('langs').innerHTML = LANGS.map(l =>
         `<button data-lang="${l}" aria-pressed="${l === state.lang}">${l}</button>`).join('');
 
-      $('versions').innerHTML = VERSIONS.map((x, i) => `
-        <li><button data-index="${i}" aria-current="${i === state.index}">
-          <span class="num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="name">${x.label[state.lang]}</span>
-        </button></li>`).join('');
+      const current = VERSIONS[state.index];
+      $('versions').innerHTML = GROUPS.map(g => `
+        <details class="folder${g.id === current.group ? ' has-active' : ''}" data-group="${g.id}"${state.closed.has(g.id) ? '' : ' open'}>
+          <summary><span class="chev">›</span>${FOLDER_ICON}${g.label[state.lang]}<span class="count">${g.items.length} ${t.cvs}</span></summary>
+          <ul>${g.items.map((x, n) => {
+            const i = VERSIONS.findIndex(v => v.key === x.key);
+            return `<li><button data-index="${i}" aria-current="${i === state.index}">
+              <span class="num">${String(n + 1).padStart(2, '0')}</span>
+              <span class="name">${x.label[state.lang]}</span>
+            </button></li>`;
+          }).join('')}</ul>
+        </details>`).join('');
 
-      // Mobile: versions are a horizontal strip, keep the active one in sight
-      const list = $('versions');
-      const active = list.querySelector('[aria-current="true"]');
-      list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+      // Mobile: each folder is a horizontal strip, keep the active one in sight
+      const active = $('versions').querySelector('[aria-current="true"]');
+      const list = active && active.closest('ul');
+      if (list) list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
     }
 
     function render() {
-      const { v, label } = VERSIONS[state.index];
-      const query = window.cvQuery(v, state.lang);
-      const src = 'cv.html' + query;
+      const item = VERSIONS[state.index];
+      const src = window.cvSrc(item, state.lang);
 
       renderStatic();
-      $('pdf').href = window.cvPdf(v, state.lang);
+      $('pdf').href = window.cvPdf(item, state.lang);
       $('open').href = src;
       $('counter').textContent = `${String(state.index + 1).padStart(2, '0')} / ${String(VERSIONS.length).padStart(2, '0')}`;
-      document.title = `Kevin RIOU - ${label[state.lang]}`;
-      history.replaceState(null, '', query);
+      document.title = `Kevin RIOU - ${item.group.toUpperCase()} · ${item.label[state.lang]}`;
+      history.replaceState(null, '', `?v=${item.key}&lang=${state.lang}`);
 
       if (frame.getAttribute('src') !== src) {
         frame.classList.add('loading');
@@ -293,6 +323,15 @@
     $('prev').addEventListener('click', () => go(-1));
     $('next').addEventListener('click', () => go(1));
     $('versions').addEventListener('click', e => {
+      const summary = e.target.closest('summary');
+      if (summary) {
+        // Folders are re-rendered on every change, so their open state lives in `state`
+        e.preventDefault();
+        const id = summary.parentElement.dataset.group;
+        state.closed.has(id) ? state.closed.delete(id) : state.closed.add(id);
+        renderStatic();
+        return;
+      }
       const b = e.target.closest('[data-index]');
       if (b) { state.index = Number(b.dataset.index); render(); }
     });

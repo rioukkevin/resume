@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Export the CV to A4 PDFs via headless Chrome: the default CV plus every
-# variant in variants/, each in EN + FR.
+# Export the CV to A4 PDFs via headless Chrome: V2 (v2/), the V1 default CV
+# and every V1 variant in variants/, each in EN + FR.
 # Usage:
 #   ./export.sh                    # everything
 #   ./export.sh en                 # only English (all versions)
 #   ./export.sh fr lead-dev        # only French, only the lead-dev variant
-#   ./export.sh default            # only the default CV (both languages)
-# Output: Kevin-RIOU-CV-<lang>.pdf (default), Kevin-RIOU-CV-<variant>-<lang>.pdf
+#   ./export.sh default            # only the V1 default CV (both languages)
+#   ./export.sh v2                 # only the V2 CV (both languages)
+#   ./export.sh v2-halo            # one alternative V2 design (v2/<design>/)
+# Output: Kevin-RIOU-CV-<lang>.pdf (V1 default), Kevin-RIOU-CV-<variant>-<lang>.pdf,
+#         Kevin-RIOU-CV-v2-<lang>.pdf, Kevin-RIOU-CV-v2-<design>-<lang>.pdf
 
 set -euo pipefail
 
@@ -34,7 +37,11 @@ if [[ -z "$CHROME" ]]; then
   exit 1
 fi
 
-ALL_VARIANTS=("default")
+ALL_VARIANTS=("v2")
+for d in v2/*/index.html; do
+  [[ -f "$d" ]] && ALL_VARIANTS+=("v2-$(basename "$(dirname "$d")")")
+done
+ALL_VARIANTS+=("default")
 for f in variants/*.en.json; do
   [[ -f "$f" ]] && ALL_VARIANTS+=("$(basename "$f" .en.json)")
 done
@@ -73,7 +80,13 @@ done
 
 for VARIANT in "${VARIANTS[@]}"; do
   for LANG_CODE in "${LANGS[@]}"; do
-    if [[ "$VARIANT" == "default" ]]; then
+    if [[ "$VARIANT" == "v2" ]]; then
+      URL="http://127.0.0.1:$PORT/v2/index.html?lang=$LANG_CODE"
+      OUT="$OUT_DIR/$NAME-v2-$LANG_CODE.pdf"
+    elif [[ "$VARIANT" == v2-* ]]; then
+      URL="http://127.0.0.1:$PORT/v2/${VARIANT#v2-}/index.html?lang=$LANG_CODE"
+      OUT="$OUT_DIR/$NAME-$VARIANT-$LANG_CODE.pdf"
+    elif [[ "$VARIANT" == "default" ]]; then
       URL="http://127.0.0.1:$PORT/cv.html?lang=$LANG_CODE"
       OUT="$OUT_DIR/$NAME-$LANG_CODE.pdf"
     else
