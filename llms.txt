@@ -1,0 +1,48 @@
+# Kevin RIOU · CV
+
+Kevin RIOU's CV site. The current CV is V3 (classic, one page, A4, ATS-friendly).
+Use the links below to share a CV tailored to a job offer.
+
+## Direct PDF download (tailored)
+
+https://resume.riou.pro/api/pdf?lang=fr&title=…&skills=…&skills=…
+
+Returns the V3 CV as a one-page PDF file (Content-Disposition: attachment).
+File name: Kevin-RIOU-CV-<title-slug>-<lang>.pdf
+
+Parameters (all optional, URL-encoded):
+- lang: fr (default) or en
+- title: the CV headline, e.g. "Développeur Frontend Senior" (max 120 characters).
+  Default: "Lead Dev Fullstack · Freelance"
+- skills: one skill line as "Category:item,item,item". Repeat the parameter once per line,
+  in display order (max 10 lines). When at least one is given, it replaces ALL default lines,
+  so include the languages line too.
+
+Default skill lines (FR):
+- Rôles:Frontend,Backend,Fullstack,Management,Recueil du besoin,Web,Mobile
+- Technologies:TypeScript,Node,React,GraphQL,REST,PostgreSQL,Shopify Liquid
+- Outils:Claude,LLM,Linear
+- Langues:Français natif,Anglais professionnel
+
+Default skill lines (EN):
+- Roles:Frontend,Backend,Fullstack,Management,Needs retrieval,Web,Mobile
+- Technologies:TypeScript,Node,React,GraphQL,REST,PostgreSQL,Shopify Liquid
+- Tools:Claude,LLM,Linear
+- Languages:French native,English professional
+
+Example:
+https://resume.riou.pro/api/pdf?lang=fr&title=D%C3%A9veloppeur%20Frontend%20Senior&skills=R%C3%B4les%3AFrontend%2CWeb%2CMobile&skills=Technologies%3AReact%2CTypeScript%2CNext.js&skills=Langues%3AFran%C3%A7ais%20natif%2CAnglais%20professionnel
+
+The response header X-CV-Fit is "ok" when everything fits on one page,
+otherwise "overflow:<px>": then shorten the title or the skill lines.
+
+## Web page (tailored)
+
+Same parameters, viewable in the browser:
+- CV page only: https://resume.riou.pro/v3/index.html?lang=fr&title=…&skills=…
+- Inside the CV browser: https://resume.riou.pro/?v=v3-custom&lang=fr&title=…&skills=…
+
+## Default CV
+
+- Page: https://resume.riou.pro/ (opens V3 by default)
+- PDF: https://resume.riou.pro/Kevin-RIOU-CV-v3-fr.pdf and https://resume.riou.pro/Kevin-RIOU-CV-v3-en.pdf

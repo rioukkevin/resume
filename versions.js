@@ -10,7 +10,7 @@ window.CV_GROUPS = [
     label: { en: 'V3', fr: 'V3' },
     items: [
       { key: 'v3',        design: null, label: { en: 'Classic', fr: 'Classique' } },
-      // Same page as v3; the home forwards its title/skills URL params to it, and prints instead of a stored PDF
+      // Same page as v3; the home forwards its title/skills URL params to it, and its PDF comes from /api/pdf
       { key: 'v3-custom', design: null, custom: true, label: { en: 'Classic · customisable', fr: 'Classique · personnalisable' } },
     ],
   },

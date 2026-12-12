@@ -1,0 +1,10 @@
+{
+  "name": "resume",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "puppeteer-core": "^26.1.0"
+  }
+}
