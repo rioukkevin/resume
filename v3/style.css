@@ -1,0 +1,134 @@
+/* ───────────────────────────────────────────────
+   CV V3 · Classic, one column
+   Black text on white, one sober accent for headings, dates aligned right.
+   ATS-safe by construction: a single reading column, static TrueType fonts
+   (the Google Fonts css2 variable font embeds as Type3 glyphs in Chrome PDFs),
+   and no letter-spacing (it makes PDF text extract letter by letter).
+   ─────────────────────────────────────────────── */
+
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; src: url(https://fonts.gstatic.com/s/inter/v21/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dthjQ.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf) format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf) format('truetype'); }
+
+:root {
+  --ink: #16181d;
+  --ink-2: #3c414b;
+  --muted: #6f7582;
+  --rule: #d5d8de;
+  --accent: #1f3a5f;   /* navy: headings and the name only */
+  --desk: #e9ebee;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@page { size: 210mm 297mm; margin: 0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  padding: 32px 16px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 9.7px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+@media print {
+  body { padding: 0; background: none; }
+}
+
+/* ─── A4 PAGE ─── */
+.page {
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #fff;
+  padding: 12mm 18mm 10mm;
+}
+
+/* ─── HEADER ─── */
+.header { padding-bottom: 3.8mm; border-bottom: 1.5px solid var(--accent); }
+/* The wanted position leads, big and in the accent; the name follows, smaller */
+.header .headline { font-size: 31px; font-weight: 700; line-height: 1.1; color: var(--accent); }
+.header .name { margin-top: 1.8mm; font-size: 13px; font-weight: 600; }
+/* Years of experience: computed from header.experience.since, in the accent, a step above body size */
+.header .xp { font-size: 12px; font-weight: 500; color: var(--accent); }
+.header .xp b { font-weight: 700; }
+.header .tagline { margin-top: 0.8mm; color: var(--ink-2); }
+.header .contact { margin-top: 2mm; color: var(--ink-2); }
+.header .contact span + span::before { content: '·'; margin: 0 2mm; color: var(--muted); }
+
+/* ─── SECTIONS ─── */
+.section { margin-top: 4.3mm; }
+.section h2 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 1mm;
+  margin-bottom: 2.4mm;
+  border-bottom: 0.75px solid var(--rule);
+}
+
+/* Label + text on one line (skills, extra) */
+.line + .line { margin-top: 1mm; }
+.line b { font-weight: 600; }
+.line span { color: var(--ink-2); }
+
+/* Title then date, in the same line of text */
+.row h3 { display: inline; }
+.row .when { color: var(--muted); font-size: 9.7px; font-weight: 400; }
+
+/* ─── EXPERIENCE ─── */
+.job + .job { margin-top: 3.1mm; }
+.job h3 { font-size: 11px; font-weight: 600; }
+.job h3 .company { font-weight: 700; }
+.job .type { color: var(--muted); font-weight: 400; }
+.job > p { margin-top: 0.6mm; color: var(--ink-2); }
+
+.job-projects { margin-top: 2mm; padding-left: 4mm; border-left: 1.5px solid var(--rule); }
+.job-projects li { list-style: none; }
+.job-projects li + li { margin-top: 1.6mm; }
+.job-projects .name { font-weight: 600; }
+.job-projects .meta { color: var(--muted); }
+.job-projects p { color: var(--ink-2); }
+.tech { color: var(--muted); font-style: italic; }
+
+.job.work-study + .job.work-study { margin-top: 1.2mm; }
+
+/* ─── LOGOS ─── */
+.with-logo { display: flex; align-items: flex-start; gap: 2.6mm; }
+.with-logo > div { flex: 1; min-width: 0; }
+.logo {
+  flex: none;
+  width: 7mm;
+  height: 7mm;
+  margin-top: 0.4mm;
+  border-radius: 1.4mm;
+  overflow: hidden;
+  background: #eef0f3;   /* empty tile for a project without a logo */
+}
+.logo.mono { background: #fff; border: 0.75px solid var(--rule); }
+.logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.job-projects .logo { width: 6mm; height: 6mm; border-radius: 1.2mm; }
+
+/* ─── PROJECTS ─── */
+.project + .project { margin-top: 3.4mm; }
+.project h3 { font-size: 11px; font-weight: 600; }
+.project .meta { color: var(--muted); font-weight: 400; font-size: 9.7px; }
+.project p { margin-top: 0.4mm; color: var(--ink-2); }
+
+/* ─── EDUCATION ─── */
+.edu + .edu { margin-top: 1.3mm; }
+.edu b { font-weight: 600; }
+.edu .school { color: var(--ink-2); }
+
+.load-error { padding: 20mm; color: #b00020; }

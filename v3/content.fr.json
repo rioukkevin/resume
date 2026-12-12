@@ -1,0 +1,221 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "title": "Lead Dev · Fondateur de Nareli",
+    "tagline": "Le trait d'union entre l'humain, le besoin, le code et l'IA. 28 ans, développeur depuis 2017.",
+    "contact": [
+      {
+        "label": "riou.kkevin@gmail.com",
+        "url": "mailto:riou.kkevin@gmail.com"
+      },
+      {
+        "label": "https://kevin.riou.pro",
+        "url": "https://kevin.riou.pro"
+      },
+      {
+        "label": "www.linkedin.com/in/rioukevin",
+        "url": "https://www.linkedin.com/in/rioukevin"
+      },
+      {
+        "label": "Paris, France"
+      }
+    ],
+    "experience": {
+      "since": 2017,
+      "label": "ans d'expérience"
+    }
+  },
+  "skills": {
+    "groups": [
+      {
+        "label": "Rôles",
+        "items": [
+          "Frontend",
+          "Backend",
+          "Fullstack",
+          "Management",
+          "Recueil du besoin",
+          "Web",
+          "Mobile"
+        ]
+      },
+      {
+        "label": "Technologies",
+        "items": [
+          "TypeScript",
+          "Node",
+          "React",
+          "GraphQL",
+          "REST",
+          "PostgreSQL",
+          "Shopify Liquid"
+        ]
+      },
+      {
+        "label": "Outils",
+        "items": [
+          "Claude",
+          "LLM",
+          "Linear"
+        ]
+      },
+      {
+        "label": "Langues",
+        "items": [
+          "Français natif",
+          "Anglais professionnel"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "years": "2024 – Aujourd'hui",
+      "role": "Fondateur & CEO",
+      "company": "Nareli",
+      "type": "Entrepreneur",
+      "description": "Du besoin au produit : recueillir les retours clients, en faire des offres viables, piloter les développeurs. Shopify complexe, SaaS, et IA connectée à des outils sur mesure.",
+      "projects": [
+        {
+          "name": "Musc Intime",
+          "meta": "Refonte Shopify · Client",
+          "description": "9 mois de refonte de marque : référent technique Shopify aux côtés de l'agence CRO, environ 300 nouveaux produits.",
+          "tech": "Shopify · Liquid · TypeScript",
+          "image": "images/musc-intime.png",
+          "imageBg": "#6b1a2e"
+        },
+        {
+          "name": "Fédération française d'athlétisme",
+          "meta": "Client",
+          "description": "Description à compléter.",
+          "tech": "",
+          "image": "images/ffa.svg",
+          "imageBg": "#0d2366"
+        }
+      ]
+    },
+    {
+      "years": "2022 – 2024",
+      "role": "Développeur Fullstack",
+      "company": "Technis",
+      "type": "CDI",
+      "description": "Management d'une équipe internationale, un projet mené de l'idée au support (équipe, planning, dépendances), lancement du projet JO Paris 2024.",
+      "projects": [
+        {
+          "name": "Outil de gestion du bâtiment",
+          "meta": "SaaS · Sol intelligent",
+          "description": "Plateforme SaaS qui exploite les données de sols connectés pour aider les clients à mieux gérer leurs bâtiments.",
+          "tech": "React · GraphQL · TypeScript · Node.js",
+          "image": "images/technis.png",
+          "imageBg": "#e8472a"
+        }
+      ]
+    },
+    {
+      "years": "2021 – 2022",
+      "role": "Lead Fullstack",
+      "company": "Alpha8",
+      "type": "CDI",
+      "description": "Lead de l'équipe du générateur de rapports, alignement technique et objectifs business, conseil aux fondateurs.",
+      "projects": [
+        {
+          "name": "Outil tout-en-un pour les consultants",
+          "meta": "SaaS · Conseil",
+          "description": "Une plateforme unique pour le quotidien des consultants, dont j'ai mené le générateur de rapports personnalisables.",
+          "tech": "",
+          "monogram": "A8"
+        }
+      ]
+    }
+  ],
+  "workStudy": {
+    "type": "Alternance",
+    "items": [
+      {
+        "role": "Développeur fullstack",
+        "company": "Alpha8",
+        "years": "2020 – 2021"
+      },
+      {
+        "role": "Développeur R&D",
+        "company": "Brioche Pasquier",
+        "years": "2019 – 2020"
+      },
+      {
+        "role": "Lead frontend",
+        "company": "Triskalia",
+        "years": "2018 – 2019"
+      },
+      {
+        "role": "Technicien informatique",
+        "company": "CDG29",
+        "years": "2017 – 2018"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "Pandora",
+      "meta": "Assistante vocale · Projet perso · 2026",
+      "url": "pandora-show.vercel.app",
+      "description": "Une assistante vocale qui vit à la maison et n'en sort jamais : elle comprend grâce à un modèle local, utilise ses outils (maison, agenda, mails) et répond par la voix et par des widgets.",
+      "tech": "IA locale · Speech-to-text · Tool use · VPN privé",
+      "image": "images/pandora.png",
+      "imageBg": "#0f1117"
+    },
+    {
+      "name": "Overlitch",
+      "meta": "SaaS · Streamers Twitch · 2026",
+      "url": "overlitch.com",
+      "description": "Des overlays pour les streamers qui débutent : on paie une fois, on colle une URL dans OBS, on teste avant d'acheter.",
+      "tech": "Next.js · Postgres · Polar · Twitch API",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
+    }
+  ],
+  "education": [
+    {
+      "short": "MBA",
+      "years": "2019 – 2021",
+      "title": "Développement web & management",
+      "school": "MyDigitalSchool Angers"
+    },
+    {
+      "short": "LP Web",
+      "years": "2018 – 2019",
+      "title": "Développement web",
+      "school": "Université de Rennes I"
+    },
+    {
+      "short": "DUT",
+      "years": "2016 – 2018",
+      "title": "Informatique",
+      "school": "Université de Rennes I"
+    }
+  ],
+  "extra": [
+    {
+      "label": "Voyages",
+      "items": [
+        "Suisse",
+        "Espagne",
+        "Taïwan"
+      ]
+    },
+    {
+      "label": "Passions",
+      "items": [
+        "Rallye & sport auto",
+        "Culture asiatique",
+        "Optimiser mes outils au quotidien"
+      ]
+    }
+  ],
+  "sections": {
+    "skills": "Compétences",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "education": "Formation",
+    "extra": "Voyages & passions"
+  }
+}

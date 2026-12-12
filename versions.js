@@ -1,9 +1,16 @@
 // Every CV, grouped by generation. Shared by index.html (home) and export.html.
 //   key:     id used in the home URL (?v=<key>) and in export.sh
 //   variant: V1 only — maps to variants/<variant>.<lang>.json (null = content*.json)
-//   design:  V2 only — alternative design in v2/<design>/ (null = v2/index.html, the final V2)
-// All V2 designs render the same v2/content.<lang>.json
+//   design:  V2+ only — alternative design in v<N>/<design>/ (null = v<N>/index.html)
+// All designs of one generation render the same v<N>/content.<lang>.json
 window.CV_GROUPS = [
+  {
+    id: 'v3',
+    label: { en: 'V3', fr: 'V3' },
+    items: [
+      { key: 'v3', design: null, label: { en: 'Classic', fr: 'Classique' } },
+    ],
+  },
   {
     id: 'v2',
     label: { en: 'V2', fr: 'V2' },
@@ -32,11 +39,11 @@ window.CV_LANGS = ['fr', 'en'];
 window.CV_ITEMS = window.CV_GROUPS.flatMap(g => g.items.map(item => ({ ...item, group: g.id })));
 
 // Page that renders this CV
-window.cvSrc = (item, lang) => item.group === 'v2'
-  ? `v2/${item.design ? item.design + '/' : ''}index.html?lang=${lang}`
+window.cvSrc = (item, lang) => item.group !== 'v1'
+  ? `${item.group}/${item.design ? item.design + '/' : ''}index.html?lang=${lang}`
   : `cv.html?${item.variant ? `v=${item.variant}&` : ''}lang=${lang}`;
 
 // PDF produced by export.sh for this CV
-window.cvPdf = (item, lang) => item.group === 'v2'
+window.cvPdf = (item, lang) => item.group !== 'v1'
   ? `Kevin-RIOU-CV-${item.key}-${lang}.pdf`
   : `Kevin-RIOU-CV-${item.variant ? item.variant + '-' : ''}${lang}.pdf`;

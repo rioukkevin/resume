@@ -1,0 +1,221 @@
+{
+  "header": {
+    "name": "Kevin RIOU",
+    "title": "Lead Dev · Founder of Nareli",
+    "tagline": "The link between people, needs, code and AI. 28 years old, building software since 2017.",
+    "contact": [
+      {
+        "label": "riou.kkevin@gmail.com",
+        "url": "mailto:riou.kkevin@gmail.com"
+      },
+      {
+        "label": "https://kevin.riou.pro",
+        "url": "https://kevin.riou.pro"
+      },
+      {
+        "label": "www.linkedin.com/in/rioukevin",
+        "url": "https://www.linkedin.com/in/rioukevin"
+      },
+      {
+        "label": "Paris, France"
+      }
+    ],
+    "experience": {
+      "since": 2017,
+      "label": "years of experience"
+    }
+  },
+  "skills": {
+    "groups": [
+      {
+        "label": "Roles",
+        "items": [
+          "Frontend",
+          "Backend",
+          "Fullstack",
+          "Management",
+          "Needs retrieval",
+          "Web",
+          "Mobile"
+        ]
+      },
+      {
+        "label": "Technologies",
+        "items": [
+          "TypeScript",
+          "Node",
+          "React",
+          "GraphQL",
+          "REST",
+          "PostgreSQL",
+          "Shopify Liquid"
+        ]
+      },
+      {
+        "label": "Tools",
+        "items": [
+          "Claude",
+          "LLM",
+          "Linear"
+        ]
+      },
+      {
+        "label": "Languages",
+        "items": [
+          "French native",
+          "English professional"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "years": "2024 – Now",
+      "role": "Founder & CEO",
+      "company": "Nareli",
+      "type": "Entrepreneur",
+      "description": "From need to product: gather client feedback, shape it into viable offers, lead developers. Complex Shopify, SaaS, and AI connected to custom tools.",
+      "projects": [
+        {
+          "name": "Musc Intime",
+          "meta": "Shopify rework · Client",
+          "description": "A 9-month brand rework: Shopify technical lead alongside the CRO agency, about 300 new products.",
+          "tech": "Shopify · Liquid · TypeScript",
+          "image": "images/musc-intime.png",
+          "imageBg": "#6b1a2e"
+        },
+        {
+          "name": "French Athletics Federation (FFA)",
+          "meta": "Client",
+          "description": "Description to be completed.",
+          "tech": "",
+          "image": "images/ffa.svg",
+          "imageBg": "#0d2366"
+        }
+      ]
+    },
+    {
+      "years": "2022 – 2024",
+      "role": "Fullstack Developer",
+      "company": "Technis",
+      "type": "Full-time",
+      "description": "Managed an international team, ran a project from idea to support (people, timeline, dependencies), joined the Paris 2024 Olympics project at its start.",
+      "projects": [
+        {
+          "name": "Building management tool",
+          "meta": "SaaS · Smart flooring",
+          "description": "A SaaS platform that uses data from sensor floors to help clients run their buildings better.",
+          "tech": "React · GraphQL · TypeScript · Node.js",
+          "image": "images/technis.png",
+          "imageBg": "#e8472a"
+        }
+      ]
+    },
+    {
+      "years": "2021 – 2022",
+      "role": "Lead Fullstack",
+      "company": "Alpha8",
+      "type": "Full-time",
+      "description": "Led the report-generator team, aligned tech with business goals, advised the founders.",
+      "projects": [
+        {
+          "name": "All-in-one tool for consultants",
+          "meta": "SaaS · Consulting",
+          "description": "A single platform for consultants' daily work; I led its customisable report generator.",
+          "tech": "",
+          "monogram": "A8"
+        }
+      ]
+    }
+  ],
+  "workStudy": {
+    "type": "Work-study",
+    "items": [
+      {
+        "role": "Fullstack developer",
+        "company": "Alpha8",
+        "years": "2020 – 2021"
+      },
+      {
+        "role": "R&D developer",
+        "company": "Brioche Pasquier",
+        "years": "2019 – 2020"
+      },
+      {
+        "role": "Lead frontend",
+        "company": "Triskalia",
+        "years": "2018 – 2019"
+      },
+      {
+        "role": "IT technician",
+        "company": "CDG29",
+        "years": "2017 – 2018"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "Pandora",
+      "meta": "Voice assistant · Personal project · 2026",
+      "url": "pandora-show.vercel.app",
+      "description": "A voice assistant that lives at home and never leaves: it understands through a local model, uses its tools (home, calendar, mail) and answers by voice and with widgets.",
+      "tech": "Local AI · Speech-to-text · Tool use · Private VPN",
+      "image": "images/pandora.png",
+      "imageBg": "#0f1117"
+    },
+    {
+      "name": "Overlitch",
+      "meta": "SaaS · Twitch streamers · 2026",
+      "url": "overlitch.com",
+      "description": "Overlays for streamers starting out: pay once, paste one URL into OBS, try before you buy.",
+      "tech": "Next.js · Postgres · Polar · Twitch API",
+      "image": "images/overlitch.png",
+      "imageBg": "#ffd43b"
+    }
+  ],
+  "education": [
+    {
+      "short": "MBA",
+      "years": "2019 – 2021",
+      "title": "Web development & management",
+      "school": "MyDigitalSchool Angers"
+    },
+    {
+      "short": "Bachelor",
+      "years": "2018 – 2019",
+      "title": "Web development",
+      "school": "Université de Rennes I"
+    },
+    {
+      "short": "DUT",
+      "years": "2016 – 2018",
+      "title": "Computer science",
+      "school": "Université de Rennes I"
+    }
+  ],
+  "extra": [
+    {
+      "label": "Travel",
+      "items": [
+        "Switzerland",
+        "Spain",
+        "Taiwan"
+      ]
+    },
+    {
+      "label": "Passions",
+      "items": [
+        "Rally & motorsport",
+        "Asian culture",
+        "Always improving my everyday tools"
+      ]
+    }
+  ],
+  "sections": {
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "extra": "Travel & passions"
+  }
+}

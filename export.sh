@@ -6,7 +6,7 @@
 #   ./export.sh en                 # only English (all versions)
 #   ./export.sh fr lead-dev        # only French, only the lead-dev variant
 #   ./export.sh default            # only the V1 default CV (both languages)
-#   ./export.sh v2                 # only the V2 CV (both languages)
+#   ./export.sh v2                 # only the V2 CV (both languages); same for v3
 #   ./export.sh v2-halo            # one alternative V2 design (v2/<design>/)
 # Output: Kevin-RIOU-CV-<lang>.pdf (V1 default), Kevin-RIOU-CV-<variant>-<lang>.pdf,
 #         Kevin-RIOU-CV-v2-<lang>.pdf, Kevin-RIOU-CV-v2-<design>-<lang>.pdf
@@ -37,7 +37,7 @@ if [[ -z "$CHROME" ]]; then
   exit 1
 fi
 
-ALL_VARIANTS=("v2")
+ALL_VARIANTS=("v3" "v2")
 for d in v2/*/index.html; do
   [[ -f "$d" ]] && ALL_VARIANTS+=("v2-$(basename "$(dirname "$d")")")
 done
@@ -80,9 +80,9 @@ done
 
 for VARIANT in "${VARIANTS[@]}"; do
   for LANG_CODE in "${LANGS[@]}"; do
-    if [[ "$VARIANT" == "v2" ]]; then
-      URL="http://127.0.0.1:$PORT/v2/index.html?lang=$LANG_CODE"
-      OUT="$OUT_DIR/$NAME-v2-$LANG_CODE.pdf"
+    if [[ "$VARIANT" =~ ^v[0-9]+$ ]]; then
+      URL="http://127.0.0.1:$PORT/$VARIANT/index.html?lang=$LANG_CODE"
+      OUT="$OUT_DIR/$NAME-$VARIANT-$LANG_CODE.pdf"
     elif [[ "$VARIANT" == v2-* ]]; then
       URL="http://127.0.0.1:$PORT/v2/${VARIANT#v2-}/index.html?lang=$LANG_CODE"
       OUT="$OUT_DIR/$NAME-$VARIANT-$LANG_CODE.pdf"

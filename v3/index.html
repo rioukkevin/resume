@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Kevin RIOU">
+  <title>Kevin RIOU - CV</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="cv"></div>
+
+  <script>
+    // CV V3: classic one-column layout. Content comes from content.<lang>.json;
+    // this file only turns it into HTML and checks that it fits on one A4 page.
+
+    // Title then date in one run of text: a right-aligned date column gets read out of order by PDF parsers
+    const row = (left, when) => `<div class="row">${left}${when ? ` <span class="when">· ${when}</span>` : ''}</div>`;
+    const section = (title, body) => `<section class="section"><h2>${title}</h2>${body}</section>`;
+    // Label and text in one run of text (a label column would be read as a separate block)
+    const line = (label, text) => `<div class="line"><b>${label}${lang === 'fr' ? '&nbsp;:' : ':'}</b> <span>${text}</span></div>`;
+
+    function renderHeader(h) {
+      return `
+        <header class="header">
+          <h1 class="headline">${h.title}</h1>
+          <div class="name">${h.name} <span class="xp">· <b>${new Date().getFullYear() - h.experience.since}+</b> ${h.experience.label}</span></div>
+          <div class="tagline">${h.tagline}</div>
+          <div class="contact">${h.contact.map(c => `<span>${c.url ? `<a href="${c.url}">${c.label}</a>` : c.label}</span>`).join('')}</div>
+        </header>`;
+    }
+
+    function renderSkills(s) {
+      return s.groups.map(g => line(g.label, g.items.join(', '))).join('');
+    }
+
+    // Small square logo; a project without one keeps an empty tile so the text stays aligned.
+    // alt="" on purpose: the name is already in the text, the image must not add words to the PDF.
+    // A company without a logo gets a monogram tile (p.monogram), drawn later as an image.
+    const logo = p => p.monogram
+      ? `<span class="logo mono" data-mono="${p.monogram}"></span>`
+      : `<span class="logo"${p.imageBg ? ` style="background:${p.imageBg}"` : ''}>${p.image ? `<img src="../${p.image}" alt="">` : ''}</span>`;
+
+    // Monograms are drawn on a canvas and inserted as a PNG, so their letters stay out of the PDF text
+    function drawMonograms(page) {
+      page.querySelectorAll('.logo.mono').forEach(tile => {
+        const size = tile.getBoundingClientRect().width, scale = 8;
+        const css = getComputedStyle(document.documentElement);
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = Math.round(size * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        ctx.fillStyle = css.getPropertyValue('--accent').trim();
+        ctx.font = `700 ${size * 0.42}px Inter`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tile.dataset.mono, size / 2, size / 2 + size * 0.03);
+        tile.innerHTML = `<img src="${canvas.toDataURL('image/png')}" alt="">`;
+      });
+    }
+
+    function renderJob(j) {
+      const projects = j.projects?.length ? `
+        <ul class="job-projects">${j.projects.map(p => `
+          <li class="with-logo">
+            ${logo(p)}
+            <div>
+              <div><span class="name">${p.name}</span> <span class="meta">· ${p.meta}</span></div>
+              <p>${p.description}${p.tech ? ` <span class="tech">${p.tech}</span>` : ''}</p>
+            </div>
+          </li>`).join('')}
+        </ul>` : '';
+      return `
+        <div class="job">
+          ${row(`<h3>${j.role}, <span class="company">${j.company}</span> <span class="type">· ${j.type}</span></h3>`, j.years)}
+          <p>${j.description}</p>
+          ${projects}
+        </div>`;
+    }
+
+    // Work-study years: one timeline entry per company, on a single line (role, company, years)
+    function renderWorkStudy(w) {
+      return w.items.map(i => `
+        <div class="job work-study">
+          ${row(`<h3>${i.role}, <span class="company">${i.company}</span> <span class="type">· ${w.type}</span></h3>`, i.years)}
+        </div>`).join('');
+    }
+
+    function renderProject(p) {
+      return `
+        <div class="project with-logo">
+          ${logo(p)}
+          <div>
+            ${row(`<h3>${p.name} <span class="meta">· ${p.meta}</span></h3>`, p.url ? `<a href="https://${p.url}">${p.url}</a>` : '')}
+            <p>${p.description} <span class="tech">${p.tech}</span></p>
+          </div>
+        </div>`;
+    }
+
+    function renderEducation(e) {
+      return `<div class="edu">${row(`<b>${e.short}</b>, ${e.title} <span class="school">· ${e.school}</span>`, e.years)}</div>`;
+    }
+
+    function render(d) {
+      const s = d.sections;
+      return [
+        renderHeader(d.header),
+        section(s.skills, renderSkills(d.skills)),
+        section(s.experience, d.experience.map(renderJob).join('') + renderWorkStudy(d.workStudy)),
+        section(s.projects, d.projects.map(renderProject).join('')),
+        section(s.education, d.education.map(renderEducation).join('')),
+        section(s.extra, d.extra.map(x => line(x.label, x.items.join(', '))).join('')),
+      ].join('');
+    }
+
+    // ─── FIT CHECK ─── //
+    // data-fit="ok" when the content stays inside the page's inner box, else the overflow in px.
+    async function checkFit(page) {
+      await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 12px Inter`))
+        .concat(document.fonts.load('italic 400 12px Inter'))).catch(() => {});
+      await document.fonts.ready;
+      drawMonograms(page);
+      await Promise.all([...page.querySelectorAll('img')].map(i => i.complete ? null : new Promise(r => {
+        i.addEventListener('load', r, { once: true });
+        i.addEventListener('error', r, { once: true });
+      })));
+      const box = page.getBoundingClientRect();
+      const bottom = box.bottom - parseFloat(getComputedStyle(page).paddingBottom);
+      const last = page.lastElementChild.getBoundingClientRect().bottom;
+      const over = Math.ceil(last - bottom);
+      document.documentElement.dataset.fit = over > 0 ? `overflow:${over}` : 'ok';
+      document.documentElement.dataset.free = Math.floor(bottom - last);
+    }
+
+    // ─── MAIN ─── //
+    const lang = ['en', 'fr'].includes(new URLSearchParams(location.search).get('lang'))
+      ? new URLSearchParams(location.search).get('lang') : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.fit = 'pending';
+
+    fetch(`content.${lang}.json`)
+      .then(r => { if (!r.ok) throw new Error(`content.${lang}.json: HTTP ${r.status}`); return r.json(); })
+      .then(data => {
+        const page = document.getElementById('cv');
+        document.title = `${data.header.name} - CV`;
+        page.innerHTML = render(data);
+        return checkFit(page);
+      })
+      .catch(err => {
+        document.getElementById('cv').innerHTML = `<div class="load-error">${err.message}</div>`;
+        document.documentElement.dataset.fit = `error:${err.message}`;
+      });
+  </script>
+</body>
+</html>
