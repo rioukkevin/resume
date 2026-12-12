@@ -81,7 +81,7 @@
           "meta": "Shopify rework · Client",
           "description": "A 9-month brand rework: Shopify technical lead alongside the CRO agency, about 300 new products.",
           "tech": "Shopify · Liquid · TypeScript",
-          "image": "images/musc-intime.png",
+          "image": "images/musc-intime-icon.svg",
           "imageBg": "#6b1a2e"
         },
         {
@@ -214,7 +214,7 @@
   "sections": {
     "skills": "Skills",
     "experience": "Experience",
-    "projects": "Projects",
+    "projects": "Recent projects",
     "education": "Education",
     "extra": "Travel & passions"
   }

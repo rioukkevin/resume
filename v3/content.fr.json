@@ -81,7 +81,7 @@
           "meta": "Refonte Shopify · Client",
           "description": "9 mois de refonte de marque : référent technique Shopify aux côtés de l'agence CRO, environ 300 nouveaux produits.",
           "tech": "Shopify · Liquid · TypeScript",
-          "image": "images/musc-intime.png",
+          "image": "images/musc-intime-icon.svg",
           "imageBg": "#6b1a2e"
         },
         {
@@ -213,9 +213,9 @@
   ],
   "sections": {
     "skills": "Compétences",
-    "experience": "Expérience",
-    "projects": "Projets",
-    "education": "Formation",
+    "experience": "Expériences",
+    "projects": "Projets récents",
+    "education": "Formations",
     "extra": "Voyages & passions"
   }
 }
