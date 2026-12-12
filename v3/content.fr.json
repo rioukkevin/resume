@@ -1,8 +1,8 @@
 {
   "header": {
     "name": "Kevin RIOU",
-    "title": "Lead Dev · Fondateur de Nareli",
-    "tagline": "Le trait d'union entre l'humain, le besoin, le code et l'IA. 28 ans, développeur depuis 2017.",
+    "title": "Lead Dev Fullstack · Freelance",
+    "tagline": "Le lien entre l'humain, le besoin, le code et l'IA. 28 ans, développeur depuis 2017.",
     "contact": [
       {
         "label": "riou.kkevin@gmail.com",
@@ -71,9 +71,8 @@
   "experience": [
     {
       "years": "2024 – Aujourd'hui",
-      "role": "Fondateur & CEO",
+      "role": "Freelance",
       "company": "Nareli",
-      "type": "Entrepreneur",
       "description": "Du besoin au produit : recueillir les retours clients, en faire des offres viables, piloter les développeurs. Shopify complexe, SaaS, et IA connectée à des outils sur mesure.",
       "projects": [
         {
@@ -87,7 +86,7 @@
         {
           "name": "Fédération française d'athlétisme",
           "meta": "Client",
-          "description": "Description à compléter.",
+          "description": "Référentiel des équipements sportifs d'athlétisme, pour éclairer les choix stratégiques d'innovation et d'organisation grâce à une analyse par IA.",
           "tech": "",
           "image": "images/ffa.svg",
           "imageBg": "#0d2366"
@@ -116,12 +115,12 @@
       "role": "Lead Fullstack",
       "company": "Alpha8",
       "type": "CDI",
-      "description": "Lead de l'équipe du générateur de rapports, alignement technique et objectifs business, conseil aux fondateurs.",
+      "description": "Lead de l'équipe du générateur de rapports personnalisables, contribution à l'architecture et aide aux décisions stratégiques avec les fondateurs.",
       "projects": [
         {
           "name": "Outil tout-en-un pour les consultants",
           "meta": "SaaS · Conseil",
-          "description": "Une plateforme unique pour le quotidien des consultants, dont j'ai mené le générateur de rapports personnalisables.",
+          "description": "Une plateforme unique pour le quotidien des consultants, dont un constructeur de questionnaires, un suivi des tâches et des rapports automatisés sur mesure.",
           "tech": "",
           "monogram": "A8"
         }
@@ -142,8 +141,8 @@
         "years": "2019 – 2020"
       },
       {
-        "role": "Lead frontend",
-        "company": "Triskalia",
+        "role": "Développeur frontend",
+        "company": "Triskalia (Eureden)",
         "years": "2018 – 2019"
       },
       {
@@ -158,7 +157,7 @@
       "name": "Pandora",
       "meta": "Assistante vocale · Projet perso · 2026",
       "url": "pandora-show.vercel.app",
-      "description": "Une assistante vocale qui vit à la maison et n'en sort jamais : elle comprend grâce à un modèle local, utilise ses outils (maison, agenda, mails) et répond par la voix et par des widgets.",
+      "description": "Une assistante vocale qui vit à la maison et n'en sort jamais : elle comprend grâce à un modèle local, pilote la domotique, est entièrement connectée aux applications Apple et répond par la voix et par des widgets.",
       "tech": "IA locale · Speech-to-text · Tool use · VPN privé",
       "image": "images/pandora.png",
       "imageBg": "#0f1117"
@@ -167,7 +166,7 @@
       "name": "Overlitch",
       "meta": "SaaS · Streamers Twitch · 2026",
       "url": "overlitch.com",
-      "description": "Des overlays pour les streamers qui débutent : on paie une fois, on colle une URL dans OBS, on teste avant d'acheter.",
+      "description": "Faciliter la partie graphique des streamers en comblant les manques des plateformes les plus connues : on paie une fois, on colle une URL dans OBS, on teste avant d'acheter.",
       "tech": "Next.js · Postgres · Polar · Twitch API",
       "image": "images/overlitch.png",
       "imageBg": "#ffd43b"
@@ -199,7 +198,9 @@
       "items": [
         "Suisse",
         "Espagne",
-        "Taïwan"
+        "Taïwan",
+        "Allemagne",
+        "Égypte"
       ]
     },
     {

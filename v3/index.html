@@ -73,7 +73,7 @@
         </ul>` : '';
       return `
         <div class="job">
-          ${row(`<h3>${j.role}, <span class="company">${j.company}</span> <span class="type">· ${j.type}</span></h3>`, j.years)}
+          ${row(`<h3>${j.role}, <span class="company">${j.company}</span> ${j.type ? `<span class="type">· ${j.type}</span>` : ''}</h3>`, j.years)}
           <p>${j.description}</p>
           ${projects}
         </div>`;

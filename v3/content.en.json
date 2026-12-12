@@ -1,7 +1,7 @@
 {
   "header": {
     "name": "Kevin RIOU",
-    "title": "Lead Dev · Founder of Nareli",
+    "title": "Lead Dev Fullstack · Freelance",
     "tagline": "The link between people, needs, code and AI. 28 years old, building software since 2017.",
     "contact": [
       {
@@ -71,9 +71,8 @@
   "experience": [
     {
       "years": "2024 – Now",
-      "role": "Founder & CEO",
+      "role": "Freelance",
       "company": "Nareli",
-      "type": "Entrepreneur",
       "description": "From need to product: gather client feedback, shape it into viable offers, lead developers. Complex Shopify, SaaS, and AI connected to custom tools.",
       "projects": [
         {
@@ -87,7 +86,7 @@
         {
           "name": "French Athletics Federation (FFA)",
           "meta": "Client",
-          "description": "Description to be completed.",
+          "description": "A reference base of athletics sports facilities, guiding strategic choices on innovation and organisation through AI analysis.",
           "tech": "",
           "image": "images/ffa.svg",
           "imageBg": "#0d2366"
@@ -116,12 +115,12 @@
       "role": "Lead Fullstack",
       "company": "Alpha8",
       "type": "Full-time",
-      "description": "Led the report-generator team, aligned tech with business goals, advised the founders.",
+      "description": "Led the customisable report-generator team, contributed to the architecture and helped the founders with strategic decisions.",
       "projects": [
         {
           "name": "All-in-one tool for consultants",
           "meta": "SaaS · Consulting",
-          "description": "A single platform for consultants' daily work; I led its customisable report generator.",
+          "description": "A single platform for consultants' daily work, including a questionnaire builder, task tracking and custom automated reports.",
           "tech": "",
           "monogram": "A8"
         }
@@ -142,8 +141,8 @@
         "years": "2019 – 2020"
       },
       {
-        "role": "Lead frontend",
-        "company": "Triskalia",
+        "role": "Frontend developer",
+        "company": "Triskalia (Eureden)",
         "years": "2018 – 2019"
       },
       {
@@ -158,7 +157,7 @@
       "name": "Pandora",
       "meta": "Voice assistant · Personal project · 2026",
       "url": "pandora-show.vercel.app",
-      "description": "A voice assistant that lives at home and never leaves: it understands through a local model, uses its tools (home, calendar, mail) and answers by voice and with widgets.",
+      "description": "A voice assistant that lives at home and never leaves: it understands through a local model, controls the smart home, is fully connected to Apple's apps, and answers by voice and with widgets.",
       "tech": "Local AI · Speech-to-text · Tool use · Private VPN",
       "image": "images/pandora.png",
       "imageBg": "#0f1117"
@@ -167,7 +166,7 @@
       "name": "Overlitch",
       "meta": "SaaS · Twitch streamers · 2026",
       "url": "overlitch.com",
-      "description": "Overlays for streamers starting out: pay once, paste one URL into OBS, try before you buy.",
+      "description": "Makes streamers' visuals easy by filling the gaps left by the best-known platforms: pay once, paste one URL into OBS, try before you buy.",
       "tech": "Next.js · Postgres · Polar · Twitch API",
       "image": "images/overlitch.png",
       "imageBg": "#ffd43b"
@@ -199,7 +198,9 @@
       "items": [
         "Switzerland",
         "Spain",
-        "Taiwan"
+        "Taiwan",
+        "Germany",
+        "Egypt"
       ]
     },
     {
