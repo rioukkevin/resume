@@ -114,6 +114,27 @@
       ].join('');
     }
 
+    // ─── URL CUSTOMISATION ─── //
+    // ?title=<CV title>                      replaces the headline
+    // ?skills=<Category>:<item>,<item>       one per line, repeat the param for each category;
+    //                                        when present, they replace all the default skill lines
+    const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+    function parseSkill(raw) {
+      const i = raw.indexOf(':');
+      if (i < 1) return null;
+      const items = raw.slice(i + 1).split(',').map(x => escapeHtml(x.trim())).filter(Boolean);
+      return items.length ? { label: escapeHtml(raw.slice(0, i).trim()), items } : null;
+    }
+
+    function applyUrlParams(data) {
+      const title = params.get('title')?.trim();
+      if (title) data.header.title = escapeHtml(title);
+      const skills = params.getAll('skills').map(parseSkill).filter(Boolean);
+      if (skills.length) data.skills.groups = skills;
+      return data;
+    }
+
     // ─── FIT CHECK ─── //
     // data-fit="ok" when the content stays inside the page's inner box, else the overflow in px.
     async function checkFit(page) {
@@ -134,8 +155,8 @@
     }
 
     // ─── MAIN ─── //
-    const lang = ['en', 'fr'].includes(new URLSearchParams(location.search).get('lang'))
-      ? new URLSearchParams(location.search).get('lang') : 'en';
+    const params = new URLSearchParams(location.search);
+    const lang = ['en', 'fr'].includes(params.get('lang')) ? params.get('lang') : 'en';
     document.documentElement.lang = lang;
     document.documentElement.dataset.fit = 'pending';
 
@@ -144,7 +165,7 @@
       .then(data => {
         const page = document.getElementById('cv');
         document.title = `${data.header.name} - CV`;
-        page.innerHTML = render(data);
+        page.innerHTML = render(applyUrlParams(data));
         return checkFit(page);
       })
       .catch(err => {

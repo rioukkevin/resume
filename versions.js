@@ -1,6 +1,7 @@
 // Every CV, grouped by generation. Shared by index.html (home) and export.html.
 //   key:     id used in the home URL (?v=<key>) and in export.sh
 //   variant: V1 only — maps to variants/<variant>.<lang>.json (null = content*.json)
+//   custom:  the CV reads its title and skills from the URL (see CUSTOM_PARAMS in index.html)
 //   design:  V2+ only — alternative design in v<N>/<design>/ (null = v<N>/index.html)
 // All designs of one generation render the same v<N>/content.<lang>.json
 window.CV_GROUPS = [
@@ -8,7 +9,9 @@ window.CV_GROUPS = [
     id: 'v3',
     label: { en: 'V3', fr: 'V3' },
     items: [
-      { key: 'v3', design: null, label: { en: 'Classic', fr: 'Classique' } },
+      { key: 'v3',        design: null, label: { en: 'Classic', fr: 'Classique' } },
+      // Same page as v3; the home forwards its title/skills URL params to it, and prints instead of a stored PDF
+      { key: 'v3-custom', design: null, custom: true, label: { en: 'Classic · customisable', fr: 'Classique · personnalisable' } },
     ],
   },
   {

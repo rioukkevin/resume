@@ -230,9 +230,11 @@
 
     const UI = {
       fr: { tagline: 'CV · V1 à V3', language: 'Langue', versions: 'Versions', cvs: 'CV',
-            pdf: 'Télécharger le PDF', open: 'Ouvrir en plein écran', hint: '← → pour naviguer' },
+            pdf: 'Télécharger le PDF', print: 'Imprimer / PDF', open: 'Ouvrir en plein écran', hint: '← → pour naviguer',
+            customHint: 'URL : &title=…&skills=Catégorie:a,b (répéter skills par ligne)' },
       en: { tagline: 'Resume · V1 to V3', language: 'Language', versions: 'Versions', cvs: 'CV',
-            pdf: 'Download PDF', open: 'Open full page', hint: '← → to navigate' },
+            pdf: 'Download PDF', print: 'Print / PDF', open: 'Open full page', hint: '← → to navigate',
+            customHint: 'URL: &title=…&skills=Category:a,b (repeat skills per line)' },
     };
 
     // cv.html and v2/ both lay out an A4 page (794px) inside 16px side / 32px top padding.
@@ -247,6 +249,14 @@
     const initialIndex = Math.max(0, VERSIONS.findIndex(x => x.key === params.get('v')));
     const state = { index: initialIndex, lang: initialLang, closed: new Set() };
 
+    // A "custom" CV gets these params from the home URL, untouched (title, one skills= per line)
+    const CUSTOM_PARAMS = ['title', 'skills'];
+    const customQuery = () => {
+      const q = new URLSearchParams();
+      CUSTOM_PARAMS.forEach(k => params.getAll(k).forEach(v => q.append(k, v)));
+      return q.toString() ? `&${q}` : '';
+    };
+
     const FOLDER_ICON = `<svg class="icon" viewBox="0 0 16 13" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 2.5h5l1.5 1.5H15v8H1z"/></svg>`;
 
     const $ = id => document.getElementById(id);
@@ -257,8 +267,10 @@
       const t = UI[state.lang];
       document.documentElement.lang = state.lang;
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
-      $('pdf').textContent = t.pdf;
+      const custom = VERSIONS[state.index].custom;
+      $('pdf').textContent = custom ? t.print : t.pdf;
       $('open').textContent = t.open;
+      document.querySelector('.hint').textContent = custom ? t.customHint : t.hint;
 
       $('langs').innerHTML = LANGS.map(l =>
         `<button data-lang="${l}" aria-pressed="${l === state.lang}">${l}</button>`).join('');
@@ -284,14 +296,17 @@
 
     function render() {
       const item = VERSIONS[state.index];
-      const src = window.cvSrc(item, state.lang);
+      const extra = item.custom ? customQuery() : '';
+      const src = window.cvSrc(item, state.lang) + extra;
 
       renderStatic();
-      $('pdf').href = window.cvPdf(item, state.lang);
+      // A customised CV has no stored PDF: the button prints the page instead (see the click handler)
+      if (item.custom) { $('pdf').href = '#'; $('pdf').removeAttribute('download'); }
+      else { $('pdf').href = window.cvPdf(item, state.lang); $('pdf').setAttribute('download', ''); }
       $('open').href = src;
       $('counter').textContent = `${String(state.index + 1).padStart(2, '0')} / ${String(VERSIONS.length).padStart(2, '0')}`;
       document.title = `Kevin RIOU - ${item.group.toUpperCase()} · ${item.label[state.lang]}`;
-      history.replaceState(null, '', `?v=${item.key}&lang=${state.lang}`);
+      history.replaceState(null, '', `?v=${item.key}&lang=${state.lang}${extra}`);
 
       if (frame.getAttribute('src') !== src) {
         frame.classList.add('loading');
@@ -320,6 +335,11 @@
 
     // ─── EVENTS ─── //
     frame.addEventListener('load', () => frame.classList.remove('loading'));
+    $('pdf').addEventListener('click', e => {
+      if (!VERSIONS[state.index].custom) return;
+      e.preventDefault();
+      frame.contentWindow.print();
+    });
     $('prev').addEventListener('click', () => go(-1));
     $('next').addEventListener('click', () => go(1));
     $('versions').addEventListener('click', e => {
