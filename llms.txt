@@ -25,7 +25,7 @@ Default skill lines (FR):
 - Langues:Français natif,Anglais professionnel
 
 Default skill lines (EN):
-- Roles:Frontend,Backend,Fullstack,Management,Needs retrieval,Web,Mobile
+- Roles:Frontend,Backend,Fullstack,Management,Requirements gathering,Web,Mobile
 - Technologies:TypeScript,Node,React,GraphQL,REST,PostgreSQL,Shopify Liquid
 - Tools:Claude,LLM,Linear
 - Languages:French native,English professional

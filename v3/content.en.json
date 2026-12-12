@@ -34,7 +34,7 @@
           "Backend",
           "Fullstack",
           "Management",
-          "Needs retrieval",
+          "Requirements gathering",
           "Web",
           "Mobile"
         ]
@@ -98,7 +98,7 @@
       "role": "Fullstack Developer",
       "company": "Technis",
       "type": "Full-time",
-      "description": "Managed an international team, ran a project from idea to support (people, timeline, dependencies), joined the Paris 2024 Olympics project at its start.",
+      "description": "Managed an international team, ran a project from idea to support (people, timeline, dependencies), launched the Paris 2024 Olympics project.",
       "projects": [
         {
           "name": "Building management tool",
