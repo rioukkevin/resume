@@ -13,7 +13,7 @@ File name: Kevin-RIOU-CV-<title-slug>-<lang>.pdf
 Parameters (all optional, URL-encoded):
 - lang: fr (default) or en
 - title: the CV headline, e.g. "Développeur Frontend Senior" (max 120 characters).
-  Default: "Lead Dev Fullstack · Freelance"
+  Default: "Lead Dev Fullstack"
 - skills: one skill line as "Category:item,item,item". Repeat the parameter once per line,
   in display order (max 10 lines). When at least one is given, it replaces ALL default lines,
   so include the languages line too.
